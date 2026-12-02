@@ -22,6 +22,12 @@ channels are included. Links are refreshed from iptv-org at app start.
 Install `ApnuTV.wgt` on the TV with Apps2Samsung ("Custom WGT File", Partner certificate,
 Force Samsung Certificate). See `INSTALL-gu.md`.
 
+## Website
+Live at https://anant8140.github.io/apnu-tv/ (GitHub Pages from `main`).
+In a browser the channel list (with logos) opens on start. Phone: tap a channel, swipe up/down
+to change channel, tap the picture for ▼ CH / ☰ / ▲ CH buttons. Laptop: click, or arrow keys / numbers.
+Five `http://` streams are skipped on the https site; they play in the TV app.
+
 ## Test in a browser
 ```bash
 python3 -m http.server 8765 --directory ApnuTV

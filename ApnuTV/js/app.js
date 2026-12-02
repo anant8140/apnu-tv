@@ -38,11 +38,18 @@
     var backPressedAt = 0;
     var failed = {};          // channel num -> true (this session)
 
-    if (!Player.isTizen) document.body.className = 'browser';
+    var isTouch = !Player.isTizen && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    if (!Player.isTizen) document.body.className = 'browser' + (isTouch ? ' touch' : '');
 
-    // ---------- layout: scale the 1920x1080 stage to the screen ----------
+    // ---------- layout: scale the stage to the screen ----------
+    // TV / laptop: a 1920x1080 stage. Phones: a ~900px wide stage so text stays readable.
     function fit() {
-        var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        var w = window.innerWidth, h = window.innerHeight;
+        var s = Math.min(w / 1920, h / 1080);
+        if (w < 1000) s = w / 900;
+        else if (s < 0.5) s = 0.5;
+        stage.style.width = (w / s) + 'px';
+        stage.style.height = (h / s) + 'px';
         stage.style.transform = 'scale(' + s + ')';
     }
     window.addEventListener('resize', fit);
@@ -69,6 +76,14 @@
     function showBanner(idx, status, isError, sticky) {
         var ch = CHANNELS[idx];
         $('banner-num').textContent = ch.num;
+        var logo = $('banner-logo');
+        if (ch.logo) {
+            logo.onerror = function () { logo.style.display = 'none'; };
+            logo.style.display = '';
+            if (logo.getAttribute('src') !== ch.logo) logo.src = ch.logo;
+        } else {
+            logo.style.display = 'none';
+        }
         $('banner-name').textContent = ch.name;
         $('banner-lang').textContent = ch.cat + '  ·  ' + ch.lang;
         $('banner-status').textContent = status || '';
@@ -117,6 +132,7 @@
                 delete failed[ch.num];
                 showBanner(idx, '', false, false);
                 if (listOpen) renderList();
+                if (Player.needsUnmute) toast('🔇 અવાજ માટે screen પર tap કરો', 4000);
             },
             onError: function (reason) {
                 if (window.console) console.log('Channel ' + ch.num + ' failed: ' + reason);
@@ -179,11 +195,14 @@
     }
 
     var ROW_H = 76, GROUP_H = 62;
-    function renderList() {
+    // follow: scroll so the selected row is in view (keyboard moves, opening, group change)
+    function renderList(follow) {
         var body = $('list-body');
+        var keepScroll = body.scrollTop;
         var idx = visible();
-        $('list-head').innerHTML = '<span class="arrow">◀</span> ' + CATS[listCat] +
-            ' <span class="count">(' + idx.length + ')</span> <span class="arrow">▶</span>';
+        $('list-head').innerHTML = '<span class="arrow" data-act="prev">◀</span> ' + CATS[listCat] +
+            ' <span class="count">(' + idx.length + ')</span> <span class="arrow" data-act="next">▶</span>' +
+            (!Player.isTizen ? '<span class="close" data-act="close">✕</span>' : '');
         var html = '';
         var lastCat = null;
         var selTop = 0, y = 0;
@@ -195,7 +214,7 @@
             }
             if (i === listSel) selTop = y;
             var cls = 'row' + (i === listSel ? ' sel' : '') + (i === current ? ' playing' : '');
-            html += '<div class="' + cls + '">' +
+            html += '<div class="' + cls + '" data-i="' + i + '">' +
                 '<span class="num">' + ch.num + '</span>' +
                 (ch.logo ? '<img class="logo" src="' + ch.logo + '" onerror="this.style.visibility=\'hidden\'">' : '<span class="logo"></span>') +
                 '<span class="name">' + ch.name + '</span>' +
@@ -205,10 +224,13 @@
             y += ROW_H;
         }
         body.innerHTML = '<div id="list-inner">' + html + '</div>';
-        // keep the selected row in the middle of the panel
-        var viewH = body.clientHeight || 800;
-        var offset = Math.max(0, Math.min(selTop - viewH / 2 + ROW_H / 2, y - viewH));
-        $('list-inner').style.transform = 'translateY(' + (-offset) + 'px)';
+        if (follow) {
+            // keep the selected row in the middle of the panel
+            var viewH = body.clientHeight || 800;
+            body.scrollTop = Math.max(0, Math.min(selTop - viewH / 2 + ROW_H / 2, y - viewH));
+        } else {
+            body.scrollTop = keepScroll;
+        }
     }
 
     function openList() {
@@ -216,7 +238,10 @@
         listSel = current;
         listCat = CATS.indexOf(CHANNELS[current].cat);   // open on the playing channel's group
         $('list').classList.remove('hidden');
-        renderList();
+        if (isTouch) $('list-hint').textContent = 'ચેનલ પર tap કરો  ·  ◀ ▶ group  ·  ✕ બંધ';
+        else if (!Player.isTizen) $('list-hint').textContent = 'ચેનલ પર click કરો  ·  ◀ ▶ group  ·  ✕ બંધ';
+        hideControls();
+        renderList(true);
     }
     function closeList() {
         listOpen = false;
@@ -229,7 +254,7 @@
         if (Math.abs(delta) === 1) pos = (pos + delta + idx.length) % idx.length;
         else pos = Math.max(0, Math.min(idx.length - 1, pos + delta));
         listSel = idx[pos];
-        renderList();
+        renderList(true);
     }
     function switchCat(dir) {
         listCat = (listCat + dir + CATS.length) % CATS.length;
@@ -237,8 +262,78 @@
         if (idx.indexOf(listSel) < 0) {
             listSel = idx.indexOf(current) >= 0 ? current : idx[0];
         }
-        renderList();
+        renderList(true);
     }
+
+    // ---------- touch / mouse: on-screen buttons, swipe, tappable list ----------
+    var controlsTimer = null;
+    function showControls() {
+        $('controls').classList.remove('hidden');
+        clearTimeout(controlsTimer);
+        controlsTimer = setTimeout(hideControls, 5000);
+    }
+    function hideControls() {
+        clearTimeout(controlsTimer);
+        $('controls').classList.add('hidden');
+    }
+
+    $('controls').addEventListener('click', function (e) {
+        var act = e.target.getAttribute('data-act');
+        Player.unmute();
+        if (act === 'up') { channelUp(); showControls(); }
+        else if (act === 'down') { channelDown(); showControls(); }
+        else if (act === 'list') openList();
+    });
+
+    $('list-head').addEventListener('click', function (e) {
+        var act = e.target.getAttribute('data-act');
+        if (act === 'prev') switchCat(-1);
+        else if (act === 'next') switchCat(1);
+        else if (act === 'close') closeList();
+    });
+
+    $('list-body').addEventListener('click', function (e) {
+        var row = e.target.closest ? e.target.closest('.row') : null;
+        if (!row) return;
+        var i = parseInt(row.getAttribute('data-i'), 10);
+        closeList();
+        direction = 1;
+        tune(i, { now: true });
+    });
+
+    // Tap the picture: show channel info and buttons. Swipe up/down: change channel.
+    var tap = $('tap-layer');
+    var touchY = null, touchX = null;
+    tap.addEventListener('touchstart', function (e) {
+        Player.unmute();
+        touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
+    }, { passive: true });
+    tap.addEventListener('touchend', function (e) {
+        if (touchY === null) return;
+        var t = e.changedTouches[0];
+        var dy = t.clientY - touchY, dx = t.clientX - touchX;
+        touchY = null;
+        if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
+            if (dy < 0) channelUp(); else channelDown();
+            e.preventDefault();   // no click after a swipe
+        }
+    });
+    // Mouse (Chrome on a laptop): moving the mouse shows the buttons.
+    if (!Player.isTizen && !isTouch) {
+        document.addEventListener('mousemove', function () {
+            if (!listOpen) showControls();
+        });
+    }
+    tap.addEventListener('click', function () {
+        Player.unmute();
+        if (listOpen) { closeList(); return; }
+        if ($('controls').classList.contains('hidden')) {
+            showBanner(current, '', false, false);
+            showControls();
+        } else {
+            hideControls();
+        }
+    });
 
     // ---------- back / exit ----------
     function back() {
@@ -334,4 +429,6 @@
     refreshLinks();
     current = startIdx;
     tune(startIdx, { now: true });
+    // In a browser (Chrome / phone) start with the channel list open, with logos.
+    if (!Player.isTizen) openList();
 })();

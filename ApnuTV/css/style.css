@@ -36,6 +36,43 @@ body.browser #av-player { display: none; }
 
 .hidden { display: none !important; }
 
+/* Tap / swipe area under all other UI */
+#tap-layer {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    touch-action: none;
+}
+
+/* On-screen channel buttons */
+#controls {
+    position: absolute;
+    left: 50%; bottom: 60px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+}
+#controls button {
+    min-width: 200px;
+    height: 120px;
+    padding: 0 30px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    background: rgba(8, 12, 28, 0.85);
+    color: #fff;
+    font-size: 44px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+#controls button:active { background: rgba(255, 181, 71, 0.4); }
+
+/* Tappable bits of the list */
+#list-head [data-act] { cursor: pointer; padding: 0 12px; }
+#list-head .close { float: right; color: #c9d4ea; font-size: 40px; }
+.row { cursor: pointer; }
+#banner, #toast, #spinner, #numentry { pointer-events: none; }
+body.touch #list-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
 /* Channel banner (top-right, like a set-top box) */
 #banner {
     position: absolute;
@@ -58,6 +95,14 @@ body.browser #av-player { display: none; }
     min-width: 120px;
     text-align: center;
     font-variant-numeric: tabular-nums;
+}
+#banner-logo {
+    width: 150px; height: 96px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    padding: 6px;
+    box-sizing: border-box;
 }
 #banner-info { flex: 1; }
 #banner-name { font-size: 46px; font-weight: 600; }

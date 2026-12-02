@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1920, user-scalable=no">
+    <script>
+        // On the TV keep the 1920 layout; in a phone/laptop browser use the real screen width.
+        if (!window.tizen) {
+            document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, user-scalable=no');
+        }
+    </script>
     <title>Apnu TV</title>
     <link rel="stylesheet" href="css/style.css">
     <!-- Samsung TV APIs (AVPlay). Ignored outside a Tizen TV. -->
@@ -15,8 +21,13 @@
     <video id="video" playsinline></video>
 
     <div id="stage">
+        <!-- Tap / swipe area for phones and mouse -->
+        <div id="tap-layer"></div>
+
         <div id="banner" class="hidden">
             <div id="banner-num"></div>
+            <img id="banner-logo" alt="">
+
             <div id="banner-info">
                 <div id="banner-name"></div>
                 <div id="banner-lang"></div>
@@ -30,6 +41,13 @@
         <div id="spinner" class="hidden"><div class="ring"></div></div>
 
         <div id="toast" class="hidden"></div>
+
+        <!-- On-screen buttons (shown on tap) -->
+        <div id="controls" class="hidden">
+            <button data-act="down">▼ CH</button>
+            <button data-act="list">☰ યાદી</button>
+            <button data-act="up">▲ CH</button>
+        </div>
 
         <div id="list" class="hidden">
             <div id="list-head">ચેનલ યાદી</div>
