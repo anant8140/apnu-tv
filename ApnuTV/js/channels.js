@@ -321,6 +321,51 @@ var CHANNELS = [
  },
  {
   "num": 36,
+  "name": "&TV International",
+  "cat": "સિરિયલ",
+  "lang": "हिन्दी",
+  "id": "AndTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SYMANDTV/images/LOGO_HD/LOGO_HD_image.png",
+  "url": "https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8"
+ },
+ {
+  "num": 37,
+  "name": "Swastik Stories",
+  "cat": "સિરિયલ",
+  "lang": "हिन्दी",
+  "id": "SwastikStories.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Swastik_Stories.png",
+  "url": "https://amg14122-amg14122c1-amgplt0835.playout.now3.amagi.tv/playout/amg14122/amg14122c1/amgplt0835/amgplt0835.m3u8"
+ },
+ {
+  "num": 38,
+  "name": "Zee Horror Nights",
+  "cat": "સિરિયલ",
+  "lang": "हिन्दी",
+  "id": "ZeeHorrorNights.in",
+  "logo": "https://d3bd0tgyk368z1.cloudfront.net/zeelg/LG%20logo%20artwork/400x200/zhornights.png",
+  "url": "https://amg00862-amg00862c7-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c7-amgplt0173/playlist.m3u8"
+ },
+ {
+  "num": 39,
+  "name": "SRK TV",
+  "cat": "સિરિયલ",
+  "lang": "हिन्दी",
+  "id": "SRKTV.in",
+  "logo": "https://asset.bioscopelive.com/uploads/images/2025/08/11/thumbnail_backgrounds_01b5b56aa2e80823f23cc9d708141d1a_goplay_srk_tv_landscape.jpg",
+  "url": "https://srknowapp.ncare.live/srktvhlswodrm/srktv.stream/playlist.m3u8"
+ },
+ {
+  "num": 40,
+  "name": "Zingabad",
+  "cat": "સિરિયલ",
+  "lang": "हिन्दी",
+  "id": "Zingabad.in",
+  "logo": "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/logos/channel/logos/zingabad.png",
+  "url": "https://stream.ottlive.co.in/zingabad/index.m3u8"
+ },
+ {
+  "num": 41,
   "name": "Green Gold TV",
   "cat": "કાર્ટૂન",
   "lang": "हिन्दी",
@@ -329,7 +374,7 @@ var CHANNELS = [
   "url": "https://cc-szrmqvu8zkg16.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-szrmqvu8zkg16/greengold/stream/grngld/playlist.m3u8"
  },
  {
-  "num": 37,
+  "num": 42,
   "name": "WOW Kidz",
   "cat": "કાર્ટૂન",
   "lang": "हिन्दी",
@@ -338,7 +383,7 @@ var CHANNELS = [
   "url": "https://yuppparoriglin.akamaized.net/181224/smil:wowkidzhindi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
  },
  {
-  "num": 38,
+  "num": 43,
   "name": "The Jungle Book",
   "cat": "કાર્ટૂન",
   "lang": "हिन्दी",
@@ -347,7 +392,7 @@ var CHANNELS = [
   "url": "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8"
  },
  {
-  "num": 39,
+  "num": 44,
   "name": "Epic Kids",
   "cat": "કાર્ટૂન",
   "lang": "हिन्दी",
@@ -356,7 +401,7 @@ var CHANNELS = [
   "url": "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8"
  },
  {
-  "num": 40,
+  "num": 45,
   "name": "Laxmi TV Gujarati",
   "cat": "ફિલ્મો",
   "lang": "ગુજરાતી",
@@ -365,7 +410,7 @@ var CHANNELS = [
   "url": "http://27.124.71.27/Sun_Bangla/index.m3u8"
  },
  {
-  "num": 41,
+  "num": 46,
   "name": "Goldmines",
   "cat": "ફિલ્મો",
   "lang": "हिन्दी",
@@ -374,7 +419,7 @@ var CHANNELS = [
   "url": "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8"
  },
  {
-  "num": 42,
+  "num": 47,
   "name": "Goldmines Movies",
   "cat": "ફિલ્મો",
   "lang": "हिन्दी",
@@ -383,7 +428,7 @@ var CHANNELS = [
   "url": "https://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8"
  },
  {
-  "num": 43,
+  "num": 48,
   "name": "Anmol Cinema",
   "cat": "ફિલ્મો",
   "lang": "हिन्दी",
@@ -393,7 +438,7 @@ var CHANNELS = [
   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"
  },
  {
-  "num": 44,
+  "num": 49,
   "name": "9XM",
   "cat": "સંગીત",
   "lang": "हिन्दी",
@@ -402,7 +447,7 @@ var CHANNELS = [
   "url": "https://wiselp.wiseplayout.com/9XM/master.m3u8"
  },
  {
-  "num": 45,
+  "num": 50,
   "name": "Shemaroo Filmi Gaane",
   "cat": "સંગીત",
   "lang": "हिन्दी",
@@ -411,7 +456,7 @@ var CHANNELS = [
   "url": "https://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8"
  },
  {
-  "num": 46,
+  "num": 51,
   "name": "Valam TV Dayro",
   "cat": "સંગીત",
   "lang": "ગુજરાતી",
@@ -420,7 +465,7 @@ var CHANNELS = [
   "url": "https://mumt03.tangotv.in/Dsly5z3HVALAMDAIRO/index.m3u8"
  },
  {
-  "num": 47,
+  "num": 52,
   "name": "Aastha Gujarati",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -429,7 +474,7 @@ var CHANNELS = [
   "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/f5846689505a485a8d4d4c424009c1b3/index.m3u8"
  },
  {
-  "num": 48,
+  "num": 53,
   "name": "Sadvidya TV",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -438,7 +483,7 @@ var CHANNELS = [
   "url": "https://server.thelegitpro.in/sadvidya/sadvidya/index.m3u8"
  },
  {
-  "num": 49,
+  "num": 54,
   "name": "Shree Sanatan TV",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -447,7 +492,7 @@ var CHANNELS = [
   "url": "http://sanatan.valamtv.in/hls/shree/bhattji.m3u8"
  },
  {
-  "num": 50,
+  "num": 55,
   "name": "Shri Shyam TV",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -456,7 +501,7 @@ var CHANNELS = [
   "url": "https://7xshreeshyam.akamaized.net/shreeshyamtv/index.m3u8"
  },
  {
-  "num": 51,
+  "num": 56,
   "name": "Lakshya TV",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -465,7 +510,7 @@ var CHANNELS = [
   "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:lakshyatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
  },
  {
-  "num": 52,
+  "num": 57,
   "name": "Valam TV",
   "cat": "ભક્તિ",
   "lang": "ગુજરાતી",
@@ -474,7 +519,7 @@ var CHANNELS = [
   "url": "http://cabletv.valamtv.in/hls/stream0.m3u8"
  },
  {
-  "num": 53,
+  "num": 58,
   "name": "Aastha",
   "cat": "ભક્તિ",
   "lang": "हिन्दी",
@@ -483,7 +528,7 @@ var CHANNELS = [
   "url": "https://cdn.pishow.tv/ott/live/1454/master.m3u8"
  },
  {
-  "num": 54,
+  "num": 59,
   "name": "Sanskar TV",
   "cat": "ભક્તિ",
   "lang": "हिन्दी",
@@ -492,7 +537,7 @@ var CHANNELS = [
   "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8"
  },
  {
-  "num": 55,
+  "num": 60,
   "name": "CNBC Bajar",
   "cat": "બિઝનેસ",
   "lang": "ગુજરાતી",
@@ -501,7 +546,7 @@ var CHANNELS = [
   "url": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8"
  },
  {
-  "num": 56,
+  "num": 61,
   "name": "News Capital Market",
   "cat": "બિઝનેસ",
   "lang": "ગુજરાતી",
@@ -510,7 +555,7 @@ var CHANNELS = [
   "url": "https://newscapital.com/hls/stream.m3u8?token=Nc360PermanentSecureKey987"
  },
  {
-  "num": 57,
+  "num": 62,
   "name": "Zee Business",
   "cat": "બિઝનેસ",
   "lang": "हिन्दी",
@@ -519,7 +564,7 @@ var CHANNELS = [
   "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8"
  },
  {
-  "num": 58,
+  "num": 63,
   "name": "DD Sports",
   "cat": "રમતગમત",
   "lang": "हिन्दी",
@@ -528,7 +573,7 @@ var CHANNELS = [
   "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8"
  },
  {
-  "num": 59,
+  "num": 64,
   "name": "DD Kisan",
   "cat": "અન્ય",
   "lang": "हिन्दी",
