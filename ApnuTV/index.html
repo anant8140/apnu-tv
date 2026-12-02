@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1920, user-scalable=no">
@@ -44,18 +44,21 @@
 
         <!-- On-screen buttons (shown on tap) -->
         <div id="controls" class="hidden">
+            <button data-act="mute" class="small">🔊</button>
             <button data-act="down">▼ CH</button>
-            <button data-act="list">☰ યાદી</button>
+            <button data-act="list">☰ List</button>
             <button data-act="up">▲ CH</button>
+            <button data-act="full" class="small">⛶</button>
         </div>
 
         <div id="list" class="hidden">
-            <div id="list-head">ચેનલ યાદી</div>
+            <div id="list-head"></div>
             <div id="list-body"></div>
-            <div id="list-hint">▲▼ પસંદ કરો &nbsp;·&nbsp; OK જુઓ &nbsp;·&nbsp; ◀ ▶ group &nbsp;·&nbsp; BACK બંધ</div>
+            <div id="list-hint"></div>
         </div>
     </div>
 
+    <script src="js/i18n.js"></script>
     <script src="js/channels.js"></script>
     <script src="js/player.js"></script>
     <script src="js/app.js"></script>

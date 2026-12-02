@@ -28,26 +28,36 @@ File: `ApnuTV.wgt`
 | CH ▲ / CH ▼ (અથવા ▲ ▼) | આગળની / પાછળની channel |
 | 0–9 | channel નંબર સીધો ખોલો (દા.ત. `2` → Sandesh News) |
 | OK | channel યાદી ખોલો |
-| યાદીમાં ◀ ▶ | group બદલો: બધી / સમાચાર / સિરિયલ / કાર્ટૂન / ફિલ્મો / સંગીત / ભક્તિ / બિઝનેસ / રમતગમત / અન્ય |
+| યાદીમાં ◀ ▶ | group બદલો: All / Favourites / News / Serials / Cartoons / Movies / Music / Infotainment / Devotional / Business / Sports / Others |
 | યાદીમાં ▲ ▼, OK | channel પસંદ કરો અને જુઓ |
+| પીળું (YELLOW) બટન | channel ને Favourites ★ માં ઉમેરો કે કાઢો |
+| લાલ (RED) બટન | app ની ભાષા બદલો: English (default) → ગુજરાતી → हिन्दी |
 | PRE-CH | છેલ્લે જોયેલી channel |
 | INFO | channel નું નામ અને સમય બતાવો |
 | BACK | યાદી બંધ કરો. યાદી બંધ હોય ત્યારે બે વાર દબાવો તો app બંધ થાય |
 
 App ખોલતાં જ છેલ્લે જોયેલી channel ચાલુ થાય છે. જે channel ન ચાલે, એ આપમેળે skip થઈ જાય છે.
 
-## Channel નંબર
+## Website (phone / laptop)
+https://anant8140.github.io/apnu-tv/
+- યાદી logo સાથે ખુલે છે. Channel પર tap કે click કરો.
+- ☆ પર tap કરો તો Favourites માં ઉમેરાય. ઉપર `EN` બટનથી ભાષા બદલાય.
+- Phone: ઉપર કે નીચે swipe કરવાથી channel બદલાય. Screen પર tap કરો તો 🔊 · ▼ CH · ☰ · ▲ CH · ⛶ (full screen) બટન આવે.
+- Laptop: mouse હલાવો તો બટન આવે. Keyboard પર `F` = favourite, `L` = ભાષા.
+
+## Channel નંબર (કુલ 111)
 | Group | નંબર |
 |---|---|
-| સમાચાર | 1–24 (1–12 ગુજરાતી, 13–24 હિન્દી) |
-| સિરિયલ | 25–40 |
-| કાર્ટૂન | 41–44 (Green Gold TV, WOW Kidz, The Jungle Book, Epic Kids) |
-| ફિલ્મો | 45–48 |
-| સંગીત | 49–51 |
-| ભક્તિ | 52–59 |
-| બિઝનેસ | 60–62 |
-| રમતગમત | 63 |
-| અન્ય | 64 (DD Kisan) |
+| News | 1–45 (1–12 ગુજરાતી, 13–37 હિન્દી, 38–45 English) |
+| Serials | 46–64 |
+| Cartoons | 65–68 |
+| Movies | 69–80 |
+| Music | 81–87 |
+| Infotainment | 88–91 |
+| Devotional | 92–102 |
+| Business | 103–109 |
+| Sports | 110 |
+| Others | 111 (DD Kisan) |
 
 ## તકલીફ આવે તો
 - **Install વખતે error:** Force Samsung Certificate અને Partner ચાલુ છે કે નહીં એ તપાસો, અને Host PC IP ફરીથી જોઈ લો.

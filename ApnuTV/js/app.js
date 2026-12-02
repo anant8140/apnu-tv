@@ -2,10 +2,13 @@
  * Apnu TV: old-TV style live channels.
  *  CH+/CH- (or Up/Down)  next / previous channel
  *  0-9                   type a channel number
- *  OK                    open the channel list
+ *  OK                    open the channel list (◀ ▶ switches group)
  *  PRE-CH                previous channel watched
  *  INFO                  show the channel banner
+ *  YELLOW (or F)         add / remove favourite
+ *  RED (or L)            change language: English / ગુજરાતી / हिन्दी
  *  BACK                  close list / press twice to exit
+ * Phone: swipe up/down, tap for buttons. Laptop: click, mouse shows buttons.
  * A channel that does not play is skipped automatically.
  */
 (function () {
@@ -13,16 +16,25 @@
         UP: 38, DOWN: 40, LEFT: 37, RIGHT: 39, ENTER: 13,
         PAGE_UP: 33, PAGE_DOWN: 34, ESC: 27, BACKSPACE: 8,
         CH_UP: 427, CH_DOWN: 428, BACK: 10009, INFO: 457,
-        CH_LIST: 10073, PRE_CH: 10190
+        CH_LIST: 10073, PRE_CH: 10190, RED: 403, YELLOW: 405,
+        KEY_F: 70, KEY_L: 76
     };
-    var STORAGE_KEY = 'apnutv.lastChannel';
+    var STORE_CH = 'apnutv.lastChannel';
+    var STORE_LANG = 'apnutv.uiLang';
+    var STORE_FAV = 'apnutv.favs';
     var PLAYLISTS = [
         'https://iptv-org.github.io/iptv/languages/guj.m3u',
-        'https://iptv-org.github.io/iptv/languages/hin.m3u'
+        'https://iptv-org.github.io/iptv/languages/hin.m3u',
+        'https://iptv-org.github.io/iptv/countries/in.m3u'
     ];
 
     var $ = function (id) { return document.getElementById(id); };
     var stage = $('stage');
+
+    function load(key, fallback) {
+        try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
     var current = 0;          // index into CHANNELS
     var previous = null;      // for PRE-CH
@@ -37,6 +49,24 @@
     var listSel = 0;
     var backPressedAt = 0;
     var failed = {};          // channel num -> true (this session)
+
+    // ---------- language ----------
+    var uiLang = load(STORE_LANG, 'en');
+    if (!I18N[uiLang]) uiLang = 'en';
+    function T() { return I18N[uiLang]; }
+    function fmt(s, n) { return s.replace('{n}', n); }
+
+    // ---------- favourites (stored by channel name so renumbering keeps them) ----------
+    var favs = {};
+    try { JSON.parse(load(STORE_FAV, '[]')).forEach(function (n) { favs[n] = true; }); } catch (e) {}
+    function isFav(ch) { return !!favs[ch.name]; }
+    function toggleFav(idx) {
+        var ch = CHANNELS[idx];
+        if (favs[ch.name]) { delete favs[ch.name]; toast(T().favRemoved); }
+        else { favs[ch.name] = true; toast(T().favAdded); }
+        save(STORE_FAV, JSON.stringify(Object.keys(favs)));
+        if (listOpen) renderList();
+    }
 
     var isTouch = !Player.isTizen && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
     if (!Player.isTizen) document.body.className = 'browser' + (isTouch ? ' touch' : '');
@@ -57,7 +87,7 @@
 
     // ---------- remote keys on the TV ----------
     if (Player.isTizen && window.tizen && tizen.tvinputdevice) {
-        ['ChannelUp', 'ChannelDown', 'Info', 'ChannelList', 'PreviousChannel',
+        ['ChannelUp', 'ChannelDown', 'Info', 'ChannelList', 'PreviousChannel', 'ColorF0Red', 'ColorF2Yellow',
          '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (k) {
             try { tizen.tvinputdevice.registerKey(k); } catch (e) {}
         });
@@ -73,8 +103,10 @@
     }
 
     // ---------- banner / toast / spinner ----------
+    var bannerIdx = 0;
     function showBanner(idx, status, isError, sticky) {
         var ch = CHANNELS[idx];
+        bannerIdx = idx;
         $('banner-num').textContent = ch.num;
         var logo = $('banner-logo');
         if (ch.logo) {
@@ -84,8 +116,8 @@
         } else {
             logo.style.display = 'none';
         }
-        $('banner-name').textContent = ch.name;
-        $('banner-lang').textContent = ch.cat + '  ·  ' + ch.lang;
+        $('banner-name').textContent = (isFav(ch) ? '★ ' : '') + ch.name;
+        $('banner-lang').textContent = T().cats[ch.cat] + '  ·  ' + T().langs[ch.lang];
         $('banner-status').textContent = status || '';
         $('banner-status').className = isError ? 'error' : '';
         $('banner-clock').textContent = clock();
@@ -110,9 +142,9 @@
         if (idx !== current && !opts.isSkip) previous = current;
         current = idx;
         if (!opts.isSkip) skipsInRow = 0;
-        try { localStorage.setItem(STORAGE_KEY, String(CHANNELS[idx].num)); } catch (e) {}
+        save(STORE_CH, String(CHANNELS[idx].num));
 
-        showBanner(idx, 'લોડ થાય છે…', false, true);
+        showBanner(idx, T().loading, false, true);
         if (listOpen) renderList();
 
         // Wait a moment so fast CH+ presses only load the channel you stop on.
@@ -132,7 +164,8 @@
                 delete failed[ch.num];
                 showBanner(idx, '', false, false);
                 if (listOpen) renderList();
-                if (Player.needsUnmute) toast('🔇 અવાજ માટે screen પર tap કરો', 4000);
+                updateMuteButton();
+                if (Player.needsUnmute) toast(T().tapSound, 4000);
             },
             onError: function (reason) {
                 if (window.console) console.log('Channel ' + ch.num + ' failed: ' + reason);
@@ -142,10 +175,10 @@
                 if (listOpen) renderList();
                 skipsInRow++;
                 if (skipsInRow >= CHANNELS.length) {
-                    showBanner(idx, 'કોઈ channel ચાલતી નથી. Internet તપાસો.', true, true);
+                    showBanner(idx, T().allDead, true, true);
                     return;
                 }
-                showBanner(idx, 'આ channel અત્યારે ચાલતી નથી, આગળ જાઉં છું…', true, true);
+                showBanner(idx, T().skip, true, true);
                 playDelay = setTimeout(function () {
                     tune(current + direction, { isSkip: true, now: true });
                 }, 1500);
@@ -160,7 +193,7 @@
         for (var i = 0; i < CHANNELS.length; i++) {
             if (CHANNELS[i].num === n) { direction = 1; tune(i, { now: true }); return; }
         }
-        toast('ચેનલ ' + n + ' નથી');
+        toast(fmt(T().noChannel, n));
     }
 
     // ---------- number entry ----------
@@ -180,16 +213,16 @@
         else numTimer = setTimeout(commit, 1500);
     }
 
-    // ---------- channel list with category filter ----------
-    var ALL = 'બધી ચેનલ';
-    var CATS = [ALL];
+    // ---------- channel list with group filter ----------
+    var CATS = ['all', 'fav'];
     CHANNELS.forEach(function (c) { if (CATS.indexOf(c.cat) < 0) CATS.push(c.cat); });
     var listCat = 0;          // index into CATS
 
     function visible() {      // CHANNELS indexes shown under the current filter
-        var out = [];
+        var out = [], cat = CATS[listCat];
         for (var i = 0; i < CHANNELS.length; i++) {
-            if (listCat === 0 || CHANNELS[i].cat === CATS[listCat]) out.push(i);
+            var c = CHANNELS[i];
+            if (cat === 'all' || (cat === 'fav' ? isFav(c) : c.cat === cat)) out.push(i);
         }
         return out;
     }
@@ -200,26 +233,32 @@
         var body = $('list-body');
         var keepScroll = body.scrollTop;
         var idx = visible();
-        $('list-head').innerHTML = '<span class="arrow" data-act="prev">◀</span> ' + CATS[listCat] +
+        var cat = CATS[listCat];
+        $('list-head').innerHTML = '<span class="arrow" data-act="prev">◀</span> ' + T().cats[cat] +
             ' <span class="count">(' + idx.length + ')</span> <span class="arrow" data-act="next">▶</span>' +
-            (!Player.isTizen ? '<span class="close" data-act="close">✕</span>' : '');
+            (!Player.isTizen ? '<span class="close" data-act="close">✕</span>' : '') +
+            '<span class="lang-btn" data-act="lang">' + T().short[uiLang] + '</span>';
         var html = '';
         var lastCat = null;
         var selTop = 0, y = 0;
+        if (!idx.length) html = '<div class="empty">' + T().favEmpty + '</div>';
         for (var n = 0; n < idx.length; n++) {
             var i = idx[n], ch = CHANNELS[i];
-            if (listCat === 0 && ch.cat !== lastCat) {
-                html += '<div class="group-title">' + ch.cat + '</div>';
+            if (cat === 'all' && ch.cat !== lastCat) {
+                html += '<div class="group-title">' + T().cats[ch.cat] + '</div>';
                 lastCat = ch.cat; y += GROUP_H;
             }
             if (i === listSel) selTop = y;
             var cls = 'row' + (i === listSel ? ' sel' : '') + (i === current ? ' playing' : '');
+            var fav = isFav(ch);
             html += '<div class="' + cls + '" data-i="' + i + '">' +
                 '<span class="num">' + ch.num + '</span>' +
                 (ch.logo ? '<img class="logo" src="' + ch.logo + '" onerror="this.style.visibility=\'hidden\'">' : '<span class="logo"></span>') +
                 '<span class="name">' + ch.name + '</span>' +
-                '<span class="lang">' + (ch.lang === 'ગુજરાતી' ? 'ગુ' : 'हि') + '</span>' +
+                '<span class="lang">' + T().short[ch.lang] + '</span>' +
                 (failed[ch.num] ? '<span class="bad">✕</span>' : '') +
+                (Player.isTizen ? (fav ? '<span class="star on">★</span>' : '')
+                                : '<span class="star' + (fav ? ' on' : '') + '" data-fav="' + i + '">' + (fav ? '★' : '☆') + '</span>') +
                 '</div>';
             y += ROW_H;
         }
@@ -231,6 +270,7 @@
         } else {
             body.scrollTop = keepScroll;
         }
+        $('list-hint').textContent = Player.isTizen ? T().hintTv : (isTouch ? T().hintTap : T().hintClick);
     }
 
     function openList() {
@@ -238,8 +278,6 @@
         listSel = current;
         listCat = CATS.indexOf(CHANNELS[current].cat);   // open on the playing channel's group
         $('list').classList.remove('hidden');
-        if (isTouch) $('list-hint').textContent = 'ચેનલ પર tap કરો  ·  ◀ ▶ group  ·  ✕ બંધ';
-        else if (!Player.isTizen) $('list-hint').textContent = 'ચેનલ પર click કરો  ·  ◀ ▶ group  ·  ✕ બંધ';
         hideControls();
         renderList(true);
     }
@@ -249,6 +287,7 @@
     }
     function moveSel(delta) {
         var idx = visible();
+        if (!idx.length) return;
         var pos = idx.indexOf(listSel);
         if (pos < 0) pos = 0;
         if (Math.abs(delta) === 1) pos = (pos + delta + idx.length) % idx.length;
@@ -259,10 +298,25 @@
     function switchCat(dir) {
         listCat = (listCat + dir + CATS.length) % CATS.length;
         var idx = visible();
-        if (idx.indexOf(listSel) < 0) {
+        if (idx.length && idx.indexOf(listSel) < 0) {
             listSel = idx.indexOf(current) >= 0 ? current : idx[0];
         }
         renderList(true);
+    }
+
+    // ---------- language switch ----------
+    function applyLang() {
+        document.documentElement.lang = uiLang;
+        var b = document.querySelector('#controls [data-act=list]');
+        if (b) b.textContent = T().list;
+        if (listOpen) renderList();
+        if (!$('banner').classList.contains('hidden')) showBanner(bannerIdx, $('banner-status').textContent, false, false);
+    }
+    function nextLang() {
+        uiLang = UI_LANGS[(UI_LANGS.indexOf(uiLang) + 1) % UI_LANGS.length];
+        save(STORE_LANG, uiLang);
+        applyLang();
+        toast(T().langSet);
     }
 
     // ---------- touch / mouse: on-screen buttons, swipe, tappable list ----------
@@ -276,13 +330,37 @@
         clearTimeout(controlsTimer);
         $('controls').classList.add('hidden');
     }
+    function updateMuteButton() {
+        var b = document.querySelector('#controls [data-act=mute]');
+        if (b) b.textContent = Player.isMuted() ? '🔇' : '🔊';
+    }
+    function toggleFullscreen() {
+        var d = document, el = d.documentElement;
+        if (d.fullscreenElement || d.webkitFullscreenElement) {
+            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        } else if (el.requestFullscreen || el.webkitRequestFullscreen) {
+            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        } else {
+            var v = $('video');   // iPhone: only the video itself can go full screen
+            if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        }
+    }
+    if (Player.isTizen) {
+        // The TV has its own volume and is always full screen.
+        ['mute', 'full'].forEach(function (a) {
+            var b = document.querySelector('#controls [data-act=' + a + ']');
+            if (b) b.parentNode.removeChild(b);
+        });
+    }
 
     $('controls').addEventListener('click', function (e) {
         var act = e.target.getAttribute('data-act');
-        Player.unmute();
+        if (act !== 'mute') Player.unmute();
         if (act === 'up') { channelUp(); showControls(); }
         else if (act === 'down') { channelDown(); showControls(); }
         else if (act === 'list') openList();
+        else if (act === 'mute') { Player.toggleMute(); updateMuteButton(); showControls(); }
+        else if (act === 'full') { toggleFullscreen(); showControls(); }
     });
 
     $('list-head').addEventListener('click', function (e) {
@@ -290,12 +368,16 @@
         if (act === 'prev') switchCat(-1);
         else if (act === 'next') switchCat(1);
         else if (act === 'close') closeList();
+        else if (act === 'lang') nextLang();
     });
 
     $('list-body').addEventListener('click', function (e) {
+        var favIdx = e.target.getAttribute('data-fav');
+        if (favIdx !== null) { toggleFav(parseInt(favIdx, 10)); return; }
         var row = e.target.closest ? e.target.closest('.row') : null;
         if (!row) return;
         var i = parseInt(row.getAttribute('data-i'), 10);
+        Player.unmute();
         closeList();
         direction = 1;
         tune(i, { now: true });
@@ -306,6 +388,7 @@
     var touchY = null, touchX = null;
     tap.addEventListener('touchstart', function (e) {
         Player.unmute();
+        updateMuteButton();
         touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
     }, { passive: true });
     tap.addEventListener('touchend', function (e) {
@@ -326,6 +409,7 @@
     }
     tap.addEventListener('click', function () {
         Player.unmute();
+        updateMuteButton();
         if (listOpen) { closeList(); return; }
         if ($('controls').classList.contains('hidden')) {
             showBanner(current, '', false, false);
@@ -345,7 +429,7 @@
             return;
         }
         backPressedAt = now;
-        toast('ફરી BACK દબાવો તો app બંધ થશે');
+        toast(T().exitAgain);
     }
 
     // ---------- key handling ----------
@@ -358,6 +442,14 @@
         else if (k >= 96 && k <= 105) digit = k - 96;
         if (digit >= 0) { typeDigit(String(digit)); e.preventDefault(); return; }
 
+        if (k === KEY.RED || k === KEY.KEY_L) { nextLang(); e.preventDefault(); return; }
+        if (k === KEY.YELLOW || k === KEY.KEY_F) {
+            toggleFav(listOpen ? listSel : current);
+            if (!listOpen) showBanner(current, '', false, false);
+            e.preventDefault();
+            return;
+        }
+
         if (listOpen) {
             switch (k) {
                 case KEY.UP: moveSel(-1); break;
@@ -366,7 +458,9 @@
                 case KEY.CH_DOWN: case KEY.PAGE_DOWN: moveSel(8); break;
                 case KEY.LEFT: switchCat(-1); break;
                 case KEY.RIGHT: switchCat(1); break;
-                case KEY.ENTER: closeList(); direction = 1; tune(listSel, { now: true }); break;
+                case KEY.ENTER:
+                    if (!visible().length) break;
+                    closeList(); direction = 1; tune(listSel, { now: true }); break;
                 case KEY.BACK: case KEY.ESC: case KEY.BACKSPACE: case KEY.CH_LIST: closeList(); break;
                 default: return;
             }
@@ -405,6 +499,8 @@
                     if (l.indexOf('#EXTINF') === 0) {
                         var m = l.match(/tvg-id="([^"]*)"/);
                         id = m ? m[1].split('@')[0] : null; ua = null;
+                        var u = l.match(/http-user-agent="([^"]*)"/);
+                        if (u) ua = u[1];
                     } else if (l.indexOf('#EXTVLCOPT:http-user-agent=') === 0) {
                         ua = l.split('=').slice(1).join('=');
                     } else if (l && l[0] !== '#' && id) {
@@ -412,9 +508,12 @@
                         id = null;
                     }
                 }
+                var host = function (u) { var m = /^https?:\/\/([^\/:?#]+)/.exec(u || ''); return m ? m[1] : ''; };
                 CHANNELS.forEach(function (ch) {
                     var f = ch.id && byId[ch.id];
-                    if (f && f.url !== ch.url) { ch.url = f.url; if (f.ua) ch.ua = f.ua; }
+                    // Only take a new link from the same server (e.g. a new token),
+                    // never switch a channel to some other source.
+                    if (f && f.url !== ch.url && host(f.url) === host(ch.url)) { ch.url = f.url; if (f.ua) ch.ua = f.ua; }
                 });
             }).catch(function () {});
         });
@@ -422,10 +521,9 @@
 
     // ---------- start ----------
     var startIdx = 0;
-    try {
-        var saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-        CHANNELS.forEach(function (c, i) { if (c.num === saved) startIdx = i; });
-    } catch (e) {}
+    var saved = parseInt(load(STORE_CH, ''), 10);
+    CHANNELS.forEach(function (c, i) { if (c.num === saved) startIdx = i; });
+    applyLang();
     refreshLinks();
     current = startIdx;
     tune(startIdx, { now: true });

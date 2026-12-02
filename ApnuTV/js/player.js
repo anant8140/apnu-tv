@@ -152,6 +152,12 @@ var Player = (function () {
     function unmute() {
         if (Player.needsUnmute) { video.muted = false; Player.needsUnmute = false; }
     }
+    function isMuted() { return !isTizen && video.muted; }
+    function toggleMute() {
+        if (isTizen) return;
+        Player.needsUnmute = false;
+        video.muted = !video.muted;
+    }
 
-    return { isTizen: isTizen, play: play, stop: stop, unmute: unmute, needsUnmute: false };
+    return { isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute, needsUnmute: false };
 })();
