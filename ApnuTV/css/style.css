@@ -1,0 +1,184 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent; /* AVPlay video shows through on the TV */
+    font-family: "Noto Sans Gujarati", "Noto Sans Devanagari", "Samsung One", "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+}
+body.browser { background: #000; }
+
+#av-player {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+}
+#video {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #000;
+    display: none;
+}
+body.browser #video { display: block; }
+body.browser #av-player { display: none; }
+
+/* All UI is laid out on a 1920x1080 stage, scaled to fit the screen */
+#stage {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    transform-origin: 0 0;
+}
+
+.hidden { display: none !important; }
+
+/* Channel banner (top-right, like a set-top box) */
+#banner {
+    position: absolute;
+    top: 60px; right: 80px;
+    min-width: 620px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 40px;
+    border-radius: 20px;
+    background: rgba(8, 12, 28, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+#banner-num {
+    font-size: 96px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffb547;
+    min-width: 120px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+#banner-info { flex: 1; }
+#banner-name { font-size: 46px; font-weight: 600; }
+#banner-lang { font-size: 28px; color: #9fb3d9; margin-top: 4px; }
+#banner-status { font-size: 28px; color: #ffd27a; margin-top: 8px; min-height: 34px; }
+#banner-status.error { color: #ff7a7a; }
+#banner-clock {
+    font-size: 30px;
+    color: #c9d4ea;
+    align-self: flex-start;
+    white-space: nowrap;
+}
+
+/* Number being typed on the remote */
+#numentry {
+    position: absolute;
+    top: 60px; left: 80px;
+    padding: 10px 36px;
+    border-radius: 16px;
+    font-size: 120px;
+    font-weight: 700;
+    color: #ffb547;
+    background: rgba(8, 12, 28, 0.82);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 8px;
+}
+
+/* Loading spinner */
+#spinner {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 110px; height: 110px;
+    margin: -55px 0 0 -55px;
+}
+#spinner .ring {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 10px solid rgba(255, 255, 255, 0.18);
+    border-top-color: #ffb547;
+    animation: spin 0.9s linear infinite;
+    box-sizing: border-box;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Short messages at the bottom */
+#toast {
+    position: absolute;
+    left: 50%; bottom: 90px;
+    transform: translateX(-50%);
+    padding: 20px 44px;
+    border-radius: 14px;
+    font-size: 34px;
+    background: rgba(8, 12, 28, 0.88);
+    white-space: nowrap;
+}
+
+/* Channel list panel */
+#list {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(8, 12, 28, 0.93);
+    border-right: 2px solid rgba(255, 255, 255, 0.1);
+}
+#list-head {
+    font-size: 44px;
+    font-weight: 700;
+    padding: 50px 48px 24px;
+}
+#list-body {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+#list-hint {
+    font-size: 21px;
+    white-space: nowrap;
+    color: #9fb3d9;
+    padding: 24px 48px 40px;
+}
+.group-title {
+    font-size: 28px;
+    color: #ffb547;
+    padding: 22px 48px 10px;
+    letter-spacing: 1px;
+}
+.row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 76px;
+    padding: 0 40px 0 48px;
+    font-size: 34px;
+    border-left: 8px solid transparent;
+}
+.row .num {
+    width: 64px;
+    color: #9fb3d9;
+    font-variant-numeric: tabular-nums;
+}
+.row .logo {
+    width: 84px; height: 52px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 8px;
+}
+.row .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .bad { color: #ff7a7a; font-size: 28px; }
+.row .lang {
+    font-size: 22px;
+    color: #9fb3d9;
+    border: 1px solid rgba(159, 179, 217, 0.5);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+#list-head .arrow { color: #ffb547; font-size: 32px; }
+#list-head .count { color: #9fb3d9; font-size: 32px; font-weight: 400; }
+.row.playing .name { color: #ffd27a; }
+.row.sel {
+    background: rgba(255, 181, 71, 0.22);
+    border-left-color: #ffb547;
+}
