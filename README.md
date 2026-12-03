@@ -9,7 +9,7 @@ channels are included. Links are refreshed from iptv-org at app start.
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered channel list (163 free live streams; numbers never change, new channels get new numbers)
+  - `js/channels.js` – numbered channel list (161 free live streams; numbers never change, new channels get new numbers)
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip

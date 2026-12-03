@@ -826,15 +826,6 @@ var CHANNELS = [
   "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8"
  },
  {
-  "num": 69,
-  "name": "Laxmi TV Gujarati",
-  "cat": "movies",
-  "lang": "gu",
-  "id": "LaxmiTVGujarati.in",
-  "logo": "https://i.imgur.com/8wLfkl9.jpg",
-  "url": "http://27.124.71.27/Sun_Bangla/index.m3u8"
- },
- {
   "num": 70,
   "name": "Goldmines",
   "cat": "movies",
@@ -1083,7 +1074,7 @@ var CHANNELS = [
   "num": 145,
   "name": "Insync",
   "cat": "music",
-  "lang": "hi",
+  "lang": "en",
   "id": "Insync.in",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Insync.png",
   "url": "https://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8"
@@ -1146,7 +1137,7 @@ var CHANNELS = [
   "num": 148,
   "name": "History TV18",
   "cat": "infotainment",
-  "lang": "hi",
+  "lang": "en",
   "id": "HistoryTV18.in",
   "logo": "https://dtil.tmsimg.com/assets/s143133_ld_h15_aa.png?lock=720x540",
   "url": "https://amg01448-amg01448c16-samsung-in-3495.playouts.now.amagi.tv/playlist/amg01448-samsungindia-historychannelenglish-samsungin/playlist.m3u8"
@@ -1182,7 +1173,7 @@ var CHANNELS = [
   "num": 152,
   "name": "Gyan Darshan",
   "cat": "infotainment",
-  "lang": "hi",
+  "lang": "en",
   "id": "Gyandarshan.in",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GYANDARSHAN/images/LOGO_HD/image.png",
   "url": "https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8"
@@ -1218,7 +1209,7 @@ var CHANNELS = [
   "num": 95,
   "name": "Shri Shyam TV",
   "cat": "devotional",
-  "lang": "gu",
+  "lang": "hi",
   "id": "ShriShyamTV.in",
   "logo": "https://papaji.freetvindia.com/media/channels/Shri_Shyam.png",
   "url": "https://7xshreeshyam.akamaized.net/shreeshyamtv/index.m3u8"
@@ -1227,7 +1218,7 @@ var CHANNELS = [
   "num": 96,
   "name": "Lakshya TV",
   "cat": "devotional",
-  "lang": "gu",
+  "lang": "hi",
   "id": "LakshyaTV.in",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Lakshya_TV.png",
   "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:lakshyatv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
@@ -1456,15 +1447,6 @@ var CHANNELS = [
   "id": "DDSports.in",
   "logo": "https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540",
   "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8"
- },
- {
-  "num": 186,
-  "name": "Kabaddi 24x7",
-  "cat": "sports",
-  "lang": "hi",
-  "id": "Kabaddi24x7.in",
-  "logo": "https://papaji.freetvindia.com/media/kabaddi_24x7.png",
-  "url": "https://samitaorigin.tangotv.in/KABADDI24X7/SAMITAORIGIN/index.m3u8"
  },
  {
   "num": 111,

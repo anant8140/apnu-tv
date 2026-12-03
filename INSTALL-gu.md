@@ -50,18 +50,18 @@ https://anant8140.github.io/apnu-tv/
 - યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 163)
+## Channel નંબર (કુલ 161)
 | Group | નંબર |
 |---|---|
 | News | 1–45 (1–12 ગુજરાતી, 13–37, 153–155 અને 163–179 (રાજ્યવાર News18 / Zee / NDTV વગેરે) હિન્દી, 38–45 English) |
 | Serials | 46–64, 157 (DD Madhya Pradesh) |
 | Cartoons | 65–68, 139–140 |
-| Movies | 69–80, 134–138, 141–142 |
+| Movies | 70–80, 134–138, 141–142 |
 | Music | 81–87, 143–147 |
-| Infotainment | 88–91, 148–152 (History TV18, Travelxp, Love Nature, WildEarth, Gyan Darshan) |
+| Infotainment | 88–91, 148–152 (History TV18, Travelxp, Love Nature, WildEarth, Gyan Darshan: English) |
 | Devotional | 92–102, 158–162, 180–185 |
 | Business | 103–109 |
-| Sports | 110, 186 (Kabaddi 24x7) |
+| Sports | 110 |
 | Others | 111 (DD Kisan) |
 
 નવી ચેનલને 134 થી આગળના નંબર મળે છે, જેથી જૂના નંબર કદી ન બદલાય.

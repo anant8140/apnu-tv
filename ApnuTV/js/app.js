@@ -53,6 +53,7 @@
         list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
         search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
         globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
         help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"/>',
         close: '<path d="M6 6l12 12M18 6L6 18"/>',
         hd: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M11 9v6M7 12h4M14 9v6h1.5a3 3 0 000-6z"/>',
@@ -138,8 +139,13 @@
     var isFs = false;
     var sleepIdx = 0, sleepEnd = 0, sleepTimer = null, sleeping = false;
     var aspect = load(STORE_ASPECT, 'fit') === 'fill' ? 'fill' : 'fit';
+    // Languages shown at all (Settings). Hidden ones leave the list and CH+/CH- surfing.
+    var STORE_LANGS = 'apnutv.langs';
+    var shownLangs = load(STORE_LANGS, 'gu,hi,en').split(',').filter(function (l) { return ['gu', 'hi', 'en'].indexOf(l) >= 0; });
+    if (!shownLangs.length) shownLangs = ['gu', 'hi', 'en'];
+    function langShown(c) { return c.custom || shownLangs.indexOf(c.lang) >= 0; }
     var langFilter = load(STORE_LF, 'all');
-    if (['all', 'gu', 'hi', 'en'].indexOf(langFilter) < 0) langFilter = 'all';
+    if (['all', 'gu', 'hi', 'en'].indexOf(langFilter) < 0 || (langFilter !== 'all' && shownLangs.indexOf(langFilter) < 0)) langFilter = 'all';
     var pipOk = !isTV && !!document.pictureInPictureEnabled && !!video.requestPictureInPicture;
 
     function immersive() { return isTV || isFs; }
@@ -289,6 +295,12 @@
     function tune(idx, opts) {
         opts = opts || {};
         idx = (idx + CHANNELS.length) % CHANNELS.length;
+        // Surfing or skipping passes over languages hidden in Settings.
+        if ((opts.surf || opts.isSkip) && idx !== current) {
+            for (var k = 0; k < CHANNELS.length && !langShown(CHANNELS[idx]); k++) {
+                idx = (idx + (direction < 0 ? -1 : 1) + CHANNELS.length) % CHANNELS.length;
+            }
+        }
         if (idx !== current && !opts.isSkip) previous = current;
         current = idx;
         listSel = idx;
@@ -390,7 +402,7 @@
     var CATS = ['all', 'fav', 'recent'];
     CHANNELS.forEach(function (c) { if (CATS.indexOf(c.cat) < 0) CATS.push(c.cat); });
 
-    function langOk(c) { return langFilter === 'all' || c.lang === langFilter; }
+    function langOk(c) { return langShown(c) && (langFilter === 'all' || c.lang === langFilter); }
     function inCat(c, cat) {
         if (cat === 'all') return true;
         if (cat === 'fav') return isFav(c);
@@ -439,7 +451,11 @@
         chips.innerHTML = html;
         chips.scrollLeft = keep;
         var segs = document.querySelectorAll('#lang-filter [data-lf]');
-        for (var s = 0; s < segs.length; s++) segs[s].classList.toggle('on', segs[s].getAttribute('data-lf') === langFilter);
+        for (var s = 0; s < segs.length; s++) {
+            var lf = segs[s].getAttribute('data-lf');
+            segs[s].classList.toggle('on', lf === langFilter);
+            segs[s].classList.toggle('hidden', lf !== 'all' && shownLangs.indexOf(lf) < 0);
+        }
     }
 
     // follow: bring the selected / playing row into view
@@ -708,6 +724,7 @@
             case 'install': doInstall(); break;
             case 'add': openAdd(); break;
             case 'add-close': $('addbox').classList.add('hidden'); break;
+            case 'settings': openSettings(); break;
             case 'add-save': saveAdd(); break;
         }
     }
@@ -744,6 +761,7 @@
         if ((el = closest(t, '[data-fav]'))) { toggleFav(parseInt(el.getAttribute('data-fav'), 10)); return; }
         if ((el = closest(t, '[data-cat]'))) { setCat(parseInt(el.getAttribute('data-cat'), 10)); return; }
         if ((el = closest(t, '[data-lf]'))) { setLangFilter(el.getAttribute('data-lf')); return; }
+        if ((el = closest(t, '[data-lang-toggle]'))) { toggleLang(el.getAttribute('data-lang-toggle')); return; }
         if ((el = closest(t, '.row'))) {
             if (immersive()) closeList();
             direction = 1;
@@ -1207,6 +1225,34 @@
     });
 
     // ---------- add your own channel or playlist (website) ----------
+    // ---------- settings: which languages to show ----------
+    function openSettings() {
+        renderSettings();
+        $('addbox').classList.remove('hidden');
+    }
+    function renderSettings() {
+        var t = T(), names = { gu: 'ગુજરાતી', hi: 'हिन्दी', en: 'English' };
+        var h = '<div class="help-card add-card"><div class="help-head"><b>' + t.settings + '</b>' +
+            '<button class="pill-btn" data-act="add-close"><span class="ic">' + svg('close') + '</span></button></div>' +
+            '<div class="add-list-title">' + t.showLangs + '</div><div class="lang-toggles">';
+        ['gu', 'hi', 'en'].forEach(function (l) {
+            var on = shownLangs.indexOf(l) >= 0;
+            var n = CHANNELS.filter(function (c) { return c.lang === l; }).length;
+            h += '<button class="lang-toggle' + (on ? ' on' : '') + '" data-lang-toggle="' + l + '">' +
+                '<span class="tick">' + (on ? '✓' : '') + '</span><span class="name">' + names[l] + '</span><span class="n">' + n + '</span></button>';
+        });
+        $('addbox').innerHTML = h + '</div><p class="add-note">' + t.settingsNote + '</p></div>';
+    }
+    function toggleLang(l) {
+        var i = shownLangs.indexOf(l);
+        if (i >= 0) { if (shownLangs.length === 1) { toast(T().keepOneLang); return; } shownLangs.splice(i, 1); }
+        else shownLangs.push(l);
+        save(STORE_LANGS, shownLangs.join(','));
+        if (langFilter !== 'all' && shownLangs.indexOf(langFilter) < 0) setLangFilter('all');
+        renderSettings();
+        renderList();
+    }
+
     function openAdd() {
         if (isTV) return;
         renderAdd();

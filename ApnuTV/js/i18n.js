@@ -12,7 +12,7 @@ var I18N = {
         status: { load: 'Connecting', live: 'Live', off: 'Offline', stop: 'Stopped' },
         btn: {
             quality: 'Quality', multi: 'Multi', install: 'Install', add: 'Add channel', volume: 'Volume', prev: 'Prev', next: 'Next', fav: 'Favourite', mute: 'Sound', sleep: 'Sleep', aspect: 'Fill',
-            pip: 'Mini', theater: 'Wide', full: 'Full', list: 'Channels', lang: 'Language', help: 'Help', allLangs: 'All'
+            pip: 'Mini', theater: 'Wide', full: 'Full', list: 'Channels', lang: 'Language', help: 'Help', settings: 'Settings', allLangs: 'All'
         },
         q: { auto: 'Auto', saver: 'Saver', best: 'Best' },
         qualitySet: 'Quality: {n}',
@@ -21,7 +21,7 @@ var I18N = {
         multiTitle: 'Multi-view', multiHint: 'Tap a picture to hear it',
         addTitle: 'Add your own channel', addUrl: 'Link: a .m3u8 stream or a .m3u playlist', addName: 'Name (optional)',
         addSave: 'Add', addBad: 'Paste a link that starts with http', addFail: 'Could not read that link (dead, or the site blocks browsers).',
-        addDone: 'Added {n} channel(s) to My channels', addNote: 'Only add free, legal links. They are saved on this device only.',
+        addDone: 'Added {n} channel(s) to My channels', addNote: 'Only add free, legal links. They are saved on this device only.', settings: 'Settings', showLangs: 'Show channels in', settingsNote: 'Hidden languages leave the list and CH+ / CH−. Saved on this device.', keepOneLang: 'Keep at least one language',
         myList: 'Your channels', remove: 'Remove',
         installHint: 'iPhone: tap Share, then “Add to Home Screen”. Chrome: menu ⋮ → Install app.', installed: 'Installed ✓',
         search: 'Search channel or number',
@@ -78,7 +78,7 @@ var I18N = {
         status: { load: 'જોડાય છે', live: 'લાઇવ', off: 'બંધ', stop: 'અટકાવ્યું' },
         btn: {
             quality: 'ક્વોલિટી', multi: 'મલ્ટી', install: 'Install', add: 'ચેનલ ઉમેરો', volume: 'અવાજ', prev: 'પાછળ', next: 'આગળ', fav: 'મનપસંદ', mute: 'અવાજ', sleep: 'ટાઇમર', aspect: 'ફુલ',
-            pip: 'નાનું', theater: 'પહોળું', full: 'આખી', list: 'ચેનલ', lang: 'ભાષા', help: 'મદદ', allLangs: 'બધી'
+            pip: 'નાનું', theater: 'પહોળું', full: 'આખી', list: 'ચેનલ', lang: 'ભાષા', help: 'મદદ', settings: 'સેટિંગ્સ', allLangs: 'બધી'
         },
         q: { auto: 'Auto', saver: 'બચત', best: 'બેસ્ટ' },
         qualitySet: 'ક્વોલિટી: {n}',
@@ -87,7 +87,7 @@ var I18N = {
         multiTitle: 'એક સાથે ઘણી ચેનલ', multiHint: 'જેનો અવાજ સાંભળવો હોય એના પર tap કરો',
         addTitle: 'તમારી ચેનલ ઉમેરો', addUrl: 'Link: .m3u8 stream કે .m3u playlist', addName: 'નામ (ઇચ્છો તો)',
         addSave: 'ઉમેરો', addBad: 'http થી શરૂ થતી link નાખો', addFail: 'આ link ખૂલી નહીં (બંધ છે, અથવા site browser ને રોકે છે).',
-        addDone: '{n} ચેનલ "મારી ચેનલ" માં ઉમેરી', addNote: 'ફક્ત મફત અને કાયદેસર links ઉમેરો. એ ફક્ત આ device પર સચવાય છે.',
+        addDone: '{n} ચેનલ "મારી ચેનલ" માં ઉમેરી', addNote: 'ફક્ત મફત અને કાયદેસર links ઉમેરો. એ ફક્ત આ device પર સચવાય છે.', settings: 'સેટિંગ્સ', showLangs: 'આ ભાષાની ચેનલ બતાવો', settingsNote: 'બંધ કરેલી ભાષાની ચેનલ યાદીમાં અને CH+ / CH− માં નહીં આવે. આ device પર સચવાય છે.', keepOneLang: 'ઓછામાં ઓછી એક ભાષા રાખો',
         myList: 'તમારી ચેનલ', remove: 'કાઢો',
         installHint: 'iPhone: Share દબાવો, પછી “Add to Home Screen”. Chrome: મેનુ ⋮ → Install app.', installed: 'Install થઈ ગયું ✓',
         search: 'ચેનલ કે નંબર શોધો',
@@ -144,7 +144,7 @@ var I18N = {
         status: { load: 'जुड़ रहा है', live: 'लाइव', off: 'बंद', stop: 'रुका' },
         btn: {
             quality: 'क्वालिटी', multi: 'मल्टी', install: 'Install', add: 'चैनल जोड़ें', volume: 'आवाज़', prev: 'पीछे', next: 'आगे', fav: 'पसंदीदा', mute: 'आवाज़', sleep: 'टाइमर', aspect: 'फुल',
-            pip: 'छोटा', theater: 'चौड़ा', full: 'पूरी', list: 'चैनल', lang: 'भाषा', help: 'मदद', allLangs: 'सभी'
+            pip: 'छोटा', theater: 'चौड़ा', full: 'पूरी', list: 'चैनल', lang: 'भाषा', help: 'मदद', settings: 'सेटिंग्स', allLangs: 'सभी'
         },
         q: { auto: 'Auto', saver: 'बचत', best: 'बेस्ट' },
         qualitySet: 'क्वालिटी: {n}',
@@ -153,7 +153,7 @@ var I18N = {
         multiTitle: 'एक साथ कई चैनल', multiHint: 'जिसकी आवाज़ सुननी हो, उस पर टैप करें',
         addTitle: 'अपना चैनल जोड़ें', addUrl: 'लिंक: .m3u8 स्ट्रीम या .m3u प्लेलिस्ट', addName: 'नाम (चाहें तो)',
         addSave: 'जोड़ें', addBad: 'http से शुरू होने वाला लिंक डालें', addFail: 'यह लिंक नहीं खुला (बंद है, या साइट ब्राउज़र को रोकती है)।',
-        addDone: '{n} चैनल "मेरे चैनल" में जोड़े', addNote: 'सिर्फ़ मुफ़्त और कानूनी लिंक जोड़ें। ये सिर्फ़ इसी डिवाइस पर सेव होते हैं।',
+        addDone: '{n} चैनल "मेरे चैनल" में जोड़े', addNote: 'सिर्फ़ मुफ़्त और कानूनी लिंक जोड़ें। ये सिर्फ़ इसी डिवाइस पर सेव होते हैं।', settings: 'सेटिंग्स', showLangs: 'इन भाषाओं के चैनल दिखाएँ', settingsNote: 'बंद की गई भाषा के चैनल सूची और CH+ / CH− में नहीं आएँगे। इसी डिवाइस पर सेव होता है।', keepOneLang: 'कम से कम एक भाषा रखें',
         myList: 'आपके चैनल', remove: 'हटाएँ',
         installHint: 'iPhone: Share दबाएँ, फिर “Add to Home Screen”. Chrome: मेनू ⋮ → Install app.', installed: 'Install हो गया ✓',
         search: 'चैनल या नंबर खोजें',
