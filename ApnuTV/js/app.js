@@ -1380,7 +1380,8 @@
     tick();
     refreshLinks();
     loadData();
-    tune(startIdx, { now: true, surf: true });
+    var linkedChannel = !isTV && fromHash === CHANNELS[startIdx].num;
+    tune(startIdx, { now: true, surf: !linkedChannel });
     setTimeout(probeAll, 4000);
     setInterval(probeAll, 15 * 60000);
 })();
