@@ -775,12 +775,12 @@ var CHANNELS = [
  },
  {
   "num": 86,
-  "name": "Mastiii",
+  "name": "Epic Music",
   "cat": "music",
   "lang": "hi",
-  "id": "Mastiii.in",
-  "logo": "https://i.imgur.com/lxgXHx4.png",
-  "url": "https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8"
+  "id": "EpicMusic.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png",
+  "url": "https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8"
  },
  {
   "num": 87,
