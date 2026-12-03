@@ -795,6 +795,28 @@ var CHANNELS = [
  },
  {
   "num": 76,
+  "name": "KidDo MATIX",
+  "cat": "cartoons",
+  "lang": "hi",
+  "id": "KidDoMATIX.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4600008T4_20260623T015209SQUARE.png",
+  "url": "https://cc-le0kohm4qt3mk.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-le0kohm4qt3mk/OTM/OTM_KiddoMatix-SCTE_SAMSUNG/playlist.m3u8",
+  "refresh": false,
+  "legacyNum": 794
+ },
+ {
+  "num": 77,
+  "name": "Hooray Kids",
+  "cat": "cartoons",
+  "lang": "hi",
+  "id": "HoorayKids.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4600009F9_20260623T015044SQUARE.png",
+  "url": "https://cc-hcf2o1ghsvvdu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hcf2o1ghsvvdu/OTM/OTM_HoorayKids-SCTE_SAMSUNG/playlist.m3u8",
+  "refresh": false,
+  "legacyNum": 795
+ },
+ {
+  "num": 78,
   "name": "Epic Kids",
   "cat": "cartoons",
   "lang": "hi",
@@ -804,7 +826,7 @@ var CHANNELS = [
   "legacyNum": 68
  },
  {
-  "num": 77,
+  "num": 79,
   "name": "The Jungle Book",
   "cat": "cartoons",
   "lang": "hi",
@@ -814,7 +836,7 @@ var CHANNELS = [
   "legacyNum": 67
  },
  {
-  "num": 78,
+  "num": 80,
   "name": "Unique TV",
   "cat": "cartoons",
   "lang": "hi",
@@ -831,7 +853,7 @@ var CHANNELS = [
   "legacyNum": 788
  },
  {
-  "num": 79,
+  "num": 81,
   "name": "Mr Bean Animated",
   "cat": "cartoons",
   "lang": "en",
@@ -841,7 +863,7 @@ var CHANNELS = [
   "legacyNum": 139
  },
  {
-  "num": 80,
+  "num": 82,
   "name": "Baby Shark TV",
   "cat": "cartoons",
   "lang": "en",
@@ -851,7 +873,7 @@ var CHANNELS = [
   "legacyNum": 140
  },
  {
-  "num": 81,
+  "num": 83,
   "name": "TV9 Gujarati",
   "cat": "news",
   "lang": "gu",
@@ -861,7 +883,7 @@ var CHANNELS = [
   "legacyNum": 1
  },
  {
-  "num": 82,
+  "num": 84,
   "name": "Aaj Tak",
   "cat": "news",
   "lang": "hi",
@@ -871,7 +893,7 @@ var CHANNELS = [
   "legacyNum": 13
  },
  {
-  "num": 83,
+  "num": 85,
   "name": "ABP Asmita",
   "cat": "news",
   "lang": "gu",
@@ -881,7 +903,7 @@ var CHANNELS = [
   "legacyNum": 3
  },
  {
-  "num": 84,
+  "num": 86,
   "name": "ABP News",
   "cat": "news",
   "lang": "hi",
@@ -891,7 +913,7 @@ var CHANNELS = [
   "legacyNum": 14
  },
  {
-  "num": 85,
+  "num": 87,
   "name": "Sandesh News",
   "cat": "news",
   "lang": "gu",
@@ -901,7 +923,7 @@ var CHANNELS = [
   "legacyNum": 2
  },
  {
-  "num": 86,
+  "num": 88,
   "name": "India TV",
   "cat": "news",
   "lang": "hi",
@@ -911,7 +933,7 @@ var CHANNELS = [
   "legacyNum": 15
  },
  {
-  "num": 87,
+  "num": 89,
   "name": "News18 Gujarati",
   "cat": "news",
   "lang": "gu",
@@ -921,7 +943,7 @@ var CHANNELS = [
   "legacyNum": 6
  },
  {
-  "num": 88,
+  "num": 90,
   "name": "News18 India",
   "cat": "news",
   "lang": "hi",
@@ -931,7 +953,7 @@ var CHANNELS = [
   "legacyNum": 17
  },
  {
-  "num": 89,
+  "num": 91,
   "name": "Zee 24 Kalak",
   "cat": "news",
   "lang": "gu",
@@ -941,7 +963,7 @@ var CHANNELS = [
   "legacyNum": 7
  },
  {
-  "num": 90,
+  "num": 92,
   "name": "Zee News",
   "cat": "news",
   "lang": "hi",
@@ -951,7 +973,7 @@ var CHANNELS = [
   "legacyNum": 16
  },
  {
-  "num": 91,
+  "num": 93,
   "name": "NDTV India",
   "cat": "news",
   "lang": "hi",
@@ -961,7 +983,7 @@ var CHANNELS = [
   "legacyNum": 18
  },
  {
-  "num": 92,
+  "num": 94,
   "name": "Republic Bharat",
   "cat": "news",
   "lang": "hi",
@@ -971,7 +993,7 @@ var CHANNELS = [
   "legacyNum": 19
  },
  {
-  "num": 93,
+  "num": 95,
   "name": "TV9 Bharatvarsh",
   "cat": "news",
   "lang": "hi",
@@ -981,7 +1003,7 @@ var CHANNELS = [
   "legacyNum": 20
  },
  {
-  "num": 94,
+  "num": 96,
   "name": "VTV News",
   "cat": "news",
   "lang": "gu",
@@ -991,7 +1013,7 @@ var CHANNELS = [
   "legacyNum": 5
  },
  {
-  "num": 95,
+  "num": 97,
   "name": "Gujarat First",
   "cat": "news",
   "lang": "gu",
@@ -1001,7 +1023,7 @@ var CHANNELS = [
   "legacyNum": 8
  },
  {
-  "num": 96,
+  "num": 98,
   "name": "Times Now Navbharat",
   "cat": "news",
   "lang": "hi",
@@ -1011,7 +1033,7 @@ var CHANNELS = [
   "legacyNum": 21
  },
  {
-  "num": 97,
+  "num": 99,
   "name": "DD News",
   "cat": "news",
   "lang": "hi",
@@ -1021,7 +1043,7 @@ var CHANNELS = [
   "legacyNum": 23
  },
  {
-  "num": 98,
+  "num": 100,
   "name": "Sansad TV 1 HD",
   "cat": "news",
   "lang": "hi",
@@ -1031,7 +1053,7 @@ var CHANNELS = [
   "legacyNum": 24
  },
  {
-  "num": 99,
+  "num": 101,
   "name": "GS TV",
   "cat": "news",
   "lang": "gu",
@@ -1041,7 +1063,7 @@ var CHANNELS = [
   "legacyNum": 4
  },
  {
-  "num": 100,
+  "num": 102,
   "name": "Mantavya News",
   "cat": "news",
   "lang": "gu",
@@ -1051,7 +1073,7 @@ var CHANNELS = [
   "legacyNum": 9
  },
  {
-  "num": 101,
+  "num": 103,
   "name": "India News Gujarati",
   "cat": "news",
   "lang": "gu",
@@ -1061,7 +1083,7 @@ var CHANNELS = [
   "legacyNum": 10
  },
  {
-  "num": 102,
+  "num": 104,
   "name": "News Capital Gujarat",
   "cat": "news",
   "lang": "gu",
@@ -1071,7 +1093,7 @@ var CHANNELS = [
   "legacyNum": 11
  },
  {
-  "num": 103,
+  "num": 105,
   "name": "TV13 Gujarati",
   "cat": "news",
   "lang": "gu",
@@ -1081,7 +1103,7 @@ var CHANNELS = [
   "legacyNum": 12
  },
  {
-  "num": 104,
+  "num": 106,
   "name": "News Nation",
   "cat": "news",
   "lang": "hi",
@@ -1091,7 +1113,7 @@ var CHANNELS = [
   "legacyNum": 22
  },
  {
-  "num": 105,
+  "num": 107,
   "name": "Zee Bharat",
   "cat": "news",
   "lang": "hi",
@@ -1101,7 +1123,7 @@ var CHANNELS = [
   "legacyNum": 25
  },
  {
-  "num": 106,
+  "num": 108,
   "name": "ABP Ganga",
   "cat": "news",
   "lang": "hi",
@@ -1111,7 +1133,7 @@ var CHANNELS = [
   "legacyNum": 26
  },
  {
-  "num": 107,
+  "num": 109,
   "name": "Good News Today",
   "cat": "news",
   "lang": "hi",
@@ -1121,7 +1143,7 @@ var CHANNELS = [
   "legacyNum": 27
  },
  {
-  "num": 108,
+  "num": 110,
   "name": "India TV Speed News",
   "cat": "news",
   "lang": "hi",
@@ -1131,7 +1153,7 @@ var CHANNELS = [
   "legacyNum": 28
  },
  {
-  "num": 109,
+  "num": 111,
   "name": "Kadak",
   "cat": "news",
   "lang": "hi",
@@ -1141,7 +1163,7 @@ var CHANNELS = [
   "legacyNum": 29
  },
  {
-  "num": 110,
+  "num": 112,
   "name": "Lokmat Bharat",
   "cat": "news",
   "lang": "hi",
@@ -1151,7 +1173,7 @@ var CHANNELS = [
   "legacyNum": 30
  },
  {
-  "num": 111,
+  "num": 113,
   "name": "TV7 Bharat",
   "cat": "news",
   "lang": "hi",
@@ -1161,7 +1183,7 @@ var CHANNELS = [
   "legacyNum": 31
  },
  {
-  "num": 112,
+  "num": 114,
   "name": "Bharat24",
   "cat": "news",
   "lang": "hi",
@@ -1171,7 +1193,7 @@ var CHANNELS = [
   "legacyNum": 32
  },
  {
-  "num": 113,
+  "num": 115,
   "name": "Sudarshan News",
   "cat": "news",
   "lang": "hi",
@@ -1181,7 +1203,7 @@ var CHANNELS = [
   "legacyNum": 33
  },
  {
-  "num": 114,
+  "num": 116,
   "name": "News 24 (India)",
   "cat": "news",
   "lang": "hi",
@@ -1191,7 +1213,7 @@ var CHANNELS = [
   "legacyNum": 34
  },
  {
-  "num": 115,
+  "num": 117,
   "name": "India News",
   "cat": "news",
   "lang": "hi",
@@ -1202,7 +1224,7 @@ var CHANNELS = [
   "legacyNum": 35
  },
  {
-  "num": 116,
+  "num": 118,
   "name": "IBC 24",
   "cat": "news",
   "lang": "hi",
@@ -1212,7 +1234,7 @@ var CHANNELS = [
   "legacyNum": 36
  },
  {
-  "num": 117,
+  "num": 119,
   "name": "Vande Bharat News",
   "cat": "news",
   "lang": "hi",
@@ -1222,7 +1244,7 @@ var CHANNELS = [
   "legacyNum": 37
  },
  {
-  "num": 118,
+  "num": 120,
   "name": "APN News",
   "cat": "news",
   "lang": "hi",
@@ -1232,7 +1254,7 @@ var CHANNELS = [
   "legacyNum": 153
  },
  {
-  "num": 119,
+  "num": 121,
   "name": "Jantantra TV",
   "cat": "news",
   "lang": "hi",
@@ -1242,7 +1264,7 @@ var CHANNELS = [
   "legacyNum": 154
  },
  {
-  "num": 120,
+  "num": 122,
   "name": "Sansad TV 2 HD",
   "cat": "news",
   "lang": "hi",
@@ -1252,7 +1274,7 @@ var CHANNELS = [
   "legacyNum": 155
  },
  {
-  "num": 121,
+  "num": 123,
   "name": "Bharat Samachar",
   "cat": "news",
   "lang": "hi",
@@ -1262,7 +1284,7 @@ var CHANNELS = [
   "legacyNum": 163
  },
  {
-  "num": 122,
+  "num": 124,
   "name": "India Daily Live",
   "cat": "news",
   "lang": "hi",
@@ -1272,7 +1294,7 @@ var CHANNELS = [
   "legacyNum": 164
  },
  {
-  "num": 123,
+  "num": 125,
   "name": "India News Rajasthan",
   "cat": "news",
   "lang": "hi",
@@ -1282,7 +1304,7 @@ var CHANNELS = [
   "legacyNum": 165
  },
  {
-  "num": 124,
+  "num": 126,
   "name": "India News Uttar Pradesh",
   "cat": "news",
   "lang": "hi",
@@ -1292,7 +1314,7 @@ var CHANNELS = [
   "legacyNum": 166
  },
  {
-  "num": 125,
+  "num": 127,
   "name": "NDTV Madhya Pradesh Chhattisgarh",
   "cat": "news",
   "lang": "hi",
@@ -1302,7 +1324,7 @@ var CHANNELS = [
   "legacyNum": 167
  },
  {
-  "num": 126,
+  "num": 128,
   "name": "NDTV Rajasthan",
   "cat": "news",
   "lang": "hi",
@@ -1312,7 +1334,7 @@ var CHANNELS = [
   "legacyNum": 168
  },
  {
-  "num": 127,
+  "num": 129,
   "name": "News18 Bihar Jharkhand",
   "cat": "news",
   "lang": "hi",
@@ -1322,7 +1344,7 @@ var CHANNELS = [
   "legacyNum": 169
  },
  {
-  "num": 128,
+  "num": 130,
   "name": "News18 Delhi NCR JK",
   "cat": "news",
   "lang": "hi",
@@ -1332,7 +1354,7 @@ var CHANNELS = [
   "legacyNum": 170
  },
  {
-  "num": 129,
+  "num": 131,
   "name": "News18 Madhya Pradesh / Chhattisgarh",
   "cat": "news",
   "lang": "hi",
@@ -1342,7 +1364,7 @@ var CHANNELS = [
   "legacyNum": 171
  },
  {
-  "num": 130,
+  "num": 132,
   "name": "News18 Punjab / Haryana / Himachal",
   "cat": "news",
   "lang": "hi",
@@ -1352,7 +1374,7 @@ var CHANNELS = [
   "legacyNum": 172
  },
  {
-  "num": 131,
+  "num": 133,
   "name": "News18 Rajasthan",
   "cat": "news",
   "lang": "hi",
@@ -1362,7 +1384,7 @@ var CHANNELS = [
   "legacyNum": 173
  },
  {
-  "num": 132,
+  "num": 134,
   "name": "News18 Uttar Pradesh Uttarakhand",
   "cat": "news",
   "lang": "hi",
@@ -1372,7 +1394,7 @@ var CHANNELS = [
   "legacyNum": 174
  },
  {
-  "num": 133,
+  "num": 135,
   "name": "Sach Bedhadak",
   "cat": "news",
   "lang": "hi",
@@ -1382,7 +1404,7 @@ var CHANNELS = [
   "legacyNum": 175
  },
  {
-  "num": 134,
+  "num": 136,
   "name": "Vistaar News",
   "cat": "news",
   "lang": "hi",
@@ -1392,7 +1414,7 @@ var CHANNELS = [
   "legacyNum": 176
  },
  {
-  "num": 135,
+  "num": 137,
   "name": "Zee Delhi NCR Haryana",
   "cat": "news",
   "lang": "hi",
@@ -1402,7 +1424,7 @@ var CHANNELS = [
   "legacyNum": 177
  },
  {
-  "num": 136,
+  "num": 138,
   "name": "Zee Madhya Pradesh Chhattisgarh",
   "cat": "news",
   "lang": "hi",
@@ -1412,7 +1434,7 @@ var CHANNELS = [
   "legacyNum": 178
  },
  {
-  "num": 137,
+  "num": 139,
   "name": "Zee Rajasthan",
   "cat": "news",
   "lang": "hi",
@@ -1422,7 +1444,7 @@ var CHANNELS = [
   "legacyNum": 179
  },
  {
-  "num": 138,
+  "num": 140,
   "name": "India Today",
   "cat": "news",
   "lang": "en",
@@ -1432,7 +1454,7 @@ var CHANNELS = [
   "legacyNum": 38
  },
  {
-  "num": 139,
+  "num": 141,
   "name": "CNN News 18",
   "cat": "news",
   "lang": "en",
@@ -1442,7 +1464,7 @@ var CHANNELS = [
   "legacyNum": 39
  },
  {
-  "num": 140,
+  "num": 142,
   "name": "NDTV",
   "cat": "news",
   "lang": "en",
@@ -1452,7 +1474,7 @@ var CHANNELS = [
   "legacyNum": 40
  },
  {
-  "num": 141,
+  "num": 143,
   "name": "Republic TV",
   "cat": "news",
   "lang": "en",
@@ -1462,7 +1484,7 @@ var CHANNELS = [
   "legacyNum": 41
  },
  {
-  "num": 142,
+  "num": 144,
   "name": "News9Live",
   "cat": "news",
   "lang": "en",
@@ -1472,7 +1494,7 @@ var CHANNELS = [
   "legacyNum": 42
  },
  {
-  "num": 143,
+  "num": 145,
   "name": "Mirror Now",
   "cat": "news",
   "lang": "en",
@@ -1482,7 +1504,7 @@ var CHANNELS = [
   "legacyNum": 43
  },
  {
-  "num": 144,
+  "num": 146,
   "name": "NewsX",
   "cat": "news",
   "lang": "en",
@@ -1492,7 +1514,7 @@ var CHANNELS = [
   "legacyNum": 44
  },
  {
-  "num": 145,
+  "num": 147,
   "name": "DD India",
   "cat": "news",
   "lang": "en",
@@ -1503,7 +1525,7 @@ var CHANNELS = [
   "legacyNum": 45
  },
  {
-  "num": 146,
+  "num": 148,
   "name": "Aaj Ki Khabar",
   "cat": "news",
   "lang": "hi",
@@ -1514,7 +1536,7 @@ var CHANNELS = [
   "legacyNum": 701
  },
  {
-  "num": 147,
+  "num": 149,
   "name": "Asian News",
   "cat": "news",
   "lang": "hi",
@@ -1525,7 +1547,7 @@ var CHANNELS = [
   "legacyNum": 702
  },
  {
-  "num": 148,
+  "num": 150,
   "name": "Awaaz India TV",
   "cat": "news",
   "lang": "hi",
@@ -1536,7 +1558,7 @@ var CHANNELS = [
   "legacyNum": 703
  },
  {
-  "num": 149,
+  "num": 151,
   "name": "Bansal News",
   "cat": "news",
   "lang": "hi",
@@ -1547,7 +1569,7 @@ var CHANNELS = [
   "legacyNum": 704
  },
  {
-  "num": 150,
+  "num": 152,
   "name": "Bharat AtoZ",
   "cat": "news",
   "lang": "hi",
@@ -1558,7 +1580,7 @@ var CHANNELS = [
   "legacyNum": 705
  },
  {
-  "num": 151,
+  "num": 153,
   "name": "BSTV",
   "cat": "news",
   "lang": "hi",
@@ -1569,7 +1591,7 @@ var CHANNELS = [
   "legacyNum": 706
  },
  {
-  "num": 152,
+  "num": 154,
   "name": "Hindi Khabar",
   "cat": "news",
   "lang": "hi",
@@ -1580,7 +1602,7 @@ var CHANNELS = [
   "legacyNum": 707
  },
  {
-  "num": 153,
+  "num": 155,
   "name": "HNN 24x7",
   "cat": "news",
   "lang": "hi",
@@ -1591,7 +1613,7 @@ var CHANNELS = [
   "legacyNum": 708
  },
  {
-  "num": 154,
+  "num": 156,
   "name": "HSTV",
   "cat": "news",
   "lang": "hi",
@@ -1602,7 +1624,7 @@ var CHANNELS = [
   "legacyNum": 709
  },
  {
-  "num": 155,
+  "num": 157,
   "name": "IN 24 News",
   "cat": "news",
   "lang": "hi",
@@ -1613,7 +1635,7 @@ var CHANNELS = [
   "legacyNum": 710
  },
  {
-  "num": 156,
+  "num": 158,
   "name": "Ind 24",
   "cat": "news",
   "lang": "hi",
@@ -1624,7 +1646,7 @@ var CHANNELS = [
   "legacyNum": 711
  },
  {
-  "num": 157,
+  "num": 159,
   "name": "India Voice",
   "cat": "news",
   "lang": "hi",
@@ -1635,7 +1657,7 @@ var CHANNELS = [
   "legacyNum": 712
  },
  {
-  "num": 158,
+  "num": 160,
   "name": "JK 24x7 News",
   "cat": "news",
   "lang": "hi",
@@ -1646,7 +1668,7 @@ var CHANNELS = [
   "legacyNum": 713
  },
  {
-  "num": 159,
+  "num": 161,
   "name": "KBC News",
   "cat": "news",
   "lang": "hi",
@@ -1657,7 +1679,7 @@ var CHANNELS = [
   "legacyNum": 714
  },
  {
-  "num": 160,
+  "num": 162,
   "name": "KBP Times",
   "cat": "news",
   "lang": "hi",
@@ -1668,7 +1690,7 @@ var CHANNELS = [
   "legacyNum": 715
  },
  {
-  "num": 161,
+  "num": 163,
   "name": "Media9",
   "cat": "news",
   "lang": "hi",
@@ -1679,7 +1701,7 @@ var CHANNELS = [
   "legacyNum": 716
  },
  {
-  "num": 162,
+  "num": 164,
   "name": "Prime News",
   "cat": "news",
   "lang": "hi",
@@ -1690,7 +1712,7 @@ var CHANNELS = [
   "legacyNum": 717
  },
  {
-  "num": 163,
+  "num": 165,
   "name": "Swadesh News",
   "cat": "news",
   "lang": "hi",
@@ -1701,7 +1723,7 @@ var CHANNELS = [
   "legacyNum": 718
  },
  {
-  "num": 164,
+  "num": 166,
   "name": "TV7 National",
   "cat": "news",
   "lang": "hi",
@@ -1712,7 +1734,7 @@ var CHANNELS = [
   "legacyNum": 719
  },
  {
-  "num": 165,
+  "num": 167,
   "name": "News Nation 81",
   "cat": "news",
   "lang": "hi",
@@ -1723,7 +1745,7 @@ var CHANNELS = [
   "legacyNum": 734
  },
  {
-  "num": 166,
+  "num": 168,
   "name": "ABC News",
   "cat": "news",
   "lang": "hi",
@@ -1734,7 +1756,7 @@ var CHANNELS = [
   "legacyNum": 737
  },
  {
-  "num": 167,
+  "num": 169,
   "name": "ANB News",
   "cat": "news",
   "lang": "hi",
@@ -1745,7 +1767,7 @@ var CHANNELS = [
   "legacyNum": 738
  },
  {
-  "num": 168,
+  "num": 170,
   "name": "C-10",
   "cat": "news",
   "lang": "hi",
@@ -1756,7 +1778,7 @@ var CHANNELS = [
   "legacyNum": 744
  },
  {
-  "num": 169,
+  "num": 171,
   "name": "DNN",
   "cat": "news",
   "lang": "hi",
@@ -1767,7 +1789,7 @@ var CHANNELS = [
   "legacyNum": 750
  },
  {
-  "num": 170,
+  "num": 172,
   "name": "K News India",
   "cat": "news",
   "lang": "hi",
@@ -1778,7 +1800,7 @@ var CHANNELS = [
   "legacyNum": 757
  },
  {
-  "num": 171,
+  "num": 173,
   "name": "News State MP & CHG",
   "cat": "news",
   "lang": "hi",
@@ -1794,7 +1816,7 @@ var CHANNELS = [
   "legacyNum": 759
  },
  {
-  "num": 172,
+  "num": 174,
   "name": "Raftaar Media",
   "cat": "news",
   "lang": "hi",
@@ -1805,7 +1827,7 @@ var CHANNELS = [
   "legacyNum": 760
  },
  {
-  "num": 173,
+  "num": 175,
   "name": "Samachar Plus 24x7",
   "cat": "news",
   "lang": "hi",
@@ -1816,7 +1838,7 @@ var CHANNELS = [
   "legacyNum": 761
  },
  {
-  "num": 174,
+  "num": 176,
   "name": "TNP News",
   "cat": "news",
   "lang": "hi",
@@ -1827,7 +1849,7 @@ var CHANNELS = [
   "legacyNum": 764
  },
  {
-  "num": 175,
+  "num": 177,
   "name": "TV45",
   "cat": "news",
   "lang": "hi",
@@ -1838,7 +1860,7 @@ var CHANNELS = [
   "legacyNum": 765
  },
  {
-  "num": 176,
+  "num": 178,
   "name": "TVN News",
   "cat": "news",
   "lang": "hi",
@@ -1849,7 +1871,7 @@ var CHANNELS = [
   "legacyNum": 766
  },
  {
-  "num": 177,
+  "num": 179,
   "name": "Taaza TV",
   "cat": "news",
   "lang": "hi",
@@ -1860,7 +1882,7 @@ var CHANNELS = [
   "legacyNum": 767
  },
  {
-  "num": 178,
+  "num": 180,
   "name": "Total TV Haryana",
   "cat": "news",
   "lang": "hi",
@@ -1871,7 +1893,7 @@ var CHANNELS = [
   "legacyNum": 768
  },
  {
-  "num": 179,
+  "num": 181,
   "name": "Zee Uttar Pradesh/Uttarakhand",
   "cat": "news",
   "lang": "hi",
@@ -1882,7 +1904,7 @@ var CHANNELS = [
   "legacyNum": 769
  },
  {
-  "num": 180,
+  "num": 182,
   "name": "First India News",
   "cat": "news",
   "lang": "hi",
@@ -1898,7 +1920,7 @@ var CHANNELS = [
   "legacyNum": 772
  },
  {
-  "num": 181,
+  "num": 183,
   "name": "Live Times",
   "cat": "news",
   "lang": "hi",
@@ -1914,7 +1936,7 @@ var CHANNELS = [
   "legacyNum": 773
  },
  {
-  "num": 182,
+  "num": 184,
   "name": "Sadhna News Madhya Pradesh / Chhattisgarh",
   "cat": "news",
   "lang": "hi",
@@ -1925,7 +1947,7 @@ var CHANNELS = [
   "legacyNum": 774
  },
  {
-  "num": 183,
+  "num": 185,
   "name": "TV27 News",
   "cat": "news",
   "lang": "hi",
@@ -1936,7 +1958,7 @@ var CHANNELS = [
   "legacyNum": 775
  },
  {
-  "num": 184,
+  "num": 186,
   "name": "India News Haryana",
   "cat": "news",
   "lang": "hi",
@@ -1948,7 +1970,7 @@ var CHANNELS = [
   "legacyNum": 781
  },
  {
-  "num": 185,
+  "num": 187,
   "name": "India News Madhya Pradesh / Chhattisgarh",
   "cat": "news",
   "lang": "hi",
@@ -1960,7 +1982,7 @@ var CHANNELS = [
   "legacyNum": 782
  },
  {
-  "num": 186,
+  "num": 188,
   "name": "Janta TV",
   "cat": "news",
   "lang": "hi",
@@ -1972,7 +1994,7 @@ var CHANNELS = [
   "legacyNum": 783
  },
  {
-  "num": 187,
+  "num": 189,
   "name": "Khabrain Abhi Tak",
   "cat": "news",
   "lang": "hi",
@@ -1984,7 +2006,7 @@ var CHANNELS = [
   "legacyNum": 784
  },
  {
-  "num": 188,
+  "num": 190,
   "name": "DocuBay TV",
   "cat": "infotainment",
   "lang": "en",
@@ -1994,7 +2016,7 @@ var CHANNELS = [
   "legacyNum": 88
  },
  {
-  "num": 189,
+  "num": 191,
   "name": "Epic Crimes",
   "cat": "infotainment",
   "lang": "hi",
@@ -2004,7 +2026,7 @@ var CHANNELS = [
   "legacyNum": 89
  },
  {
-  "num": 190,
+  "num": 192,
   "name": "Food Food",
   "cat": "infotainment",
   "lang": "hi",
@@ -2014,7 +2036,7 @@ var CHANNELS = [
   "legacyNum": 90
  },
  {
-  "num": 191,
+  "num": 193,
   "name": "NDTV Good Times",
   "cat": "infotainment",
   "lang": "hi",
@@ -2024,7 +2046,7 @@ var CHANNELS = [
   "legacyNum": 91
  },
  {
-  "num": 192,
+  "num": 194,
   "name": "History TV18",
   "cat": "infotainment",
   "lang": "en",
@@ -2034,7 +2056,7 @@ var CHANNELS = [
   "legacyNum": 148
  },
  {
-  "num": 193,
+  "num": 195,
   "name": "Travelxp",
   "cat": "infotainment",
   "lang": "en",
@@ -2044,7 +2066,7 @@ var CHANNELS = [
   "legacyNum": 149
  },
  {
-  "num": 194,
+  "num": 196,
   "name": "Love Nature",
   "cat": "infotainment",
   "lang": "en",
@@ -2054,7 +2076,7 @@ var CHANNELS = [
   "legacyNum": 150
  },
  {
-  "num": 195,
+  "num": 197,
   "name": "WildEarth",
   "cat": "infotainment",
   "lang": "en",
@@ -2064,7 +2086,7 @@ var CHANNELS = [
   "legacyNum": 151
  },
  {
-  "num": 196,
+  "num": 198,
   "name": "Gyan Darshan",
   "cat": "infotainment",
   "lang": "en",
@@ -2074,7 +2096,7 @@ var CHANNELS = [
   "legacyNum": 152
  },
  {
-  "num": 197,
+  "num": 199,
   "name": "DD Bihar",
   "cat": "infotainment",
   "lang": "hi",
@@ -2085,7 +2107,7 @@ var CHANNELS = [
   "legacyNum": 745
  },
  {
-  "num": 198,
+  "num": 200,
   "name": "DD Chhattisgarh",
   "cat": "infotainment",
   "lang": "hi",
@@ -2096,7 +2118,7 @@ var CHANNELS = [
   "legacyNum": 746
  },
  {
-  "num": 199,
+  "num": 201,
   "name": "DD Jharkhand",
   "cat": "infotainment",
   "lang": "hi",
@@ -2107,7 +2129,7 @@ var CHANNELS = [
   "legacyNum": 747
  },
  {
-  "num": 200,
+  "num": 202,
   "name": "DD Rajasthan",
   "cat": "infotainment",
   "lang": "hi",
@@ -2118,7 +2140,7 @@ var CHANNELS = [
   "legacyNum": 748
  },
  {
-  "num": 201,
+  "num": 203,
   "name": "DD Uttarakhand",
   "cat": "infotainment",
   "lang": "hi",
@@ -2129,7 +2151,7 @@ var CHANNELS = [
   "legacyNum": 749
  },
  {
-  "num": 202,
+  "num": 204,
   "name": "DD Bharati",
   "cat": "infotainment",
   "lang": "hi",
@@ -2141,7 +2163,7 @@ var CHANNELS = [
   "legacyNum": 776
  },
  {
-  "num": 203,
+  "num": 205,
   "name": "DD Uttar Pradesh",
   "cat": "infotainment",
   "lang": "hi",
@@ -2153,7 +2175,7 @@ var CHANNELS = [
   "legacyNum": 777
  },
  {
-  "num": 204,
+  "num": 206,
   "name": "DD Haryana",
   "cat": "infotainment",
   "lang": "hi",
@@ -2165,7 +2187,7 @@ var CHANNELS = [
   "legacyNum": 779
  },
  {
-  "num": 205,
+  "num": 207,
   "name": "DD Himachal Pradesh",
   "cat": "infotainment",
   "lang": "hi",
@@ -2177,7 +2199,7 @@ var CHANNELS = [
   "legacyNum": 780
  },
  {
-  "num": 206,
+  "num": 208,
   "name": "Aastha Gujarati",
   "cat": "devotional",
   "lang": "gu",
@@ -2187,7 +2209,7 @@ var CHANNELS = [
   "legacyNum": 92
  },
  {
-  "num": 207,
+  "num": 209,
   "name": "Sadvidya TV",
   "cat": "devotional",
   "lang": "gu",
@@ -2197,7 +2219,7 @@ var CHANNELS = [
   "legacyNum": 93
  },
  {
-  "num": 208,
+  "num": 210,
   "name": "Shree Sanatan TV",
   "cat": "devotional",
   "lang": "gu",
@@ -2207,7 +2229,7 @@ var CHANNELS = [
   "legacyNum": 94
  },
  {
-  "num": 209,
+  "num": 211,
   "name": "Shri Shyam TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2217,7 +2239,7 @@ var CHANNELS = [
   "legacyNum": 95
  },
  {
-  "num": 210,
+  "num": 212,
   "name": "Lakshya TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2227,7 +2249,7 @@ var CHANNELS = [
   "legacyNum": 96
  },
  {
-  "num": 211,
+  "num": 213,
   "name": "Valam TV",
   "cat": "devotional",
   "lang": "gu",
@@ -2237,7 +2259,7 @@ var CHANNELS = [
   "legacyNum": 97
  },
  {
-  "num": 212,
+  "num": 214,
   "name": "Aastha",
   "cat": "devotional",
   "lang": "hi",
@@ -2247,7 +2269,7 @@ var CHANNELS = [
   "legacyNum": 98
  },
  {
-  "num": 213,
+  "num": 215,
   "name": "Sanskar TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2257,7 +2279,7 @@ var CHANNELS = [
   "legacyNum": 99
  },
  {
-  "num": 214,
+  "num": 216,
   "name": "Aastha Bhajan",
   "cat": "devotional",
   "lang": "hi",
@@ -2267,7 +2289,7 @@ var CHANNELS = [
   "legacyNum": 100
  },
  {
-  "num": 215,
+  "num": 217,
   "name": "Satsang TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2277,7 +2299,7 @@ var CHANNELS = [
   "legacyNum": 101
  },
  {
-  "num": 216,
+  "num": 218,
   "name": "Hare Krsna TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2287,7 +2309,7 @@ var CHANNELS = [
   "legacyNum": 102
  },
  {
-  "num": 217,
+  "num": 219,
   "name": "Dharm Sandesh",
   "cat": "devotional",
   "lang": "hi",
@@ -2297,7 +2319,7 @@ var CHANNELS = [
   "legacyNum": 158
  },
  {
-  "num": 218,
+  "num": 220,
   "name": "Total Bhakti",
   "cat": "devotional",
   "lang": "hi",
@@ -2307,7 +2329,7 @@ var CHANNELS = [
   "legacyNum": 159
  },
  {
-  "num": 219,
+  "num": 221,
   "name": "Ishwar Bhakti TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2317,7 +2339,7 @@ var CHANNELS = [
   "legacyNum": 160
  },
  {
-  "num": 220,
+  "num": 222,
   "name": "Bhakti Sagar",
   "cat": "devotional",
   "lang": "hi",
@@ -2327,7 +2349,7 @@ var CHANNELS = [
   "legacyNum": 161
  },
  {
-  "num": 221,
+  "num": 223,
   "name": "Shubh TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2337,7 +2359,7 @@ var CHANNELS = [
   "legacyNum": 162
  },
  {
-  "num": 222,
+  "num": 224,
   "name": "Aastha Prime 1",
   "cat": "devotional",
   "lang": "hi",
@@ -2347,7 +2369,7 @@ var CHANNELS = [
   "legacyNum": 180
  },
  {
-  "num": 223,
+  "num": 225,
   "name": "Channel Divya",
   "cat": "devotional",
   "lang": "hi",
@@ -2357,7 +2379,7 @@ var CHANNELS = [
   "legacyNum": 181
  },
  {
-  "num": 224,
+  "num": 226,
   "name": "Om Shanti",
   "cat": "devotional",
   "lang": "hi",
@@ -2367,7 +2389,7 @@ var CHANNELS = [
   "legacyNum": 182
  },
  {
-  "num": 225,
+  "num": 227,
   "name": "Sadhna TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2377,7 +2399,7 @@ var CHANNELS = [
   "legacyNum": 183
  },
  {
-  "num": 226,
+  "num": 228,
   "name": "Santvani Channel",
   "cat": "devotional",
   "lang": "hi",
@@ -2387,7 +2409,7 @@ var CHANNELS = [
   "legacyNum": 184
  },
  {
-  "num": 227,
+  "num": 229,
   "name": "Vedic",
   "cat": "devotional",
   "lang": "hi",
@@ -2397,7 +2419,7 @@ var CHANNELS = [
   "legacyNum": 185
  },
  {
-  "num": 228,
+  "num": 230,
   "name": "Disha TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2408,7 +2430,7 @@ var CHANNELS = [
   "legacyNum": 720
  },
  {
-  "num": 229,
+  "num": 231,
   "name": "Mangalmay TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2419,7 +2441,7 @@ var CHANNELS = [
   "legacyNum": 721
  },
  {
-  "num": 230,
+  "num": 232,
   "name": "SVBC 4",
   "cat": "devotional",
   "lang": "hi",
@@ -2430,7 +2452,7 @@ var CHANNELS = [
   "legacyNum": 722
  },
  {
-  "num": 231,
+  "num": 233,
   "name": "Peace of Mind TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2441,7 +2463,7 @@ var CHANNELS = [
   "legacyNum": 723
  },
  {
-  "num": 232,
+  "num": 234,
   "name": "Aadinath TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2452,7 +2474,7 @@ var CHANNELS = [
   "legacyNum": 739
  },
  {
-  "num": 233,
+  "num": 235,
   "name": "Adhyatm TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2463,7 +2485,7 @@ var CHANNELS = [
   "legacyNum": 740
  },
  {
-  "num": 234,
+  "num": 236,
   "name": "Anand TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2474,7 +2496,7 @@ var CHANNELS = [
   "legacyNum": 741
  },
  {
-  "num": 235,
+  "num": 237,
   "name": "Bhakti Dhara",
   "cat": "devotional",
   "lang": "hi",
@@ -2485,7 +2507,7 @@ var CHANNELS = [
   "legacyNum": 743
  },
  {
-  "num": 236,
+  "num": 238,
   "name": "Darshan 24",
   "cat": "devotional",
   "lang": "hi",
@@ -2496,7 +2518,7 @@ var CHANNELS = [
   "legacyNum": 751
  },
  {
-  "num": 237,
+  "num": 239,
   "name": "Hare Krsna Music",
   "cat": "devotional",
   "lang": "hi",
@@ -2507,7 +2529,7 @@ var CHANNELS = [
   "legacyNum": 753
  },
  {
-  "num": 238,
+  "num": 240,
   "name": "Hare Krsna Pravachan",
   "cat": "devotional",
   "lang": "hi",
@@ -2518,7 +2540,7 @@ var CHANNELS = [
   "legacyNum": 754
  },
  {
-  "num": 239,
+  "num": 241,
   "name": "Hosanna TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2529,7 +2551,7 @@ var CHANNELS = [
   "legacyNum": 755
  },
  {
-  "num": 240,
+  "num": 242,
   "name": "Jinvani Channel",
   "cat": "devotional",
   "lang": "hi",
@@ -2540,7 +2562,7 @@ var CHANNELS = [
   "legacyNum": 756
  },
  {
-  "num": 241,
+  "num": 243,
   "name": "Mercy TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2551,7 +2573,7 @@ var CHANNELS = [
   "legacyNum": 758
  },
  {
-  "num": 242,
+  "num": 244,
   "name": "Sharnam TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2562,7 +2584,7 @@ var CHANNELS = [
   "legacyNum": 762
  },
  {
-  "num": 243,
+  "num": 245,
   "name": "Shubhsandesh TV",
   "cat": "devotional",
   "lang": "hi",
@@ -2578,7 +2600,7 @@ var CHANNELS = [
   "legacyNum": 763
  },
  {
-  "num": 244,
+  "num": 246,
   "name": "MH One Shraddha",
   "cat": "devotional",
   "lang": "hi",
@@ -2590,7 +2612,7 @@ var CHANNELS = [
   "legacyNum": 787
  },
  {
-  "num": 245,
+  "num": 247,
   "name": "CNBC Bajar",
   "cat": "business",
   "lang": "gu",
@@ -2600,7 +2622,7 @@ var CHANNELS = [
   "legacyNum": 103
  },
  {
-  "num": 246,
+  "num": 248,
   "name": "News Capital Market",
   "cat": "business",
   "lang": "gu",
@@ -2610,7 +2632,7 @@ var CHANNELS = [
   "legacyNum": 104
  },
  {
-  "num": 247,
+  "num": 249,
   "name": "Zee Business",
   "cat": "business",
   "lang": "hi",
@@ -2620,7 +2642,7 @@ var CHANNELS = [
   "legacyNum": 105
  },
  {
-  "num": 248,
+  "num": 250,
   "name": "CNBC Awaaz",
   "cat": "business",
   "lang": "hi",
@@ -2630,7 +2652,7 @@ var CHANNELS = [
   "legacyNum": 106
  },
  {
-  "num": 249,
+  "num": 251,
   "name": "CNBC TV18",
   "cat": "business",
   "lang": "en",
@@ -2640,7 +2662,7 @@ var CHANNELS = [
   "legacyNum": 107
  },
  {
-  "num": 250,
+  "num": 252,
   "name": "NDTV Profit",
   "cat": "business",
   "lang": "en",
@@ -2650,7 +2672,7 @@ var CHANNELS = [
   "legacyNum": 108
  },
  {
-  "num": 251,
+  "num": 253,
   "name": "BT TV",
   "cat": "business",
   "lang": "en",
@@ -2660,7 +2682,7 @@ var CHANNELS = [
   "legacyNum": 109
  },
  {
-  "num": 252,
+  "num": 254,
   "name": "DD Sports",
   "cat": "sports",
   "lang": "hi",
@@ -2670,7 +2692,7 @@ var CHANNELS = [
   "legacyNum": 110
  },
  {
-  "num": 253,
+  "num": 255,
   "name": "DD Kisan",
   "cat": "others",
   "lang": "hi",

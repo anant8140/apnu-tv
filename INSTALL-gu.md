@@ -50,21 +50,21 @@ https://anant8140.github.io/apnu-tv/
 - યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરો. "મારી ચેનલ"ના નંબર મુખ્ય યાદી પછી શરૂ થાય છે.
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 253)
+## Channel નંબર (કુલ 255)
 | Group | નંબર |
 |---|---|
 | Serials | 1–30 |
 | Movies | 31–57 |
 | Music | 58–72 |
-| Cartoons | 73–80 |
-| News | 81–187 |
-| Infotainment | 188–205 |
-| Devotional | 206–244 |
-| Business | 245–251 |
-| Sports | 252 |
-| Others | 253 |
+| Cartoons | 73–82 |
+| News | 83–189 |
+| Infotainment | 190–207 |
+| Devotional | 208–246 |
+| Business | 247–253 |
+| Sports | 254 |
+| Others | 255 |
 
-નવા નંબરથી સીધી ચેનલ ખોલવા માટે લિંકને અંતે `#ch=12` જેવું લખો. પહેલાં શેર કરેલી લિંક એ જ ચેનલ ખોલે છે.
+નવા નંબરથી સીધી ચેનલ ખોલવા માટે લિંકને અંતે `#num=12` જેવું લખો. પહેલાં શેર કરેલી લિંક એ જ ચેનલ ખોલે છે.
 
 Big Magic (14) અને Star Gold HD (57)ની links HTTP પર છે. આ ચેનલો Samsung TV appમાં ખોલો.
 

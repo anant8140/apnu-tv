@@ -315,7 +315,7 @@
         $('msg').classList.add('hidden');
         save(STORE_CH, String(legacyNumber(CHANNELS[idx])));
         if (!isTV && window.history && history.replaceState) {
-            try { history.replaceState(null, '', '#ch=' + CHANNELS[idx].num); } catch (e) {}
+            try { history.replaceState(null, '', '#' + legacyNumber(CHANNELS[idx])); } catch (e) {}
         }
         status = 'load';
         updateNow();
@@ -938,14 +938,44 @@
         else renderList();
     });
 
-    // New links use #ch=12. Older #12 links still identify the original channel.
+    // Channel IDs in the display order used by older #ch= links.
+    var previousShareOrder = [
+        47, 49, 52, 50, 731, 736, 48, 53, 57, 735, 46, 64, 51, 54, 55, 56,
+        58, 59, 60, 61, 62, 63, 157, 728, 730, 733, 742, 752, 770, 785, 70, 725,
+        724, 71, 76, 77, 75, 791, 792, 729, 78, 72, 73, 74, 79, 80, 134, 135,
+        136, 137, 138, 141, 142, 727, 778, 786, 789, 81, 85, 726, 84, 82, 87, 771,
+        86, 83, 143, 144, 145, 146, 147, 732, 65, 66, 790, 68, 67, 788, 139, 140,
+        1, 13, 3, 14, 2, 15, 6, 17, 7, 16, 18, 19, 20, 5, 8, 21,
+        23, 24, 4, 9, 10, 11, 12, 22, 25, 26, 27, 28, 29, 30, 31, 32,
+        33, 34, 35, 36, 37, 153, 154, 155, 163, 164, 165, 166, 167, 168, 169, 170,
+        171, 172, 173, 174, 175, 176, 177, 178, 179, 38, 39, 40, 41, 42, 43, 44,
+        45, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715,
+        716, 717, 718, 719, 734, 737, 738, 744, 750, 757, 759, 760, 761, 764, 765, 766,
+        767, 768, 769, 772, 773, 774, 775, 781, 782, 783, 784, 88, 89, 90, 91, 148,
+        149, 150, 151, 152, 745, 746, 747, 748, 749, 776, 777, 779, 780, 92, 93, 94,
+        95, 96, 97, 98, 99, 100, 101, 102, 158, 159, 160, 161, 162, 180, 181, 182,
+        183, 184, 185, 720, 721, 722, 723, 739, 740, 741, 743, 751, 753, 754, 755, 756,
+        758, 762, 763, 787, 103, 104, 105, 106, 107, 108, 109, 110, 111
+    ];
+
     function linkedChannelIndex() {
-        var match = /^#(ch=)?([1-9]\d*)$/.exec(location.hash);
+        var match = /^#(ch=|num=)?([1-9]\d*)$/.exec(location.hash);
         if (!match) return -1;
-        var n = Number(match[2]);
-        for (var i = 0; i < CHANNELS.length; i++) {
-            var ch = CHANNELS[i];
-            if ((match[1] ? ch.num : legacyNumber(ch)) === n) return i;
+        var format = match[1];
+        var number = Number(match[2]);
+        if (format === 'ch=' && number > previousShareOrder.length) {
+            var customIndex = number - previousShareOrder.length - 1;
+            for (var i = 0; i < CHANNELS.length; i++) {
+                if (!CHANNELS[i].custom) continue;
+                if (customIndex === 0) return i;
+                customIndex--;
+            }
+            return -1;
+        }
+        var key = format === 'ch=' ? previousShareOrder[number - 1] : number;
+        for (var j = 0; j < CHANNELS.length; j++) {
+            var ch = CHANNELS[j];
+            if ((format === 'num=' ? ch.num : legacyNumber(ch)) === key) return j;
         }
         return -1;
     }
