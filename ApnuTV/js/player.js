@@ -46,6 +46,7 @@ var Player = (function () {
             try { webapis.avplay.close(); } catch (e) {}
         } else {
             if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+            video.onplaying = video.onwaiting = video.oncanplay = video.onerror = null;
             try { video.pause(); } catch (e) {}
             video.removeAttribute('src');
             try { video.load(); } catch (e) {}
@@ -60,30 +61,52 @@ var Player = (function () {
         };
     }
 
+    function streamSources(ch) {
+        var sources = [];
+        [ch].concat(ch.fallbacks || []).forEach(function (source) {
+            if (!source.url || (!isTizen && location.protocol === 'https:' && /^http:/i.test(source.url))) return;
+            if (!sources.some(function (s) { return s.url === source.url; })) sources.push(source);
+        });
+        return sources;
+    }
+
     function play(ch, h) {
-        stop();
-        var my = token;
-        var done = false;
-        var ready = guard(my, function () {
-            if (done) return;
-            done = true; clearTimer(); h.onBuffering(false); h.onReady();
-        });
-        var fail = guard(my, function (reason) {
-            if (done) return;
-            done = true; clearTimer(); h.onBuffering(false); h.onError(reason || 'error');
-        });
-        var buffering = guard(my, function (b) { h.onBuffering(b); });
+        var sources = ch.yt ? [ch] : streamSources(ch);
+        function trySource(index, lastError) {
+            stop();
+            if (index >= sources.length) {
+                h.onBuffering(false);
+                h.onError(lastError || 'no-compatible-source');
+                return;
+            }
 
-        buffering(true);
-        timeoutId = setTimeout(function () { fail('timeout'); }, ch.yt ? 20000 : START_TIMEOUT_MS);
+            var source = sources[index], my = token, started = false;
+            // Preserve the existing single-source behaviour. For channels with
+            // alternatives, a fatal playback error can move to the next source.
+            var recoverable = !ch.yt && sources.length > 1;
+            var ready = guard(my, function () {
+                if (started) return;
+                started = true;
+                clearTimer();
+                h.onBuffering(false);
+                h.onReady();
+            });
+            var fail = guard(my, function (reason) {
+                if (!started || recoverable) trySource(index + 1, reason || 'error');
+            });
+            var buffering = guard(my, h.onBuffering);
 
-        if (ch.yt) playYouTube(ch, ready, fail, buffering, my);
-        else if (isTizen) playTizen(ch, ready, fail, buffering);
-        else playBrowser(ch.url, ready, fail, buffering);
+            buffering(true);
+            timeoutId = setTimeout(function () { fail('timeout'); }, ch.yt ? 20000 : START_TIMEOUT_MS);
+            if (ch.yt) playYouTube(ch, ready, fail, buffering, my);
+            else if (isTizen) playTizen(source, ready, fail, buffering, my);
+            else playBrowser(source.url, ready, fail, buffering);
+        }
+        trySource(0);
     }
 
     // ---------- Samsung TV ----------
-    function playTizen(ch, ready, fail, buffering) {
+    function playTizen(ch, ready, fail, buffering, my) {
         try {
             webapis.avplay.open(ch.url);
             if (ch.ua) {
@@ -99,9 +122,9 @@ var Player = (function () {
                 onerror: function (e) { fail('avplay:' + e); },
                 onevent: function () {}
             });
-            webapis.avplay.prepareAsync(function () {
+            webapis.avplay.prepareAsync(guard(my, function () {
                 try { webapis.avplay.play(); ready(); } catch (e) { fail('play:' + e); }
-            }, function (e) { fail('prepare:' + (e && e.name)); });
+            }), function (e) { fail('prepare:' + (e && e.name)); });
         } catch (e) {
             fail('open:' + (e && e.name));
         }
@@ -297,6 +320,7 @@ var Player = (function () {
     return {
         isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute,
         setAspect: setAspect, setQuality: setQuality, setVolume: setVolume, isYouTube: isYouTube,
-        loadHls: loadHls, hlsConfig: HLS_CONFIG, youTubeSrc: youTubeSrc, video: video, needsUnmute: false, level: 0, onLevel: null
+        loadHls: loadHls, hlsConfig: HLS_CONFIG, youTubeSrc: youTubeSrc, streamSources: streamSources,
+        video: video, needsUnmute: false, level: 0, onLevel: null
     };
 })();

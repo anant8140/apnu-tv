@@ -4,12 +4,13 @@ A Samsung Tizen TV web app for live Gujarati and Hindi channels, with old-TV sty
 CH+/CH- to change channel, number keys to jump, OK for a grouped channel list
 (News, Serials, Cartoons, Movies, Music, Infotainment, Devotional, Business, Sports), Favourites, Recently watched, a sleep timer, picture fit/fill and an English (default) / Gujarati / Hindi interface. Dead streams are skipped automatically.
 
-Streams come from the public [iptv-org](https://github.com/iptv-org/iptv) playlists; only free/official
-channels are included. Links are refreshed from iptv-org at app start.
+Streams come from public [iptv-org](https://github.com/iptv-org/iptv) playlists.
+Eligible links are refreshed from iptv-org at app start. Channels with verified backup links try those
+automatically if the main stream fails. International feeds are labeled by region.
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered channel list (161 free live streams; numbers never change, new channels get new numbers)
+  - `js/channels.js` – numbered list of 249 channels, with new built-in numbers starting at 701
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip

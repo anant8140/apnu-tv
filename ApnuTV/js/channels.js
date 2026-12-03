@@ -1,6 +1,6 @@
-// Channel list (built from iptv-org public playlists; every stream checked to play on 2026-12-02).
-// cat: group key, lang: gu / hi / en. Grouped by type; channels added later get new numbers (134+) so old numbers never change.
-// URLs are refreshed from iptv-org at startup when possible.
+// Channel list (built from public playlists; additions are checked before inclusion).
+// cat: group key, lang: gu / hi / en. Grouped by type; built-in additions use 701+ to leave room for custom channels.
+// Playlist refresh preserves the sources of entries marked refresh:false.
 var CHANNELS = [
  {
   "num": 1,
@@ -590,6 +590,445 @@ var CHANNELS = [
   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
  },
  {
+  "num": 701,
+  "name": "Aaj Ki Khabar",
+  "cat": "news",
+  "lang": "hi",
+  "id": "AajKiKhabar.in",
+  "logo": "https://m.media-amazon.com/images/I/71q8sOMPwHL.png",
+  "url": "https://stream.ottlive.co.in/aajkikhabar/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 702,
+  "name": "Asian News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "AsianNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Asian_News.png",
+  "url": "https://stream.ottlive.co.in/asiannews/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 703,
+  "name": "Awaaz India TV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "AwaazIndiaTV.in",
+  "logo": "https://i.imgur.com/eKQs51V.png",
+  "url": "https://awaazindia.livebox.co.in/AwaazIndaTVhls/Live.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 704,
+  "name": "Bansal News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "BansalNews.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BANSAL_NEWS/images/LOGO_HD/image.png",
+  "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 705,
+  "name": "Bharat AtoZ",
+  "cat": "news",
+  "lang": "hi",
+  "id": "BharatAtoZ.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bharat_AtoZ.png",
+  "url": "https://live.ekamraott.com/4tv/bharata2z/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 706,
+  "name": "BSTV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "BSTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/BSTV.png",
+  "url": "https://samitaorigin.tangotv.in/BSTV/SAMITAORIGIN/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 707,
+  "name": "Hindi Khabar",
+  "cat": "news",
+  "lang": "hi",
+  "id": "HindiKhabar.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_HINDI_KHABAR/images/LOGO_HD/image.png",
+  "url": "https://livingindiaottlive.akamaized.net/hindikhabar/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 708,
+  "name": "HNN 24x7",
+  "cat": "news",
+  "lang": "hi",
+  "id": "HNN24x7.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/HNN24x7.png",
+  "url": "https://mumt07.tangotv.in/zHjX9OFlHNN24X7/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 709,
+  "name": "HSTV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "HSTV.in",
+  "logo": "https://ibb.co/Ng5nkX6F",
+  "url": "https://live.castmaxcloud.com/live/hstv.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 710,
+  "name": "IN 24 News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IN24News.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/in24news.png",
+  "url": "https://stream.ottlive.co.in/in24news/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 711,
+  "name": "Ind 24",
+  "cat": "news",
+  "lang": "hi",
+  "id": "Ind24.in",
+  "logo": "https://i.imgur.com/exRpVmL.png",
+  "url": "https://livestream.jswk.online/ind24/live/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 712,
+  "name": "India Voice",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaVoice.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_Voice.png",
+  "url": "https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 713,
+  "name": "JK 24x7 News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "JK24x7News.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143237_ld_h9_aa.png?lock=720x540",
+  "url": "https://samitaorigin.tangotv.in/JKL24X7NEWS/SAMITAORIGIN/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 714,
+  "name": "KBC News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "KBCNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/kbcnews.png",
+  "url": "https://stream.ottlive.co.in/kbcnews/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 715,
+  "name": "KBP Times",
+  "cat": "news",
+  "lang": "hi",
+  "id": "KBPTimes.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/KBPTimes.png",
+  "url": "https://kbpnews.cloud/Kbptimes/Kbptimeslive/video.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 716,
+  "name": "Media9",
+  "cat": "news",
+  "lang": "hi",
+  "id": "Media9.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Media9.png",
+  "url": "https://media9news.akamaized.net/media9/hls/media9tv.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 717,
+  "name": "Prime News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "PrimeNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Prime_News.png",
+  "url": "https://stream.ottlive.co.in/primenews/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 718,
+  "name": "Swadesh News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "SwadeshNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Swadesh_News.png",
+  "url": "https://cdn.pishow.tv/ott/live/465/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 719,
+  "name": "TV7 National",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TV7National.in",
+  "logo": "https://d3jnkp3lrs2hd5.cloudfront.net/images/100x100/52ac91e7-2c9d-415b-a63f-fb41413105ff.jpg",
+  "url": "https://stream.ottlive.co.in/tv7national/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 734,
+  "name": "News Nation 81",
+  "cat": "news",
+  "lang": "hi",
+  "id": "NewsNation81.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/News_Nation_81.png",
+  "url": "https://newsnation18.akamaized.net/newsnation18/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 737,
+  "name": "ABC News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ABCNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/ABC_News.png",
+  "url": "https://stream.ottlive.co.in/abcnews/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 738,
+  "name": "ANB News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ANBNews.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ANB_NEWS/images/LOGO_HD/image.png",
+  "url": "https://stream.ottlive.co.in/anb/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 744,
+  "name": "C-10",
+  "cat": "news",
+  "lang": "hi",
+  "id": "C10.in",
+  "logo": "https://papaji.freetvindia.com/media/channels/C-10.png",
+  "url": "https://samitaorigin.tangotv.in/C10/SAMITAORIGIN/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 750,
+  "name": "DNN",
+  "cat": "news",
+  "lang": "hi",
+  "id": "DNN.in",
+  "logo": "https://i.imgur.com/H5Kd0k6.png",
+  "url": "https://samitaorigin.tangotv.in/DNN/SAMITAORIGIN/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 757,
+  "name": "K News India",
+  "cat": "news",
+  "lang": "hi",
+  "id": "KNewsIndia.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/K_News_India.png",
+  "url": "https://mumt07.tangotv.in/zHjX9OFlKNEWSINDIA/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 759,
+  "name": "News State MP & CHG",
+  "cat": "news",
+  "lang": "hi",
+  "id": "NewsStateMPCHG.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS_STATE_MADHYA_PRADESH_CHHATTISGARH/images/LOGO_HD/image.png",
+  "url": "https://prasarbharti-nn.vidgyor.com/nntv/nnmp/index.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3NEWSSTATEMPCG/index.m3u8"
+   }
+  ]
+ },
+ {
+  "num": 760,
+  "name": "Raftaar Media",
+  "cat": "news",
+  "lang": "hi",
+  "id": "RaftaarMedia.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAFTAAR_MEDIA/images/LOGO_HD/image.png",
+  "url": "https://6n3yorwpy9ok-hls-live.5centscdn.com/raftaarmedia/243bd1ce0387f18005abfc43b001646a.sdp/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 761,
+  "name": "Samachar Plus 24x7",
+  "cat": "news",
+  "lang": "hi",
+  "id": "SamacharPlus24x7.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Samachar_Plus.png",
+  "url": "https://mumt05.tangotv.in/87NeALx2VERTENTSAMACHARPLUS/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 764,
+  "name": "TNP News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TNPNews.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/TNP_News.png",
+  "url": "https://server.thelegitpro.in/tnpnews/tnpnews/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 765,
+  "name": "TV45",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TV45.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/TV45.png",
+  "url": "https://server.livelegitpro.in/bnews24/bnews24/video.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 766,
+  "name": "TVN News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TVNNews.in",
+  "logo": "https://www.vivalivetv.com/public/files/shows/0/1/4037-800x450-FFFFFF.jpg",
+  "url": "https://cdn.pishow.tv/ott/live/10010/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 767,
+  "name": "Taaza TV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TaazaTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Taaza_TV.png",
+  "url": "https://tvsen3.aynaott.com/yRMLky2j/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 768,
+  "name": "Total TV Haryana",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TotalTVHaryana.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TOTAL_TV/images/LOGO_HD/image.png",
+  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/4836fb71b5764f70ab1f3815e0295dfd/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 769,
+  "name": "Zee Uttar Pradesh/Uttarakhand",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ZeeUttarPradeshUttarakhand.in",
+  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG002317GQ.png?lock=720x540",
+  "url": "https://duw35ict5q7th.cloudfront.net/index_3.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 772,
+  "name": "First India News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "FirstIndiaNews.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FIRST_INDIA_NEWS_RAJASTHAN/images/LOGO_HD/image.png",
+  "url": "https://mumt03.tangotv.in/Dsly5z3H1STINDIANEWS/index.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://xlbor37ydvaj-hls-live.wmncdn.net/firstindianewstv1/live.stream/index.m3u8"
+   }
+  ]
+ },
+ {
+  "num": 773,
+  "name": "Live Times",
+  "cat": "news",
+  "lang": "hi",
+  "id": "LiveTimes.in",
+  "logo": "https://www.livetimes.news/wp-content/uploads/2021/11/LT-logoConverted-01.png",
+  "url": "https://stream.ottlive.co.in/livetimetv/index.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3LIVETIMES/index.m3u8"
+   }
+  ]
+ },
+ {
+  "num": 774,
+  "name": "Sadhna News Madhya Pradesh / Chhattisgarh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "SadhnaNewsMadhyaPradeshChhattisgarh.in",
+  "logo": "https://i.imgur.com/799WMit.png",
+  "url": "https://mumt04.tangotv.in/m18aqlK4SADHNEWSPMRAJ/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 775,
+  "name": "TV27 News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "TV27News.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/TV27_News.png",
+  "url": "https://mumt04.tangotv.in/m18aqlK4TV27/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 781,
+  "name": "India News Haryana",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaNewsHaryana.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143192_ld_h15_aa.png?lock=720x540",
+  "url": "https://fta.ektv.in/live/590/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 782,
+  "name": "India News Madhya Pradesh / Chhattisgarh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaNewsMadhyaPradeshChhattisgarh.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_News_MP.png",
+  "url": "https://fta.ektv.in/live/600/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 783,
+  "name": "Janta TV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "JantaTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_JANTA_TV/images/LOGO_HD/image.png",
+  "url": "https://fta.ektv.in/live/106/106_0.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 784,
+  "name": "Khabrain Abhi Tak",
+  "cat": "news",
+  "lang": "hi",
+  "id": "KhabrainAbhiTak.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143262_ld_h15_aa.png?lock=720x540",
+  "url": "https://fta.ektv.in/live/308/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
   "num": 46,
   "name": "DD Girnar",
   "cat": "serials",
@@ -772,6 +1211,107 @@ var CHANNELS = [
   "url": "https://mumbai-edge.smartplaytv.in/ddmadhyapradesh/index.m3u8"
  },
  {
+  "num": 728,
+  "name": "Colors APAC",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "Colors.in",
+  "logo": "https://i.imgur.com/M8uCJ0D.png",
+  "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/sg/YuppTV/ColorsAPAC.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 730,
+  "name": "Colors MENA HD",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "ColorsMENA.in",
+  "logo": "https://i.imgur.com/LjNFTdC.png",
+  "url": "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsme.smil/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 731,
+  "name": "Colors Rishtey Americas",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "ColorsRishteyAmericas.in",
+  "logo": "https://i.imgur.com/xkOunuW.png",
+  "url": "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 733,
+  "name": "Epic Bharat Digital",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "EpicBharat.in",
+  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0032BW6T.png?lock=720x540",
+  "url": "https://dt4psgz92awc5.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/naazara_tv/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 735,
+  "name": "Star Bharat UK (Utsav Bharat)",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "UtsavBharat.uk",
+  "logo": "https://i.imgur.com/IQ2n0WY.png",
+  "url": "https://d1taaads3ztvmu.cloudfront.net/120723/smil:lifeokuk.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+  "refresh": false
+ },
+ {
+  "num": 736,
+  "name": "Star Plus UK (Utsav Plus)",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "UtsavPlus.uk",
+  "logo": "https://i.imgur.com/TERVtWT.png",
+  "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/UtsavPlus.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 742,
+  "name": "Anjan TV",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "AnjanTV.in",
+  "logo": "https://i.imgur.com/sh0yFSf.png",
+  "url": "https://anjan.vstream.online/anjanorg/ngrp:anjan_hdall/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 752,
+  "name": "Gangaur TV",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "GangaurTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Gangaur.png",
+  "url": "https://cdn.pishow.tv/ott/live/1221/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 770,
+  "name": "India TV Aap Ki Adalat",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "IndiaTVAapKiAdalat.in",
+  "logo": "",
+  "url": "https://amg01550-amg01550c6-samsung-in-4679.playouts.now.amagi.tv/playlist/amg01550-indiatvfast-indiatvakasamsung-samsungin/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 785,
+  "name": "MH One Dil Se",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "MHOneDilSe.in",
+  "logo": "https://dilse.mhone.in/wp-content/uploads/2022/02/MH-ONE-dil-se-LOGO-white-copy.png",
+  "url": "https://fta.ektv.in/live/351/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
   "num": 65,
   "name": "Green Gold TV",
   "cat": "cartoons",
@@ -824,6 +1364,22 @@ var CHANNELS = [
   "id": "BabySharkTV.us",
   "logo": "https://i.imgur.com/SbBKr8L.png",
   "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8"
+ },
+ {
+  "num": 788,
+  "name": "Unique TV",
+  "cat": "cartoons",
+  "lang": "hi",
+  "id": "UniqueTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Unique_Tv.png",
+  "url": "https://fta.ektv.in/live/688/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://mumt05.tangotv.in/87NeALx2UNIQUETV/index.m3u8"
+   }
+  ]
  },
  {
   "num": 70,
@@ -990,6 +1546,73 @@ var CHANNELS = [
   "url": "https://d1bnb20pevkrom.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8xs28buuqfw19/BollyFlix_IN.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=IN46000140Q&ads.ssai_vendor=SSSLIVE&pb_type=pb-8xs28buuqfw19_cloudfront"
  },
  {
+  "num": 724,
+  "name": "B4U Kadak",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "B4UKadak.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540",
+  "url": "https://cdn.pishow.tv/ott/live/227/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 725,
+  "name": "B4U Movies",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "B4UMovies.in",
+  "logo": "https://i.imgur.com/M9kMFJl.png",
+  "url": "https://cdn.pishow.tv/ott/live/419/master.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://mumt06.tangotv.in/qYyB8fXVB4UMOVIES/index.m3u8"
+   }
+  ]
+ },
+ {
+  "num": 727,
+  "name": "Bollywood Masala",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "BollywoodMasala.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/bollywoodmasala.png",
+  "url": "https://lamhas.net/bollywoodmasala/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 729,
+  "name": "Colors Cineplex UK",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "ColorsCineplex.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png",
+  "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 778,
+  "name": "All Time Movies",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "AllTimeMovies.in",
+  "logo": "https://yt3.googleusercontent.com/U4INXhwmEUOABHoemQBpI6C9t4jb9iBmDvZ3ZT3lAb9Au_jVl32NL8XDpy-9cBjRJ2LP69Ovzg=s900-c-k-c0x00ffffff-no-rj",
+  "url": "https://fta.ektv.in/live/54/54_0.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 786,
+  "name": "MH One Movies",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "MHOneMovies.in",
+  "logo": "",
+  "url": "https://fta.ektv.in/live/639/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
   "num": 81,
   "name": "9XM",
   "cat": "music",
@@ -1098,6 +1721,41 @@ var CHANNELS = [
   "url": "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8"
  },
  {
+  "num": 726,
+  "name": "B4U Music",
+  "cat": "music",
+  "lang": "hi",
+  "id": "B4UMusic.in",
+  "logo": "https://dtil.tmsimg.com/assets/s158141_ld_h15_aa.png?lock=720x540",
+  "url": "https://streams.tangotv.in/B4UMUSIC/ORIGIN/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 732,
+  "name": "E24",
+  "cat": "music",
+  "lang": "hi",
+  "id": "E24.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_E24/images/LOGO_HD/image.png",
+  "url": "https://mumt04.tangotv.in/m18aqlK4E24/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 771,
+  "name": "Music India",
+  "cat": "music",
+  "lang": "hi",
+  "id": "MusicIndia.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143563_ld_h15_aa.png?lock=720x540",
+  "url": "https://mumt05.tangotv.in/87NeALx2MUSICINDIA/index.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://streams.tangotv.in/MUSICINDIA/ORIGIN/index.m3u8"
+   }
+  ]
+ },
+ {
   "num": 88,
   "name": "DocuBay TV",
   "cat": "infotainment",
@@ -1177,6 +1835,100 @@ var CHANNELS = [
   "id": "Gyandarshan.in",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GYANDARSHAN/images/LOGO_HD/image.png",
   "url": "https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8"
+ },
+ {
+  "num": 745,
+  "name": "DD Bihar",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDBihar.in",
+  "logo": "https://i.imgur.com/C7KQiZI.png",
+  "url": "https://cdn.pishow.tv/ott/live/35/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 746,
+  "name": "DD Chhattisgarh",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDChhattisgarh.in",
+  "logo": "https://i.imgur.com/zBg6Iuv.png",
+  "url": "https://cdn.pishow.tv/ott/live/15/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 747,
+  "name": "DD Jharkhand",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDJharkhand.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142787_ld_h15_aa.png?lock=720x540",
+  "url": "https://cdn.pishow.tv/ott/live/1617/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 748,
+  "name": "DD Rajasthan",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDRajasthan.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_RAJASTHAN/images/LOGO_HD/image.png",
+  "url": "https://cdn.pishow.tv/ott/live/34/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 749,
+  "name": "DD Uttarakhand",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDUttarakhand.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142809_ld_h15_aa.png?lock=720x540",
+  "url": "https://cdn.pishow.tv/ott/live/17/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 776,
+  "name": "DD Bharati",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDBharati.in",
+  "logo": "https://i.imgur.com/4tfUIEo.png",
+  "url": "https://fta.ektv.in/live/335/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 777,
+  "name": "DD Uttar Pradesh",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDUttarPradesh.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142807_ld_h9_ab.png?lock=720x540",
+  "url": "https://fta.ektv.in/live/263/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 779,
+  "name": "DD Haryana",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDHaryana.in",
+  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD-Haryana-Logo_2000_X_1125_Transpharent.png",
+  "url": "https://fta.ektv.in/live/580/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
+ },
+ {
+  "num": 780,
+  "name": "DD Himachal Pradesh",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "DDHimachalPradesh.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142785_ld_h9_aa.png?lock=720x540",
+  "url": "https://fta.ektv.in/live/575/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
  },
  {
   "num": 92,
@@ -1375,6 +2127,182 @@ var CHANNELS = [
   "id": "Vedic.in",
   "logo": "https://dtil.tmsimg.com/assets/s144069_ld_h15_aa.png?lock=720x540",
   "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8"
+ },
+ {
+  "num": 720,
+  "name": "Disha TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "DishaTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Disha_tv.png",
+  "url": "https://d1msejlow1t3l4.cloudfront.net/fta/dishatv/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 721,
+  "name": "Mangalmay TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "MangalmayTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Mangalmaylive.png",
+  "url": "https://yupplivegcpusa.yuppcdn.net/100823/mangalmay_1800/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+  "refresh": false
+ },
+ {
+  "num": 722,
+  "name": "SVBC 4",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "SVBC4.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/SVBC4.png",
+  "url": "https://player.mslivestream.net/mslive/13a2927187b9700ae7ea82d7841d5b68.sdp/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 723,
+  "name": "Peace of Mind TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "PeaceofMindTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PEACE_OF_MIND/images/LOGO_HD/image.png",
+  "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:peaceofmind.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+  "refresh": false
+ },
+ {
+  "num": 739,
+  "name": "Aadinath TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "AadinathTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_AADINATH_TV/images/LOGO_HD/image.png",
+  "url": "https://cdn.pishow.tv/ott/live/252/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 740,
+  "name": "Adhyatm TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "AdhyatmTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Adhyatam_TV.png",
+  "url": "https://mumbai-edge.smartplaytv.in/AdhyatmTV/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 741,
+  "name": "Anand TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "AnandTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Anand_TV.png",
+  "url": "https://live.legitpro.co.in/anandtv/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 743,
+  "name": "Bhakti Dhara",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "BhaktiDhara.in",
+  "logo": "https://papaji.freetvindia.com/media/channels/Bhakti_dhara1.png",
+  "url": "https://newsliveindia.com:4433/bhaktidhara/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 751,
+  "name": "Darshan 24",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "Darshan24.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Darshan_24.png",
+  "url": "https://mumt05.tangotv.in/87NeALx2DARSHAN24/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 753,
+  "name": "Hare Krsna Music",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "HareKrsnaMusic.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Hare_Krsna_music.png",
+  "url": "https://d1y1fq5zo7b6pt.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkmusic/HKTV/HKMusic/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 754,
+  "name": "Hare Krsna Pravachan",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "HareKrsnaPravachan.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Hare_Krsna_Pravachan.png",
+  "url": "https://dcn72a38509t.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkpravachan/HKTV/HKPravachan/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 755,
+  "name": "Hosanna TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "HosannaTV.in",
+  "logo": "https://i.imgur.com/VYorU1L.png",
+  "url": "https://ktismaservers.in:3466/live/hosannattvhindhilive.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 756,
+  "name": "Jinvani Channel",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "JinvaniChannel.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143230_ld_h15_aa.png?lock=720x540",
+  "url": "https://cdn.pishow.tv/ott/live/989/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 758,
+  "name": "Mercy TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "MercyTV.in",
+  "logo": "https://i.imgur.com/klNH4tV.png",
+  "url": "https://5dd3981940faa.streamlock.net/mercytv/mercytv/playlist.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 762,
+  "name": "Sharnam TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "SharnamTV.in",
+  "logo": "https://papaji.freetvindia.com/media/channels/SarnamTV.png",
+  "url": "https://mumt06.tangotv.in/qYyB8fXVSHARNAMTV/index.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 763,
+  "name": "Shubhsandesh TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "ShubhsandeshTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHUBHSANDESH_TV/images/LOGO_HD/image.png",
+  "url": "https://mumt03.tangotv.in/Dsly5z3HSHUBHSANDESH/index.m3u8",
+  "refresh": false,
+  "fallbacks": [
+   {
+    "url": "https://6284rn2xr7xv-hls-live.wmncdn.net/shubhsandeshtv1/live123.stream/index.m3u8"
+   }
+  ]
+ },
+ {
+  "num": 787,
+  "name": "MH One Shraddha",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "MHOneShraddha.in",
+  "logo": "https://i.imgur.com/Lrm8qTO.png",
+  "url": "https://fta.ektv.in/live/344/master.m3u8",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+  "refresh": false
  },
  {
   "num": 103,

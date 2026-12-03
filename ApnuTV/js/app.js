@@ -89,6 +89,7 @@
     function pushCustom(c) {
         var n = 200;
         CHANNELS.forEach(function (x) { if (x.custom && x.num > n) n = x.num; });
+        while (CHANNELS.some(function (x) { return x.num === n + 1; })) n++;
         var ch = { num: n + 1, name: c.name, cat: 'custom', lang: '', url: c.url, logo: c.logo || '', custom: true };
         CHANNELS.push(ch);
         return ch;
@@ -341,7 +342,10 @@
                 if (window.console) console.log('Channel ' + ch.num + ' failed: ' + reason);
                 // A fresher link may have arrived from the playlist refresh: try it once.
                 // Weak internet: try the same channel again (with any fresher link) before giving up.
-                if (attempt < (reason === 'timeout' ? 1 : 2)) {
+                var alternateCount = Player.streamSources(ch).length;
+                var retries = reason === 'no-compatible-source' ? 0 :
+                    (reason === 'timeout' || alternateCount > 1 ? 1 : 2);
+                if (attempt < retries) {
                     showBanner(idx, T().retrying, false, true);
                     playDelay = setTimeout(function () { start(idx, attempt + 1); }, 1500 + attempt * 1500);
                     return;
@@ -382,8 +386,8 @@
     }
 
     // ---------- number entry ----------
-    var maxDigits = String(CHANNELS[CHANNELS.length - 1].num).length;
     function typeDigit(d) {
+        var maxDigits = String(CHANNELS.reduce(function (max, ch) { return Math.max(max, ch.num); }, 0)).length;
         numBuffer += d;
         $('numentry').textContent = numBuffer;
         $('numentry').classList.remove('hidden');
@@ -955,6 +959,7 @@
                 }
                 var host = function (u) { var m = /^https?:\/\/([^\/:?#]+)/.exec(u || ''); return m ? m[1] : ''; };
                 CHANNELS.forEach(function (ch) {
+                    if (ch.refresh === false) return;
                     var f = ch.id && byId[ch.id];
                     // Only take a new link from the same server (e.g. a new token),
                     // never switch a channel to some other source.
@@ -1017,20 +1022,27 @@
     }
     function probe(ch, done, retry) {
         var finish = function (ok) { probeOk[ch.num] = ok; renderLater(); done(); };
-        if (location.protocol === 'https:' && /^http:/.test(ch.url)) { finish(false); return; }   // blocked on https pages
-        if (ch.ua && Player.isTizen) { done(); return; }   // needs its own player name: only the TV player can say
-        var ctl = window.AbortController ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-        var fail = function () {
-            clearTimeout(timer);
-            // A slow moment is not a dead channel: check once more before showing red.
-            if (!retry) setTimeout(function () { probe(ch, done, true); }, 4000);
-            else finish(false);
-        };
-        fetch(ch.url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-            .then(function (r) { return r.ok ? r.text() : ''; })
-            .then(function (text) { if (text.indexOf('#EXTM3U') >= 0) { clearTimeout(timer); finish(true); } else fail(); })
-            .catch(fail);
+        var sources = Player.streamSources(ch), requiresTV = false;
+        function check(index) {
+            var source = sources[index];
+            if (!source) {
+                if (requiresTV) done();   // Only AVPlay can check a source that needs its own user agent.
+                else if (sources.length && !retry) setTimeout(function () { probe(ch, done, true); }, 4000);
+                else finish(false);
+                return;
+            }
+            if (source.ua && isTV) { requiresTV = true; check(index + 1); return; }
+            var ctl = window.AbortController ? new AbortController() : null;
+            var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+            fetch(source.url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .then(function (text) {
+                    clearTimeout(timer);
+                    if (text.indexOf('#EXTM3U') >= 0) finish(true);
+                    else check(index + 1);
+                }, function () { clearTimeout(timer); check(index + 1); });
+        }
+        check(0);
     }
     function probeAll() {
         if (!window.fetch) return;
@@ -1152,11 +1164,12 @@
     function tileEl(k) { return document.querySelector('#multi [data-tile="' + k + '"]'); }
     function stopTile(tile) {
         if (!tile) return;
+        clearTimeout(tile.startTimer);
         if (tile.hls) { try { tile.hls.destroy(); } catch (e) {} }
         if (tile.video) { try { tile.video.pause(); tile.video.removeAttribute('src'); tile.video.load(); } catch (e) {} }
         tile.hls = tile.video = null;
     }
-    function startTile(k) {
+    function startTile(k, sourceIndex) {
         if (!multi.tiles[k]) multi.tiles[k] = { idx: (multi.tiles[k - 1] ? multi.tiles[k - 1].idx + 1 : current) % CHANNELS.length };
         var tile = multi.tiles[k], el = tileEl(k);
         stopTile(tile);
@@ -1169,15 +1182,31 @@
             media.innerHTML = '<iframe allow="autoplay; encrypted-media" src="' + Player.youTubeSrc(ch, muted) + '"></iframe>';
             return;
         }
+        sourceIndex = sourceIndex || 0;
+        var sources = Player.streamSources(ch), source = sources[sourceIndex];
+        if (!source) {
+            media.innerHTML = '';
+            msg.textContent = T().notPlayingShort;
+            msg.classList.remove('hidden');
+            return;
+        }
         var v = document.createElement('video');
         v.playsInline = true; v.setAttribute('playsinline', ''); v.muted = muted; v.volume = volume;
         media.innerHTML = '';
         media.appendChild(v);
         tile.video = v;
-        var fail = function () { if (tile.video !== v) return; msg.textContent = T().notPlayingShort; msg.classList.remove('hidden'); };
+        var fail = function () {
+            if (tile.video !== v) return;
+            if (sourceIndex + 1 < sources.length) { startTile(k, sourceIndex + 1); return; }
+            clearTimeout(tile.startTimer);
+            msg.textContent = T().notPlayingShort;
+            msg.classList.remove('hidden');
+        };
+        if (sources.length > 1) tile.startTimer = setTimeout(fail, 15000);
+        v.onplaying = function () { if (tile.video === v) clearTimeout(tile.startTimer); };
         var go = function () { v.play().catch(function () { v.muted = true; v.play().catch(noop); }); };
         if (!window.MediaSource && v.canPlayType('application/vnd.apple.mpegurl')) {
-            v.onerror = fail; v.src = ch.url; go();
+            v.onerror = fail; v.src = source.url; go();
             return;
         }
         Player.loadHls(function () {
@@ -1192,7 +1221,7 @@
                 hl.autoLevelCapping = cap;
                 go();
             });
-            hl.loadSource(ch.url);
+            hl.loadSource(source.url);
             hl.attachMedia(v);
         });
     }

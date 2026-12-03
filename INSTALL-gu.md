@@ -50,7 +50,7 @@ https://anant8140.github.io/apnu-tv/
 - યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 161)
+## Channel નંબર (કુલ 249)
 | Group | નંબર |
 |---|---|
 | News | 1–45 (1–12 ગુજરાતી, 13–37, 153–155 અને 163–179 (રાજ્યવાર News18 / Zee / NDTV વગેરે) હિન્દી, 38–45 English) |
@@ -64,8 +64,8 @@ https://anant8140.github.io/apnu-tv/
 | Sports | 110 |
 | Others | 111 (DD Kisan) |
 
-નવી ચેનલને 134 થી આગળના નંબર મળે છે, જેથી જૂના નંબર કદી ન બદલાય.
+નવી Hindi ચેનલોના નંબર 701–788 છે. જૂની ચેનલોના નંબર એ જ છે.
 
 ## તકલીફ આવે તો
 - **Install વખતે error:** Force Samsung Certificate અને Partner ચાલુ છે કે નહીં એ તપાસો, અને Host PC IP ફરીથી જોઈ લો.
-- **ઘણી channels skip થાય:** TV નું internet તપાસો. App ચાલુ થતાં જ iptv-org પરથી channels ની નવી links લઈ લે છે.
+- **ઘણી channels skip થાય:** TV નું internet તપાસો. જે ચેનલ માટે backup link છે, તેની મુખ્ય link નિષ્ફળ જાય તો app backup અજમાવે છે.

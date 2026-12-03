@@ -75,6 +75,8 @@ def refresh_links(chs):
                 cur = None
     changed = 0
     for ch in chs:
+        if ch.get('refresh') is False:
+            continue
         new = by_id.get(ch.get('id') or '')
         if new and ch.get('url') and new != ch['url'] and host(new) == host(ch['url']):
             ch['url'] = new
@@ -85,13 +87,15 @@ def refresh_links(chs):
 
 def check_stream(ch):
     for attempt in range(3):
-        try:
-            body = fetch(ch['url'], ua=ch.get('ua') or UA, timeout=15, limit=4000).decode('utf8', 'ignore')
-            if '#EXTM3U' in body:
-                return True
-        except Exception:
-            pass
-        time.sleep(2)
+        for source in [ch, *ch.get('fallbacks', [])]:
+            try:
+                body = fetch(source['url'], ua=source.get('ua') or UA, timeout=12, limit=4000).decode('utf8', 'ignore')
+                if body.lstrip().startswith('#EXTM3U'):
+                    return True
+            except Exception:
+                pass
+        if attempt < 2:
+            time.sleep(2)
     return False
 
 
