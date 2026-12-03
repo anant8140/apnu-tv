@@ -112,11 +112,22 @@
     function isFailed(ch) { return failed[ch.num] && Date.now() - failed[ch.num] < 180000; }
     var serverOk = {};        // from the daily check (data/status.json)
     var probeOk = {};         // from this device's own quick check
+    // Channels that played on this device, with the time (kept for a day).
+    var playedAt = {};
+    try { playedAt = JSON.parse(localStorage.getItem('apnutv.played') || '{}') || {}; } catch (e) {}
+    var DAY = 86400000;
+    function markPlayed(ch, ok) {
+        if (ok) playedAt[ch.num] = Date.now(); else delete playedAt[ch.num];
+        try { localStorage.setItem('apnutv.played', JSON.stringify(playedAt)); } catch (e) {}
+    }
     var epg = {};             // channel num -> [[start, stop, title], ...]
     function health(ch) {     // ok | bad | unk, shown as a coloured dot
-        if (isFailed(ch)) return 'bad';
-        if (probeOk[ch.num] !== undefined) return probeOk[ch.num] ? 'ok' : 'bad';
-        if (serverOk[ch.num] !== undefined) return serverOk[ch.num] ? 'ok' : 'bad';
+        if (isFailed(ch)) return 'bad';                                   // just failed here
+        if (playedAt[ch.num] && Date.now() - playedAt[ch.num] < DAY) return 'ok';   // played here today
+        if (probeOk[ch.num] !== undefined) return probeOk[ch.num] ? 'ok' : 'bad';  // this device's check
+        // The daily check runs on servers outside India, where many Indian
+        // streams are blocked: trust its "works", but not its "doesn't work".
+        if (serverOk[ch.num]) return 'ok';
         return 'unk';
     }
     var quality = load(STORE_QUALITY, 'auto');
@@ -306,6 +317,7 @@
             onReady: function () {
                 skipsInRow = 0;
                 probeOk[ch.num] = true;
+                markPlayed(ch, true);
                 delete failed[ch.num];
                 addRecent(ch);
                 setStatus('live');
@@ -323,6 +335,7 @@
                     return;
                 }
                 failed[ch.num] = Date.now();
+                markPlayed(ch, false);
                 setStatus('off');
                 renderList();
                 if (!autoSkip) {      // a channel picked on purpose: stay on it
@@ -984,15 +997,22 @@
             updateEpg();
         }).catch(noop);
     }
-    function probe(ch, done) {
+    function probe(ch, done, retry) {
         var finish = function (ok) { probeOk[ch.num] = ok; renderLater(); done(); };
         if (location.protocol === 'https:' && /^http:/.test(ch.url)) { finish(false); return; }   // blocked on https pages
+        if (ch.ua && Player.isTizen) { done(); return; }   // needs its own player name: only the TV player can say
         var ctl = window.AbortController ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+        var fail = function () {
+            clearTimeout(timer);
+            // A slow moment is not a dead channel: check once more before showing red.
+            if (!retry) setTimeout(function () { probe(ch, done, true); }, 4000);
+            else finish(false);
+        };
         fetch(ch.url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
             .then(function (r) { return r.ok ? r.text() : ''; })
-            .then(function (text) { clearTimeout(timer); finish(text.indexOf('#EXTM3U') >= 0); })
-            .catch(function () { clearTimeout(timer); finish(false); });
+            .then(function (text) { if (text.indexOf('#EXTM3U') >= 0) { clearTimeout(timer); finish(true); } else fail(); })
+            .catch(fail);
     }
     function probeAll() {
         if (!window.fetch) return;

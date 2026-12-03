@@ -51,13 +51,13 @@ https://anant8140.github.io/apnu-tv/
 - યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 133)
+## Channel નંબર (કુલ 138)
 | Group | નંબર |
 |---|---|
 | News | 1–45 (1–12 ગુજરાતી, 13–37 હિન્દી, 38–45 English) |
 | Serials | 46–64 |
 | Cartoons | 65–68 |
-| Movies | 69–80 |
+| Movies | 69–80, 134–138 (નવી Hindi movie ચેનલ) |
 | Music | 81–87 |
 | Infotainment | 88–91 |
 | Devotional | 92–102 |

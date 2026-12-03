@@ -1,5 +1,5 @@
 // Channel list (built from iptv-org public playlists; every stream checked to play on 2026-12-02).
-// cat: group key, lang: gu / hi / en. "yt" = official YouTube live channel id (played in the YouTube player). Grouped so each group has consecutive numbers.
+// cat: group key, lang: gu / hi / en. "yt" = official YouTube live channel id (played in the YouTube player). Grouped by type; channels added later get new numbers (134+) so old numbers never change.
 // URLs are refreshed from iptv-org at startup when possible.
 var CHANNELS = [
  {
@@ -727,6 +727,51 @@ var CHANNELS = [
   "id": "PocketFilms.in",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/p_pktflm.png",
   "url": "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8"
+ },
+ {
+  "num": 134,
+  "name": "The Movie Club",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "TheMovieClub.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN38000072R_20260325T012318SQUARE.png",
+  "url": "https://mumbai-edge.smartplaytv.in/TheMovieClub/index.m3u8"
+ },
+ {
+  "num": 135,
+  "name": "The Movie Club 2",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "TheMovieClubPlus2.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN40000100Y_20260204T004058SQUARE.png",
+  "url": "https://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf"
+ },
+ {
+  "num": 136,
+  "name": "Shubh Cinema",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "ShubhCinemaTV.in",
+  "logo": "https://i.imgur.com/RQhorAG.png",
+  "url": "https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8"
+ },
+ {
+  "num": 137,
+  "name": "South Station",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "SouthStation.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN3800008CX_20260325T012316SQUARE.png",
+  "url": "https://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8"
+ },
+ {
+  "num": 138,
+  "name": "Manoranjan Movies",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "ManoranjanMovies.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143303_ld_h15_aa.png?lock=720x540",
+  "url": "https://fta.ektv.in/live/47/47_0.m3u8"
  },
  {
   "num": 81,
