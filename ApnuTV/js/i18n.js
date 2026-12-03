@@ -50,7 +50,6 @@ var I18N = {
         helpTitle: 'Keys and touch',
         help: [
             ['↑ ↓', 'Next / previous channel'],
-            ['Swipe ← →', 'Change channel on the picture'],
             ['0 – 9', 'Go to a channel number'],
             ['Enter · double-tap', 'Full screen'],
             ['/', 'Search'],
@@ -117,7 +116,6 @@ var I18N = {
         helpTitle: 'બટન અને touch',
         help: [
             ['↑ ↓', 'આગળની / પાછળની ચેનલ'],
-            ['Swipe ← →', 'ચિત્ર પર swipe કરી ચેનલ બદલો'],
             ['0 – 9', 'ચેનલ નંબર સીધો ખોલો'],
             ['Enter · બે વાર tap', 'આખી screen'],
             ['/', 'શોધો'],
@@ -184,7 +182,6 @@ var I18N = {
         helpTitle: 'बटन और टच',
         help: [
             ['↑ ↓', 'अगला / पिछला चैनल'],
-            ['Swipe ← →', 'तस्वीर पर स्वाइप करके चैनल बदलें'],
             ['0 – 9', 'चैनल नंबर पर जाएँ'],
             ['Enter · दो बार टैप', 'पूरी स्क्रीन'],
             ['/', 'खोजें'],

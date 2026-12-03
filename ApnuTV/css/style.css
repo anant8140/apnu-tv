@@ -421,3 +421,38 @@ html.multi-on, html.multi-on body { overflow: hidden; }
 .add-item { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; }
 .add-item .num { width: 2.2rem; color: var(--muted); font-size: .8rem; }
 .add-item .name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* "Tap for sound" button while the browser keeps the stream muted */
+#unmute-pill {
+    position: absolute; top: .9rem; right: .9rem; z-index: 3;
+    display: inline-flex; align-items: center; gap: .45rem;
+    height: 2.6rem; padding: 0 1rem; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: .9rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+    animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 50% { transform: scale(1.05); } }
+html.im #unmute-pill { top: auto; bottom: 2rem; right: 2rem; }
+
+/* Phone turned sideways (landscape): the picture fills the screen under the
+   top bar; scroll down for the buttons and the channel list. */
+@media (orientation: landscape) and (max-height: 540px) {
+    html.web:not(.im), html.web:not(.im) body { overflow: auto; height: auto; }
+    html.web:not(.im) #app { height: auto; min-height: 100%; }
+    html.web:not(.im) #topbar { padding: .35rem .9rem; }
+    html.web:not(.im) #topbar .pill-btn { height: 2.2rem; min-width: 2.2rem; }
+    html.web:not(.im) .brand { font-size: 1.05rem; }
+    html.web:not(.im) .brand img { width: 1.6rem; height: 1.6rem; }
+    html.web:not(.im) #clock { display: none; }
+    html.web:not(.im) #main { display: block; padding: 0 0 1.5rem; }
+    html.web:not(.im) #player {
+        position: relative; top: auto; width: 100%;
+        height: calc(100vh - 2.9rem); height: calc(100dvh - 2.9rem);
+        aspect-ratio: auto; max-height: none; min-height: 0;
+        border-radius: 0; box-shadow: none;
+    }
+    html.web:not(.im) #now, html.web:not(.im) #list { margin: .75rem .75rem 0; }
+    html.web:not(.im) #list-body { overflow: visible; }
+    html.web:not(.im) .group-title { position: static; }
+    html.web:not(.im) #actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); }
+}

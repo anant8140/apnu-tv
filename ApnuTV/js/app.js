@@ -267,6 +267,9 @@
         setAct('theater', 'wide', root.classList.contains('theater'));
         setAct('full', isFs ? 'exitfull' : 'full', false);
         updateSleepLabel();
+        var pill = $('unmute-pill');
+        pill.classList.toggle('hidden', !Player.needsUnmute);
+        pill.lastChild.textContent = t.tapSound.replace(/^🔇\s*/, '');
         document.title = ch.num + ' · ' + ch.name + ' – Apnu TV';
     }
     function setStatus(s) { status = s; updateNow(); }
@@ -308,7 +311,7 @@
                 setStatus('live');
                 showBanner(idx, '', false, false);
                 renderList();
-                if (Player.needsUnmute) toast(T().tapSound, 4000);
+                updateNow();   // shows the "tap for sound" button if the browser started muted
             },
             onError: function (reason) {
                 if (window.console) console.log('Channel ' + ch.num + ' failed: ' + reason);
@@ -685,6 +688,7 @@
             case 'full': toggleFullscreen(); break;
             case 'lang': nextLang(); break;
             case 'help': toggleHelp(); break;
+            case 'unmute': Player.unmute(); updateNow(); break;
             case 'quality': cycleQuality(); break;
             case 'multi': openMulti(); break;
             case 'multi-close': closeMulti(); break;
@@ -695,12 +699,31 @@
         }
     }
 
+    // Browsers start a page muted until the first touch, click or key.
+    // Turn the sound on at that first touch, wherever it lands, before any
+    // other handler runs. If it lands on a sound button, that touch only
+    // turns the sound on (and does not switch it straight back off).
+    function unlockSound(e) {
+        if (!Player.needsUnmute) return;
+        var onSound = e.target && e.target.nodeType === 1 && closest(e.target, '[data-act="mute"],[data-act="unmute"]');
+        if (e.type === 'touchend' && onSound) return;   // the click that follows does it
+        Player.unmute();
+        updateNow();
+        if ((e.type === 'click' && onSound) || (e.type === 'keydown' && e.keyCode === 77)) {
+            e.stopPropagation(); e.preventDefault();
+        }
+    }
+    if (!isTV) {
+        window.addEventListener('touchend', unlockSound, true);
+        window.addEventListener('click', unlockSound, true);
+        window.addEventListener('keydown', unlockSound, true);
+    }
+
     // One click handler for every button, row, chip and star.
     document.addEventListener('click', function (e) {
         var t = e.target;
         if (t === $('help')) { toggleHelp(false); return; }
         if (sleeping) { wake(); return; }
-        Player.unmute();
         var el;
         if (t === $('addbox')) { $('addbox').classList.add('hidden'); return; }
         if (closest(t, '#multi') && !closest(t, '[data-act]')) return;   // multi-view has its own handlers
@@ -718,28 +741,12 @@
         updateNow();
     });
 
-    // Picture: tap shows the buttons, double-tap is full screen, swipe changes channel.
+    // Picture: tap shows the buttons, double-tap is full screen.
+    // (No swipe to change channel: it changed the channel by accident while scrolling.)
     var tap = $('tap-layer');
-    var touchX = null, touchY = null, swiped = false, lastTap = 0, tapTimer = null;
-    tap.addEventListener('touchstart', function (e) {
-        touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; swiped = false;
-    }, { passive: true });
-    tap.addEventListener('touchend', function (e) {
-        if (touchX === null || sleeping) return;
-        var p = e.changedTouches[0], dx = p.clientX - touchX, dy = p.clientY - touchY;
-        touchX = null;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) {
-            swiped = true;
-            if (dx < 0) channelUp(); else channelDown();
-        } else if (immersive() && Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
-            swiped = true;
-            if (dy < 0) channelUp(); else channelDown();
-        }
-        if (swiped) e.preventDefault();   // no click after a swipe
-    });
+    var lastTap = 0, tapTimer = null;
     tap.addEventListener('click', function () {
         if (sleeping) return;
-        if (swiped) { swiped = false; return; }
         var now = Date.now();
         if (now - lastTap < 320) {
             clearTimeout(tapTimer);
@@ -807,7 +814,6 @@
         if (!$('addbox').classList.contains('hidden')) { if (k === KEY.ESC) $('addbox').classList.add('hidden'); return; }
         if (tag === 'BUTTON' && (k === KEY.ENTER || k === KEY.SPACE)) return;   // let the button click
         if (sleeping) { wake(); e.preventDefault(); return; }
-        Player.unmute();
 
         if (helpOpen()) {
             if (k === KEY.ESC || k === KEY.BACK || k === KEY.BACKSPACE || e.key === '?') { toggleHelp(false); e.preventDefault(); }
