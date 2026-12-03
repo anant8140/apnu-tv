@@ -364,6 +364,159 @@ var CHANNELS = [
   "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8"
  },
  {
+  "num": 163,
+  "name": "Bharat Samachar",
+  "cat": "news",
+  "lang": "hi",
+  "id": "BharatSamachar.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BHARAT_SAMACHAR/images/LOGO_HD/image.png",
+  "url": "https://mumt03.tangotv.in/Dsly5z3HBHARATSAMACHAR/index.m3u8"
+ },
+ {
+  "num": 164,
+  "name": "India Daily Live",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaDailyLive.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_Daily_24x7.png",
+  "url": "https://indiadaily.ottlive.co.in/indiadailylive/index.m3u8"
+ },
+ {
+  "num": 165,
+  "name": "India News Rajasthan",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaNewsRajasthan.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_News_Rajasthan.png",
+  "url": "https://fta.ektv.in/live/601/master.m3u8"
+ },
+ {
+  "num": 166,
+  "name": "India News Uttar Pradesh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "IndiaNewsUttarPradesh.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/India_News_UP.png",
+  "url": "https://fta.ektv.in/live/304/master.m3u8"
+ },
+ {
+  "num": 167,
+  "name": "NDTV Madhya Pradesh Chhattisgarh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "NDTVMadhyaPradeshChhattisgarh.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_MPCG/images/LOGO_HD/image.png",
+  "url": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvmpcg/master_1.m3u8"
+ },
+ {
+  "num": 168,
+  "name": "NDTV Rajasthan",
+  "cat": "news",
+  "lang": "hi",
+  "id": "NDTVRajasthan.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_RAJASTHAN/images/LOGO_HD/image.png",
+  "url": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvraj/master_1.m3u8"
+ },
+ {
+  "num": 169,
+  "name": "News18 Bihar Jharkhand",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18BiharJharkhand.in",
+  "logo": "https://i.imgur.com/FQ3zDZE.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 170,
+  "name": "News18 Delhi NCR JK",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18DelhiNCRJK.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/News18JKLH.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_JKLH_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 171,
+  "name": "News18 Madhya Pradesh / Chhattisgarh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18MadhyaPradeshChhattisgarh.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_MADHYA_PRADESH_CHHATTISGARH/images/LOGO_HD/image.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_MP_Chhattisgarh_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 172,
+  "name": "News18 Punjab / Haryana / Himachal",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18PunjabHaryanaHimachal.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_PUNJAB_HARYANA/images/LOGO_HD/image.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Punjab_Haryana_HP_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 173,
+  "name": "News18 Rajasthan",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18Rajasthan.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_RAJASTHAN/images/LOGO_HD/image.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Rajasthan_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 174,
+  "name": "News18 Uttar Pradesh Uttarakhand",
+  "cat": "news",
+  "lang": "hi",
+  "id": "News18UttarPradeshUttarakhand.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_UTTAR_PRADESH_UTTARAKHAND/images/LOGO_HD/image.png",
+  "url": "https://n18syndication.akamaized.net/bpk-tv/News18_UP_Uttarakhand_NW18_MOB/output01/master.m3u8"
+ },
+ {
+  "num": 175,
+  "name": "Sach Bedhadak",
+  "cat": "news",
+  "lang": "hi",
+  "id": "SachBedhadak.in",
+  "logo": "https://dtil.tmsimg.com/assets/s158864_ld_h15_aa.png?lock=720x540",
+  "url": "https://sbnews.nexcdn.online/sbnews/live/index.m3u8"
+ },
+ {
+  "num": 176,
+  "name": "Vistaar News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "VistaarNews.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_VISTAAR_NEWS/images/LOGO_HD/image.png",
+  "url": "https://stream.ottlive.co.in/vistaartv/index.m3u8"
+ },
+ {
+  "num": 177,
+  "name": "Zee Delhi NCR Haryana",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ZeeDelhiNCRHaryana.in",
+  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG0023166M.png?lock=720x540",
+  "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeedelhincr/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/cc483a15-1b39-4642-872d-5d08d362ed01/main.m3u8"
+ },
+ {
+  "num": 178,
+  "name": "Zee Madhya Pradesh Chhattisgarh",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ZeeMadhyaPradeshChhattisgarh.in",
+  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG002316X5.png?lock=720x540",
+  "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeemadhyachhattisgarh/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2ab17056-6187-4f0e-a34d-f436ac479d6c/main.m3u8"
+ },
+ {
+  "num": 179,
+  "name": "Zee Rajasthan",
+  "cat": "news",
+  "lang": "hi",
+  "id": "ZeeRajasthan.in",
+  "logo": "https://dtil.tmsimg.com/assets/GNLZZGG00231732.png?lock=720x540",
+  "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeerajashthannews/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/8e864b9a-1681-41a0-99a6-387490bc5b24/main.m3u8"
+ },
+ {
   "num": 38,
   "name": "India Today",
   "cat": "news",
@@ -1188,6 +1341,60 @@ var CHANNELS = [
   "url": "https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/index.m3u8"
  },
  {
+  "num": 180,
+  "name": "Aastha Prime 1",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "AasthaPrime1.in",
+  "logo": "https://i.imgur.com/LyWSMJS.png",
+  "url": "https://aasthaott.akamaized.net/110923/smil:aasthaprime1.smil/master.m3u8"
+ },
+ {
+  "num": 181,
+  "name": "Channel Divya",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "ChannelDivya.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143010_ld_h15_aa.png?lock=720x540",
+  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8"
+ },
+ {
+  "num": 182,
+  "name": "Om Shanti",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "OmShanti.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Om_Shanti.png",
+  "url": "https://webcastcdnbkwsu.b-cdn.net/live/godlywood_1/index.m3u8"
+ },
+ {
+  "num": 183,
+  "name": "Sadhna TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "SadhnaTV.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143736_ld_h15_aa.png?lock=720x540",
+  "url": "https://mumt05.tangotv.in/87NeALx2SADHNATV/index.m3u8"
+ },
+ {
+  "num": 184,
+  "name": "Santvani Channel",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "SantvaniChannel.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143763_ld_h15_aa.png?lock=720x540",
+  "url": "https://d1hyhsds9hb4o2.cloudfront.net/master.m3u8"
+ },
+ {
+  "num": 185,
+  "name": "Vedic",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "Vedic.in",
+  "logo": "https://dtil.tmsimg.com/assets/s144069_ld_h15_aa.png?lock=720x540",
+  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8"
+ },
+ {
   "num": 103,
   "name": "CNBC Bajar",
   "cat": "business",
@@ -1258,6 +1465,15 @@ var CHANNELS = [
   "id": "DDSports.in",
   "logo": "https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540",
   "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8"
+ },
+ {
+  "num": 186,
+  "name": "Kabaddi 24x7",
+  "cat": "sports",
+  "lang": "hi",
+  "id": "Kabaddi24x7.in",
+  "logo": "https://papaji.freetvindia.com/media/kabaddi_24x7.png",
+  "url": "https://samitaorigin.tangotv.in/KABADDI24X7/SAMITAORIGIN/index.m3u8"
  },
  {
   "num": 111,
