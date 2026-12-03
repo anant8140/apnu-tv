@@ -3,7 +3,7 @@ var I18N = {
     en: {
         name: 'English',
         cats: {
-            all: 'All channels', fav: 'Favourites', recent: 'Recently watched', news: 'News', serials: 'Serials',
+            youtube: 'YouTube Live', custom: 'My channels', all: 'All channels', fav: 'Favourites', recent: 'Recently watched', news: 'News', serials: 'Serials',
             cartoons: 'Cartoons', movies: 'Movies', music: 'Music', infotainment: 'Infotainment',
             devotional: 'Devotional', business: 'Business', sports: 'Sports', others: 'Others'
         },
@@ -11,9 +11,19 @@ var I18N = {
         short: { gu: 'GU', hi: 'HI', en: 'EN' },
         status: { load: 'Connecting', live: 'Live', off: 'Offline', stop: 'Stopped' },
         btn: {
-            prev: 'Prev', next: 'Next', fav: 'Favourite', mute: 'Sound', sleep: 'Sleep', aspect: 'Fill',
+            quality: 'Quality', multi: 'Multi', install: 'Install', add: 'Add channel', volume: 'Volume', prev: 'Prev', next: 'Next', fav: 'Favourite', mute: 'Sound', sleep: 'Sleep', aspect: 'Fill',
             pip: 'Mini', theater: 'Wide', full: 'Full', list: 'Channels', lang: 'Language', help: 'Help', allLangs: 'All'
         },
+        q: { auto: 'Auto', saver: 'Saver', best: 'Best' },
+        qualitySet: 'Quality: {n}',
+        epgNow: 'Now', epgNext: 'Next',
+        notPlayingShort: 'Not playing right now',
+        multiTitle: 'Multi-view', multiHint: 'Tap a picture to hear it',
+        addTitle: 'Add your own channel', addUrl: 'Link: a .m3u8 stream or a .m3u playlist', addName: 'Name (optional)',
+        addSave: 'Add', addBad: 'Paste a link that starts with http', addFail: 'Could not read that link (dead, or the site blocks browsers).',
+        addDone: 'Added {n} channel(s) to My channels', addNote: 'Only add free, legal links. They are saved on this device only.',
+        myList: 'Your channels', remove: 'Remove',
+        installHint: 'iPhone: tap Share, then “Add to Home Screen”. Chrome: menu ⋮ → Install app.', installed: 'Installed ✓',
         search: 'Search channel or number',
         loading: 'Loading…',
         retrying: 'Weak connection, trying again…',
@@ -50,6 +60,9 @@ var I18N = {
             ['S', 'Sleep timer (15 – 90 min)'],
             ['A', 'Whole picture / fill screen'],
             ['T', 'Wide mode (hide the list)'],
+            ['Q', 'Quality: auto / data saver / best'],
+            ['G', 'Multi-view (2 or 4 channels)'],
+            ['+ / −', 'Volume'],
             ['L', 'Language: English · ગુજરાતી · हिन्दी'],
             ['?', 'This help']
         ]
@@ -57,7 +70,7 @@ var I18N = {
     gu: {
         name: 'ગુજરાતી',
         cats: {
-            all: 'બધી ચેનલ', fav: 'મનપસંદ', recent: 'હમણાં જોયેલી', news: 'સમાચાર', serials: 'સિરિયલ',
+            youtube: 'YouTube લાઇવ', custom: 'મારી ચેનલ', all: 'બધી ચેનલ', fav: 'મનપસંદ', recent: 'હમણાં જોયેલી', news: 'સમાચાર', serials: 'સિરિયલ',
             cartoons: 'કાર્ટૂન', movies: 'ફિલ્મો', music: 'સંગીત', infotainment: 'જાણકારી',
             devotional: 'ભક્તિ', business: 'બિઝનેસ', sports: 'રમતગમત', others: 'અન્ય'
         },
@@ -65,9 +78,19 @@ var I18N = {
         short: { gu: 'ગુ', hi: 'હિ', en: 'EN' },
         status: { load: 'જોડાય છે', live: 'લાઇવ', off: 'બંધ', stop: 'અટકાવ્યું' },
         btn: {
-            prev: 'પાછળ', next: 'આગળ', fav: 'મનપસંદ', mute: 'અવાજ', sleep: 'ટાઇમર', aspect: 'ફુલ',
+            quality: 'ક્વોલિટી', multi: 'મલ્ટી', install: 'Install', add: 'ચેનલ ઉમેરો', volume: 'અવાજ', prev: 'પાછળ', next: 'આગળ', fav: 'મનપસંદ', mute: 'અવાજ', sleep: 'ટાઇમર', aspect: 'ફુલ',
             pip: 'નાનું', theater: 'પહોળું', full: 'આખી', list: 'ચેનલ', lang: 'ભાષા', help: 'મદદ', allLangs: 'બધી'
         },
+        q: { auto: 'Auto', saver: 'બચત', best: 'બેસ્ટ' },
+        qualitySet: 'ક્વોલિટી: {n}',
+        epgNow: 'હમણાં', epgNext: 'પછી',
+        notPlayingShort: 'અત્યારે ચાલતી નથી',
+        multiTitle: 'એક સાથે ઘણી ચેનલ', multiHint: 'જેનો અવાજ સાંભળવો હોય એના પર tap કરો',
+        addTitle: 'તમારી ચેનલ ઉમેરો', addUrl: 'Link: .m3u8 stream કે .m3u playlist', addName: 'નામ (ઇચ્છો તો)',
+        addSave: 'ઉમેરો', addBad: 'http થી શરૂ થતી link નાખો', addFail: 'આ link ખૂલી નહીં (બંધ છે, અથવા site browser ને રોકે છે).',
+        addDone: '{n} ચેનલ "મારી ચેનલ" માં ઉમેરી', addNote: 'ફક્ત મફત અને કાયદેસર links ઉમેરો. એ ફક્ત આ device પર સચવાય છે.',
+        myList: 'તમારી ચેનલ', remove: 'કાઢો',
+        installHint: 'iPhone: Share દબાવો, પછી “Add to Home Screen”. Chrome: મેનુ ⋮ → Install app.', installed: 'Install થઈ ગયું ✓',
         search: 'ચેનલ કે નંબર શોધો',
         loading: 'લોડ થાય છે…',
         retrying: 'Internet ધીમું છે, ફરી પ્રયત્ન કરું છું…',
@@ -104,6 +127,9 @@ var I18N = {
             ['S', 'Sleep timer (15 – 90 મિનિટ)'],
             ['A', 'આખું ચિત્ર / આખી screen'],
             ['T', 'પહોળું (યાદી છુપાવો)'],
+            ['Q', 'ક્વોલિટી: auto / data બચત / બેસ્ટ'],
+            ['G', 'એક સાથે 2 કે 4 ચેનલ'],
+            ['+ / −', 'અવાજ'],
             ['L', 'ભાષા: English · ગુજરાતી · हिन्दी'],
             ['?', 'આ મદદ']
         ]
@@ -111,7 +137,7 @@ var I18N = {
     hi: {
         name: 'हिन्दी',
         cats: {
-            all: 'सभी चैनल', fav: 'पसंदीदा', recent: 'हाल में देखे', news: 'समाचार', serials: 'सीरियल',
+            youtube: 'YouTube लाइव', custom: 'मेरे चैनल', all: 'सभी चैनल', fav: 'पसंदीदा', recent: 'हाल में देखे', news: 'समाचार', serials: 'सीरियल',
             cartoons: 'कार्टून', movies: 'फ़िल्में', music: 'संगीत', infotainment: 'जानकारी',
             devotional: 'भक्ति', business: 'बिज़नेस', sports: 'खेल', others: 'अन्य'
         },
@@ -119,9 +145,19 @@ var I18N = {
         short: { gu: 'गु', hi: 'हि', en: 'EN' },
         status: { load: 'जुड़ रहा है', live: 'लाइव', off: 'बंद', stop: 'रुका' },
         btn: {
-            prev: 'पीछे', next: 'आगे', fav: 'पसंदीदा', mute: 'आवाज़', sleep: 'टाइमर', aspect: 'फुल',
+            quality: 'क्वालिटी', multi: 'मल्टी', install: 'Install', add: 'चैनल जोड़ें', volume: 'आवाज़', prev: 'पीछे', next: 'आगे', fav: 'पसंदीदा', mute: 'आवाज़', sleep: 'टाइमर', aspect: 'फुल',
             pip: 'छोटा', theater: 'चौड़ा', full: 'पूरी', list: 'चैनल', lang: 'भाषा', help: 'मदद', allLangs: 'सभी'
         },
+        q: { auto: 'Auto', saver: 'बचत', best: 'बेस्ट' },
+        qualitySet: 'क्वालिटी: {n}',
+        epgNow: 'अभी', epgNext: 'आगे',
+        notPlayingShort: 'अभी नहीं चल रहा',
+        multiTitle: 'एक साथ कई चैनल', multiHint: 'जिसकी आवाज़ सुननी हो, उस पर टैप करें',
+        addTitle: 'अपना चैनल जोड़ें', addUrl: 'लिंक: .m3u8 स्ट्रीम या .m3u प्लेलिस्ट', addName: 'नाम (चाहें तो)',
+        addSave: 'जोड़ें', addBad: 'http से शुरू होने वाला लिंक डालें', addFail: 'यह लिंक नहीं खुला (बंद है, या साइट ब्राउज़र को रोकती है)।',
+        addDone: '{n} चैनल "मेरे चैनल" में जोड़े', addNote: 'सिर्फ़ मुफ़्त और कानूनी लिंक जोड़ें। ये सिर्फ़ इसी डिवाइस पर सेव होते हैं।',
+        myList: 'आपके चैनल', remove: 'हटाएँ',
+        installHint: 'iPhone: Share दबाएँ, फिर “Add to Home Screen”. Chrome: मेनू ⋮ → Install app.', installed: 'Install हो गया ✓',
         search: 'चैनल या नंबर खोजें',
         loading: 'लोड हो रहा है…',
         retrying: 'इंटरनेट कमज़ोर है, फिर कोशिश कर रहे हैं…',
@@ -158,6 +194,9 @@ var I18N = {
             ['S', 'स्लीप टाइमर (15 – 90 मिनट)'],
             ['A', 'पूरी तस्वीर / पूरी स्क्रीन'],
             ['T', 'चौड़ा मोड (सूची छिपाएँ)'],
+            ['Q', 'क्वालिटी: auto / डेटा बचत / बेस्ट'],
+            ['G', 'एक साथ 2 या 4 चैनल'],
+            ['+ / −', 'आवाज़'],
             ['L', 'भाषा: English · ગુજરાતી · हिन्दी'],
             ['?', 'यह मदद']
         ]

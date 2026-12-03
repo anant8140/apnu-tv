@@ -9,7 +9,7 @@ channels are included. Links are refreshed from iptv-org at app start.
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered channel list (111 channels, every stream checked to play)
+  - `js/channels.js` – numbered channel list (111 streams + 22 YouTube live channels)
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip
@@ -26,11 +26,20 @@ Force Samsung Certificate). See `INSTALL-gu.md`.
 ## Website
 Live at https://anant8140.github.io/apnu-tv/ (GitHub Pages from `main`).
 - Laptop: player with the channel list beside it. Phone: player stays on top, list below.
-- Search, language filter (ગુજરાતી / हिन्दी / English), groups, Favourites, Recently watched.
-- Buttons: previous/next, favourite, sound, sleep timer, fill/fit picture, mini player (PiP), wide mode, full screen.
-- Swipe the picture to change channel, double-tap for full screen. `?` shows all keyboard keys.
-- `#12` at the end of the link opens channel 12.
+- Search, language filter, groups (the last one is remembered), Favourites, Recently watched.
+- 22 official YouTube live news channels (112–133) in the YouTube player.
+- Green/red dot per channel: daily server check plus a quick check from your device.
+- Now / next programme with a progress bar (guide from epgshare01, about 60 channels).
+- Buttons: previous/next, favourite, sound + volume, sleep timer, fit/fill, quality (auto / saver / best),
+  multi-view (2 or 4 channels), mini player, wide mode, full screen.
+- Add your own free `.m3u8` link or `.m3u` playlist (saved on that device, numbered from 201).
+- Installs as an app (PWA) on phones and Chrome. `?` shows all keyboard keys. `#12` opens channel 12.
 - Five `http://` streams are skipped on the https site; they play in the TV app.
+
+## Daily job
+`.github/workflows/update.yml` runs `scripts/update.py` every night (12:30 AM India time) and can be run by hand
+from the Actions tab. It refreshes links from iptv-org (same server only), checks every stream and YouTube channel,
+and writes `ApnuTV/data/status.json` and `ApnuTV/data/epg.json`. The TV app reads these files from the website.
 
 ## Test in a browser
 ```bash

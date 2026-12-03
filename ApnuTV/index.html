@@ -16,6 +16,10 @@
     <title>Apnu TV – Live Indian TV</title>
     <link rel="icon" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Apnu TV">
     <link rel="stylesheet" href="css/style.css">
     <!-- Samsung TV APIs (AVPlay). Ignored outside a Tizen TV. -->
     <script src="$WEBAPIS/webapis/webapis.js"></script>
@@ -29,6 +33,7 @@
             <div class="brand"><img src="icon.png" alt=""><span>Apnu <b>TV</b></span><span class="live-tag">LIVE</span></div>
             <div class="top-right">
                 <span id="clock"></span>
+                <button class="pill-btn install-btn hidden" data-act="install"><span class="ic" data-icon="download"></span><span data-t="install"></span></button>
                 <button class="pill-btn" data-act="lang" data-tip="lang"><span class="ic" data-icon="globe"></span><span id="lang-code">EN</span></button>
                 <button class="pill-btn" data-act="help" data-tip="help"><span class="ic" data-icon="help"></span></button>
             </div>
@@ -45,6 +50,7 @@
                     <div id="banner-info">
                         <div id="banner-name"></div>
                         <div id="banner-lang"></div>
+                        <div id="banner-epg"></div>
                         <div id="banner-status"></div>
                     </div>
                     <div id="banner-clock"></div>
@@ -72,14 +78,18 @@
                     <div class="now-top"><span id="now-num"></span><span id="now-status" class="badge"></span></div>
                     <div id="now-name"></div>
                     <div id="now-meta"></div>
+                    <div id="now-epg" class="hidden"></div>
                 </div>
                 <div id="actions">
                     <button class="act" data-act="down"><span class="ic" data-icon="down"></span><small data-t="prev"></small></button>
                     <button class="act" data-act="up"><span class="ic" data-icon="up"></span><small data-t="next"></small></button>
                     <button class="act" data-act="fav"><span class="ic" data-icon="star"></span><small data-t="fav"></small></button>
                     <button class="act" data-act="mute"><span class="ic" data-icon="vol"></span><small data-t="mute"></small></button>
+                    <label class="vol desk-only" data-tip="volume"><input id="volume" type="range" min="0" max="100" step="5"></label>
                     <button class="act" data-act="sleep"><span class="ic" data-icon="moon"></span><small data-t="sleep"></small></button>
                     <button class="act" data-act="aspect"><span class="ic" data-icon="fit"></span><small data-t="aspect"></small></button>
+                    <button class="act" data-act="quality"><span class="ic" data-icon="hd"></span><small data-t="quality"></small></button>
+                    <button class="act" data-act="multi"><span class="ic" data-icon="grid"></span><small data-t="multi"></small></button>
                     <button class="act" data-act="pip"><span class="ic" data-icon="pip"></span><small data-t="pip"></small></button>
                     <button class="act desk-only" data-act="theater"><span class="ic" data-icon="wide"></span><small data-t="theater"></small></button>
                     <button class="act" data-act="full"><span class="ic" data-icon="full"></span><small data-t="full"></small></button>
@@ -93,6 +103,7 @@
                     <div class="web-only">
                         <div class="search-row">
                             <label class="search"><span class="ic" data-icon="search"></span><input id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+                            <button class="pill-btn" data-act="add" data-tip="add"><span class="ic" data-icon="plus"></span></button>
                             <button class="pill-btn im-only" data-act="close"><span class="ic" data-icon="close"></span></button>
                         </div>
                         <div id="lang-filter" class="seg">
@@ -111,6 +122,8 @@
     </div>
 
     <div id="help" class="hidden"></div>
+    <div id="addbox" class="hidden"></div>
+    <div id="multi" class="hidden"></div>
 
     <script src="js/i18n.js"></script>
     <script src="js/channels.js"></script>

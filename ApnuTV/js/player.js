@@ -1,8 +1,8 @@
 /*
- * Player: uses Samsung AVPlay on a Tizen TV, and an HTML5 <video>
- * (native HLS or hls.js) in an ordinary browser for testing.
+ * Player: Samsung AVPlay on a Tizen TV, HTML5 <video> (hls.js or native HLS)
+ * in a browser, and the YouTube player for official YouTube live channels.
  *
- * Player.play(channel, url, handlers)
+ * Player.play(channel, handlers)
  *   handlers.onReady()          stream started
  *   handlers.onBuffering(bool)  show/hide spinner
  *   handlers.onError(reason)    stream failed
@@ -13,17 +13,34 @@ var Player = (function () {
     var token = 0;
     var timeoutId = null;
     var hls = null;
+    var yt = null;            // YouTube player of the current channel
+    var ytBox = null;
     var video = document.getElementById('video');
     var START_TIMEOUT_MS = 15000;
-    var aspect = 'fit';   // 'fit' = whole picture, 'fill' = fill the screen
+    var aspect = 'fit';       // 'fit' = whole picture, 'fill' = fill the screen
+    var quality = 'auto';     // 'auto' | 'saver' (up to 480p) | 'best'
+    var volume = 1;
+    var HLS_CONFIG = {
+        // Retry loads a few times so a short internet blip does not stop the channel.
+        manifestLoadingTimeOut: 10000, manifestLoadingMaxRetry: 3, manifestLoadingRetryDelay: 1000,
+        levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 1000,
+        fragLoadingMaxRetry: 6, fragLoadingRetryDelay: 1000
+    };
 
     function clearTimer() {
         if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
     }
 
+    function stopYouTube() {
+        if (yt) { try { yt.destroy(); } catch (e) {} yt = null; }
+        if (ytBox) { ytBox.parentNode.removeChild(ytBox); ytBox = null; }
+        document.documentElement.classList.remove('yt-on');
+    }
+
     function stop() {
         token++;
         clearTimer();
+        stopYouTube();
         if (isTizen) {
             try { webapis.avplay.stop(); } catch (e) {}
             try { webapis.avplay.close(); } catch (e) {}
@@ -33,6 +50,7 @@ var Player = (function () {
             video.removeAttribute('src');
             try { video.load(); } catch (e) {}
         }
+        Player.level = 0;
     }
 
     function guard(myToken, fn) {
@@ -42,7 +60,7 @@ var Player = (function () {
         };
     }
 
-    function play(ch, url, h) {
+    function play(ch, h) {
         stop();
         var my = token;
         var done = false;
@@ -57,15 +75,17 @@ var Player = (function () {
         var buffering = guard(my, function (b) { h.onBuffering(b); });
 
         buffering(true);
-        timeoutId = setTimeout(function () { fail('timeout'); }, START_TIMEOUT_MS);
+        timeoutId = setTimeout(function () { fail('timeout'); }, ch.yt ? 20000 : START_TIMEOUT_MS);
 
-        if (isTizen) playTizen(ch, url, ready, fail, buffering);
-        else playBrowser(url, ready, fail, buffering);
+        if (ch.yt) playYouTube(ch, ready, fail, buffering, my);
+        else if (isTizen) playTizen(ch, ready, fail, buffering);
+        else playBrowser(ch.url, ready, fail, buffering);
     }
 
-    function playTizen(ch, url, ready, fail, buffering) {
+    // ---------- Samsung TV ----------
+    function playTizen(ch, ready, fail, buffering) {
         try {
-            webapis.avplay.open(url);
+            webapis.avplay.open(ch.url);
             if (ch.ua) {
                 try { webapis.avplay.setStreamingProperty('USER_AGENT', ch.ua); } catch (e) {}
             }
@@ -87,15 +107,15 @@ var Player = (function () {
         }
     }
 
+    // ---------- browser: hls.js / native HLS ----------
     var hlsLoading = null;
-    function loadHlsJs(cb) {
+    function loadHls(cb) {
         if (window.Hls) return cb();
         if (!hlsLoading) {
             hlsLoading = [];
             var s = document.createElement('script');
             s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
-            s.onload = function () { var q = hlsLoading; hlsLoading = null; q.forEach(function (f) { f(); }); };
-            s.onerror = function () { var q = hlsLoading; hlsLoading = null; q.forEach(function (f) { f(); }); };
+            s.onload = s.onerror = function () { var q = hlsLoading; hlsLoading = null; q.forEach(function (f) { f(); }); };
             document.head.appendChild(s);
         }
         hlsLoading.push(cb);
@@ -107,7 +127,7 @@ var Player = (function () {
         if (p && p.catch) {
             p.catch(function (err) {
                 if (err && err.name === 'NotAllowedError') {
-                    // Browser blocks sound until the first key press: play muted.
+                    // Browser blocks sound until the first tap or key: play muted.
                     video.muted = true;
                     Player.needsUnmute = true;
                     video.play().catch(function () { fail('autoplay'); });
@@ -118,15 +138,27 @@ var Player = (function () {
         }
     }
 
+    function applyQuality() {
+        if (!hls || !hls.levels || !hls.levels.length) return;
+        var lv = hls.levels, cap = -1;
+        if (quality === 'saver') {
+            cap = 0;
+            for (var i = 0; i < lv.length; i++) if ((lv[i].height || 0) <= 480) cap = i;
+        }
+        hls.autoLevelCapping = cap;
+        if (quality === 'best') hls.nextLevel = lv.length - 1;
+        else hls.nextLevel = -1;
+    }
+
     function playBrowser(url, ready, fail, buffering) {
         video.onwaiting = function () { buffering(true); };
         video.oncanplay = function () { buffering(false); };
-        // Prefer hls.js wherever MediaSource exists (newer Chrome claims native
+        video.volume = volume;
+        // Prefer hls.js wherever MediaSource exists (Chrome claims native
         // HLS but fails on some streams); native HLS only for e.g. iPhone Safari.
         var nativeHls = !window.MediaSource && !!video.canPlayType('application/vnd.apple.mpegurl');
         // Stopping the previous channel fires a late "error" event on the
         // <video>; only trust it for native HLS and only for this URL.
-        // With hls.js, fatal errors are reported by hls.js itself.
         video.onerror = function () {
             if (nativeHls && video.getAttribute('src') === url) fail('video-error');
         };
@@ -137,15 +169,10 @@ var Player = (function () {
             return;
         }
         var myToken = token;
-        loadHlsJs(function () {
+        loadHls(function () {
             if (myToken !== token) return;
             if (!window.Hls || !Hls.isSupported()) { fail('no-hls'); return; }
-            // Retry loads a few times so a short internet blip does not stop the channel.
-            hls = new Hls({
-                manifestLoadingTimeOut: 10000, manifestLoadingMaxRetry: 3, manifestLoadingRetryDelay: 1000,
-                levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 1000,
-                fragLoadingMaxRetry: 6, fragLoadingRetryDelay: 1000
-            });
+            hls = new Hls(HLS_CONFIG);
             var started = false, recoveries = 0, myHls = hls;
             hls.on(Hls.Events.ERROR, function (ev, data) {
                 if (!data || !data.fatal || myToken !== token) return;
@@ -160,12 +187,75 @@ var Player = (function () {
                 fail('hls:' + data.details);
             });
             hls.on(Hls.Events.FRAG_BUFFERED, function () { started = true; recoveries = 0; });
-            hls.on(Hls.Events.MANIFEST_PARSED, function () { startVideo(ready, fail); });
+            hls.on(Hls.Events.MANIFEST_PARSED, function () { applyQuality(); startVideo(ready, fail); });
+            hls.on(Hls.Events.LEVEL_SWITCHED, function (ev, data) {
+                var l = myHls.levels[data.level];
+                Player.level = l && l.height ? l.height : 0;
+                if (Player.onLevel) Player.onLevel(Player.level);
+            });
             hls.loadSource(url);
             hls.attachMedia(video);
         });
     }
 
+    // ---------- YouTube live ----------
+    var ytApi = null;
+    function loadYouTubeApi(cb) {
+        if (window.YT && YT.Player) return cb();
+        if (!ytApi) {
+            ytApi = [];
+            var prev = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = function () {
+                if (prev) try { prev(); } catch (e) {}
+                var q = ytApi; ytApi = null; q.forEach(function (f) { f(); });
+            };
+            var s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            s.onerror = function () { var q = ytApi; ytApi = null; q.forEach(function (f) { f(); }); };
+            document.head.appendChild(s);
+        }
+        ytApi.push(cb);
+    }
+
+    function youTubeSrc(ch, muted) {
+        var base = ch.ytVideo ? 'https://www.youtube.com/embed/' + ch.ytVideo + '?'
+                              : 'https://www.youtube.com/embed/live_stream?channel=' + ch.yt + '&';
+        return base + 'autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
+            (muted ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+    }
+
+    function playYouTube(ch, ready, fail, buffering, myToken) {
+        if (!isTizen) video.removeAttribute('src');
+        document.documentElement.classList.add('yt-on');
+        ytBox = document.createElement('div');
+        ytBox.id = 'yt-box';
+        var muted = !isTizen && navigator.userActivation && !navigator.userActivation.hasBeenActive;
+        if (muted) Player.needsUnmute = true;
+        ytBox.innerHTML = '<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen ' +
+            'src="' + youTubeSrc(ch, muted) + '"></iframe>';
+        var tap = document.getElementById('tap-layer');
+        tap.parentNode.insertBefore(ytBox, tap);
+        var frame = ytBox.firstChild;
+        loadYouTubeApi(function () {
+            if (myToken !== token) return;
+            if (!window.YT || !YT.Player) { frame.onload = function () { ready(); }; return; }
+            yt = new YT.Player(frame, {
+                events: {
+                    onReady: function (e) {
+                        try { e.target.setVolume(Math.round(volume * 100)); } catch (x) {}
+                    },
+                    onStateChange: function (e) {
+                        if (e.data === 1) { buffering(false); ready(); }
+                        else if (e.data === 3) buffering(true);
+                        else if (e.data === 0) fail('yt-ended');
+                    },
+                    onError: function (e) { fail('yt:' + e.data); }
+                }
+            });
+        });
+    }
+
+    // ---------- settings ----------
     function applyTizenAspect() {
         try {
             webapis.avplay.setDisplayMethod(aspect === 'fill' ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX');
@@ -176,16 +266,37 @@ var Player = (function () {
         if (isTizen) applyTizenAspect();
         else video.classList.toggle('fill', aspect === 'fill');
     }
+    function setQuality(q) { quality = q; applyQuality(); }
+    function setVolume(v) {
+        volume = Math.max(0, Math.min(1, v));
+        if (!isTizen) video.volume = volume;
+        if (yt && yt.setVolume) try { yt.setVolume(Math.round(volume * 100)); } catch (e) {}
+    }
+    function isYouTube() { return !!ytBox; }
 
     function unmute() {
-        if (Player.needsUnmute) { video.muted = false; Player.needsUnmute = false; }
-    }
-    function isMuted() { return !isTizen && video.muted; }
-    function toggleMute() {
-        if (isTizen) return;
+        if (!Player.needsUnmute) return;
         Player.needsUnmute = false;
+        video.muted = false;
+        if (yt && yt.unMute) try { yt.unMute(); } catch (e) {}
+    }
+    function isMuted() {
+        if (yt && yt.isMuted) try { return yt.isMuted(); } catch (e) {}
+        return !isTizen && video.muted;
+    }
+    function toggleMute() {
+        Player.needsUnmute = false;
+        if (yt && yt.isMuted) {
+            try { if (yt.isMuted()) yt.unMute(); else yt.mute(); } catch (e) {}
+            return;
+        }
+        if (isTizen) return;
         video.muted = !video.muted;
     }
 
-    return { isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute, setAspect: setAspect, video: video, needsUnmute: false };
+    return {
+        isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute,
+        setAspect: setAspect, setQuality: setQuality, setVolume: setVolume, isYouTube: isYouTube,
+        loadHls: loadHls, hlsConfig: HLS_CONFIG, youTubeSrc: youTubeSrc, video: video, needsUnmute: false, level: 0, onLevel: null
+    };
 })();

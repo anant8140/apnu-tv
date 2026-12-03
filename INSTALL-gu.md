@@ -42,14 +42,16 @@ App ખોલતાં જ છેલ્લે જોયેલી channel ચા�
 
 ## Website (phone / laptop)
 https://anant8140.github.io/apnu-tv/
-- Laptop પર player ની બાજુમાં યાદી, phone પર player ઉપર અને યાદી નીચે.
-- ઉપર search, ભાષા પ્રમાણે filter (ગુજરાતી / हिन्दी / English) અને groups.
-- Player નીચેનાં બટન: પાછળ/આગળ, ☆ મનપસંદ, અવાજ, Sleep timer, Fill, Mini player, Wide, Full screen.
-- Picture પર ડાબે-જમણે swipe કરવાથી channel બદલાય, બે વાર tap કરવાથી full screen.
-- ઉપરનું 🌐 બટન ભાષા બદલે, ? બટન બધાં keyboard બટન બતાવે.
-- Link ના છેડે `#12` લખો તો સીધી channel 12 ખુલે.
+- Laptop પર player ની બાજુમાં યાદી, phone પર player ઉપર અને યાદી નીચે. છેલ્લે જોયેલો group યાદ રહે છે.
+- **Phone માં app તરીકે:** Android Chrome માં ઉપરનું **Install** બટન (કે મેનુ ⋮ → Install app). iPhone Safari માં Share → **Add to Home Screen**.
+- દરેક ચેનલ પાસે 🟢 ચાલુ / 🔴 બંધ નું ટપકું. Links રોજ રાતે 12:30 AM એ આપમેળે ચકાસાય છે.
+- Player નીચે **હમણાં અને પછી** કયો કાર્યક્રમ છે એ દેખાય છે (લગભગ 60 ચેનલ માટે).
+- બટન: પાછળ/આગળ, ☆ મનપસંદ, અવાજ અને volume slider, Sleep timer, Fill, **ક્વોલિટી** (Auto / બચત / બેસ્ટ), **મલ્ટી** (એક સાથે 2 કે 4 ચેનલ), Mini player, Wide, Full screen.
+- **YouTube Live** group (112–133): TV9, Sandesh, ABP Asmita, Aaj Tak વગેરેની official YouTube live.
+- યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
+- Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 111)
+## Channel નંબર (કુલ 133)
 | Group | નંબર |
 |---|---|
 | News | 1–45 (1–12 ગુજરાતી, 13–37 હિન્દી, 38–45 English) |
@@ -62,6 +64,7 @@ https://anant8140.github.io/apnu-tv/
 | Business | 103–109 |
 | Sports | 110 |
 | Others | 111 (DD Kisan) |
+| YouTube Live | 112–133 |
 
 ## તકલીફ આવે તો
 - **Install વખતે error:** Force Samsung Certificate અને Partner ચાલુ છે કે નહીં એ તપાસો, અને Host PC IP ફરીથી જોઈ લો.

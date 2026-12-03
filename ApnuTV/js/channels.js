@@ -1,5 +1,5 @@
 // Channel list (built from iptv-org public playlists; every stream checked to play on 2026-12-02).
-// cat: group key, lang: gu / hi / en. Grouped so each group has consecutive numbers.
+// cat: group key, lang: gu / hi / en. "yt" = official YouTube live channel id (played in the YouTube player). Grouped so each group has consecutive numbers.
 // URLs are refreshed from iptv-org at startup when possible.
 var CHANNELS = [
  {
@@ -1006,5 +1006,181 @@ var CHANNELS = [
   "id": "DDKisan.in",
   "logo": "https://i.imgur.com/x56WJEa.png",
   "url": "https://mumbai-edge.smartplaytv.in/DDKisan/index.m3u8"
+ },
+ {
+  "num": 112,
+  "name": "TV9 Gujarati (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCeJWZgSMlzqYEDytDnvzHnw",
+  "logo": "https://yt3.googleusercontent.com/xASQIwUh2dmN1SKEIc81oEUrce2GA_tckdiQcaioGp6wSoEbkTp0PUOZbF6xZ4olgTeavqvtwT8=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 113,
+  "name": "Sandesh News (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCiAH2s_M6nPfGZk-PpfyPkg",
+  "logo": "https://yt3.googleusercontent.com/MpBrbAC5_IGvCjqDQaAGbaWMqJfyAqiiqZAI3OJVNnqQJJIoYbEb4xuWT5aj5wxtYwJFtK1X=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 114,
+  "name": "ABP Asmita (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UC3C6_1ETXfE807LltDbKYxg",
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_meCTUeTxHbDx3XpS-8_ln6hhvooqglYFraPYYjSWyDv8U=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 115,
+  "name": "VTV Gujarati (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCGChjL2z2BqP_aJYk2VfBaQ",
+  "logo": "https://yt3.googleusercontent.com/Q3lsJ7tQ9WONFoGV9iTc0TRWdF1rJeMjjW6CxOAYBVPV02ii5F_CAD7MjgA4LmIappY3294K=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 116,
+  "name": "GSTV (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCR6arqcGnmild76MuXQjezA",
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nsAFxU0NVmz2S9PQQfI-AxiFp56-2tl81jp7Hb4HUfUQ=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 117,
+  "name": "News18 Gujarati (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCqfX_f4rBbPhq_KESE4saCA",
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_me4EhSSDfgHLSUC0XjD-KkUxDjiYNBbEFw9yBbDsFoug=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 118,
+  "name": "Gujarat First (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCBrfwlpkq7Bn5lEeWrmF8qw",
+  "logo": "https://yt3.googleusercontent.com/jXoLZxfVA9WK8yDjHsUoH8NIXOdDbXwzkzbFVipDH67QTl435t7pNRnJooyWjNv35f34vvylzGg=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 119,
+  "name": "Zee 24 Kalak (YouTube)",
+  "cat": "youtube",
+  "lang": "gu",
+  "yt": "UCu3YfoNMn5NXk7MJFAHzygQ",
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nlNqGASLa8PStiI8lCqNibeYFSSBnBHaHMlTMK5roSQv8=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 120,
+  "name": "Aaj Tak (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCt4t-jeY85JegMlZ-E5UWtA",
+  "logo": "https://yt3.googleusercontent.com/e8YzAY8Y5P2a068WGiccAx5gJVZjHtVDnJdKoEkp6vMNSy_LzV8kN7Bn8gRIdOf57y8puxwqOpM=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 121,
+  "name": "ABP News (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCRWFSbif-RFENbBrSiez1DA",
+  "logo": "https://yt3.googleusercontent.com/cs6p1LSNJDQLhs9abvm8Sc_NT_SG5_6mHQo9ML2CtyIwOcHSDB48W4Apqjrg-LWMXRCXkv4Ai0U=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 122,
+  "name": "India TV (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCttspZesZIDEwwpVIgoZtWQ",
+  "logo": "https://yt3.googleusercontent.com/8VL4gMfdN2DAnnsyEHUkwxjzIIAs5DcoTeYRQLvS3ExNPu1Op0YsdhY9664A-FXNGScHRKoe=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 123,
+  "name": "Zee News (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCIvaYmXn910QMdemBG3v1pQ",
+  "logo": "https://yt3.googleusercontent.com/TS6ObzI_MXbssyfyx0flQVm28pImVL4sJd1juAqQEiTpU9TOOV9smTFkqEUHzSy5EyEIUCwXmYI=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 124,
+  "name": "Republic Bharat (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UC7wXt18f2iA3EDXeqAVuKng",
+  "logo": "https://yt3.googleusercontent.com/AOhO1dXA-M9oWrImpl0WIB5FeH2ufehId3l7oT4Hs-_t-dMtG-jxtQyIKdYmbipR36xXkZSb=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 125,
+  "name": "NDTV India (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UC9CYT9gSNLevX5ey2_6CK0Q",
+  "logo": "https://yt3.googleusercontent.com/95hhgeU4bzgeSppmif-8A8jveJThMdHMwpx04an-TGYounr7CaViWIOqL4zbT4F0a_Si2bqH=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 126,
+  "name": "News18 India (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCPP3etACgdUWvizcES1dJ8Q",
+  "logo": "https://yt3.googleusercontent.com/-9rj5xq11503L40XuWcrzpG5yogC9Jc8novQEqGgY1bzmnN9sGrvFQbnpz6JmwS6N7FqqdV-=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 127,
+  "name": "TV9 Bharatvarsh (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCOutOIcn_oho8pyVN3Ng-Pg",
+  "logo": "https://yt3.googleusercontent.com/F57JVOMEllFYGTb4-JrupgCdIXyET4r5JbWOcDdyDd8K4HUxadP_fgwqRshQj32Ifjso_8gnqVA=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 128,
+  "name": "DD News (YouTube)",
+  "cat": "youtube",
+  "lang": "hi",
+  "yt": "UCKwucPzHZ7zCUIf7If-Wo1g",
+  "logo": "https://yt3.googleusercontent.com/boJiw31wL-Q7F24kbNug_a7Jr433SUKG32Qg6Saq9b48bCDj5Zlj2wo9cRx3oZ0vCr3L7A_rgw=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 129,
+  "name": "India Today (YouTube)",
+  "cat": "youtube",
+  "lang": "en",
+  "yt": "UCYPvAwZP8pZhSMW8qs7cVCw",
+  "logo": "https://yt3.googleusercontent.com/zmdnM_PEm9R4tR4FL4n2GdTZ3vxFFMTUuxl4Tkw18Okng69ik68jGaoFJnYqdVYlDgJHVr7G9w=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 130,
+  "name": "Republic World (YouTube)",
+  "cat": "youtube",
+  "lang": "en",
+  "yt": "UCwqusr8YDwM-3mEYTDeJHzw",
+  "logo": "https://yt3.googleusercontent.com/FrAieGazV-tntIEPk5M9HbnKOSaWr1UKGBucScJyiHlLNBNQq4H41yWFGCKUDMptraHC0NP7UvA=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 131,
+  "name": "Times Now (YouTube)",
+  "cat": "youtube",
+  "lang": "en",
+  "yt": "UC6RJ7-PaXg6TIH2BzZfTV7w",
+  "logo": "https://yt3.googleusercontent.com/tbt86hlboNiJbdDEbSzJAPxcs8f_NGc9PjowG_nv932vS1TM_o1hKpQBQKlhpVDe-wg9NJFWsg=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 132,
+  "name": "NDTV 24x7 (YouTube)",
+  "cat": "youtube",
+  "lang": "en",
+  "yt": "UCZFMm1mMw0F81Z37aaEzTUA",
+  "logo": "https://yt3.googleusercontent.com/mOb3OXPZO0-7LmZ0Y4o_wz2imPJ7aFa_isYXg0awkLyL1ehglmsiQD4rWxwrUrfXLK9jlh35=s900-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "num": 133,
+  "name": "WION (YouTube)",
+  "cat": "youtube",
+  "lang": "en",
+  "yt": "UCWEIPvoxRwn6llPOIn555rQ",
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nqtwgytQjUOy83v12cuRZrOZaXG-InT0qcSHrBVPeGZw=s900-c-k-c0x00ffffff-no-rj"
  }
 ];
