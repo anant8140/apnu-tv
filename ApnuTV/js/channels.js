@@ -619,6 +619,24 @@ var CHANNELS = [
   "url": "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8"
  },
  {
+  "num": 139,
+  "name": "Mr Bean Animated",
+  "cat": "cartoons",
+  "lang": "en",
+  "id": "MrBeanAnimated.uk",
+  "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",
+  "url": "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8"
+ },
+ {
+  "num": 140,
+  "name": "Baby Shark TV",
+  "cat": "cartoons",
+  "lang": "en",
+  "id": "BabySharkTV.us",
+  "logo": "https://i.imgur.com/SbBKr8L.png",
+  "url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8"
+ },
+ {
   "num": 69,
   "name": "Laxmi TV Gujarati",
   "cat": "movies",
@@ -774,6 +792,24 @@ var CHANNELS = [
   "url": "https://fta.ektv.in/live/47/47_0.m3u8"
  },
  {
+  "num": 141,
+  "name": "Bollygold",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "Bollygold.in.samsung",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4000600Q_20260805T003941SQUARE.png",
+  "url": "https://d3hhl0gm4nhbkv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ovyg974fme8fw/playlist.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=IN4000600Q&ads.ssai_vendor=SSSLIVE&pb_type=pb-ovyg974fme8fw_cloudfront"
+ },
+ {
+  "num": 142,
+  "name": "NH BollyFlix",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "NHBollyFlix.in.samsung",
+  "logo": "https://i.ibb.co/yF9MPTDK/blyflx.png",
+  "url": "https://d1bnb20pevkrom.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-8xs28buuqfw19/BollyFlix_IN.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=IN46000140Q&ads.ssai_vendor=SSSLIVE&pb_type=pb-8xs28buuqfw19_cloudfront"
+ },
+ {
   "num": 81,
   "name": "9XM",
   "cat": "music",
@@ -837,6 +873,51 @@ var CHANNELS = [
   "url": "https://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8"
  },
  {
+  "num": 143,
+  "name": "NH BollyRaga",
+  "cat": "music",
+  "lang": "hi",
+  "id": "NHBollyRaga.in.samsung",
+  "logo": "https://i.ibb.co/BKB9mv1K/NH-Bolly-Raga.png",
+  "url": "https://d3q7boydbwbbm0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-herfuyvo6swzh/BollyRaga_IN.m3u8?ads.ads_cdn=cf&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=IN460001373&ads.ssai_vendor=SSSLIVE&pb_type=pb-herfuyvo6swzh_cloudfront"
+ },
+ {
+  "num": 144,
+  "name": "Boogle Bollywood",
+  "cat": "music",
+  "lang": "hi",
+  "id": "BoogleBollywood.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Boogle_Bollywood.png",
+  "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:bogglebollywood.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
+ },
+ {
+  "num": 145,
+  "name": "Insync",
+  "cat": "music",
+  "lang": "hi",
+  "id": "Insync.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Insync.png",
+  "url": "https://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8"
+ },
+ {
+  "num": 146,
+  "name": "Songdew TV",
+  "cat": "music",
+  "lang": "hi",
+  "id": "SongdewTV.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142920_ld_h9_aa.png?lock=720x540",
+  "url": "https://yuppnimrestreammum.akamaized.net/181224/smil:songdewtv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
+ },
+ {
+  "num": 147,
+  "name": "Stingray Classic Rock",
+  "cat": "music",
+  "lang": "en",
+  "id": "StingrayClassicRock.ca",
+  "logo": "https://i.imgur.com/FBgu8yB.png",
+  "url": "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8"
+ },
+ {
   "num": 88,
   "name": "DocuBay TV",
   "cat": "infotainment",
@@ -871,6 +952,51 @@ var CHANNELS = [
   "id": "NDTVGoodTimes.in",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOOD_TIMES/images/LOGO_HD/image.png",
   "url": "https://amg01448-samsungin-ndtvgoodtimes-samsungin-ad-gp.amagi.tv/playlist/amg01448-samsungin-ndtvgoodtimes-samsungin/playlist.m3u8"
+ },
+ {
+  "num": 148,
+  "name": "History TV18",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "HistoryTV18.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143133_ld_h15_aa.png?lock=720x540",
+  "url": "https://amg01448-amg01448c16-samsung-in-3495.playouts.now.amagi.tv/playlist/amg01448-samsungindia-historychannelenglish-samsungin/playlist.m3u8"
+ },
+ {
+  "num": 149,
+  "name": "Travelxp",
+  "cat": "infotainment",
+  "lang": "en",
+  "id": "Travelxp.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
+  "url": "https://amg00416-amg00416c9-samsung-in-4882.playouts.now.amagi.tv/playlist/amg00416-travelxp-travelxphd-samsungin/playlist.m3u8"
+ },
+ {
+  "num": 150,
+  "name": "Love Nature",
+  "cat": "infotainment",
+  "lang": "en",
+  "id": "LoveNature.ca",
+  "logo": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png",
+  "url": "https://mumbai-edge.smartplaytv.in/LoveNature/index.m3u8"
+ },
+ {
+  "num": 151,
+  "name": "WildEarth",
+  "cat": "infotainment",
+  "lang": "en",
+  "id": "WildEarth.za",
+  "logo": "https://i.imgur.com/Vhv5gjN.png",
+  "url": "https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8"
+ },
+ {
+  "num": 152,
+  "name": "Gyan Darshan",
+  "cat": "infotainment",
+  "lang": "hi",
+  "id": "Gyandarshan.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GYANDARSHAN/images/LOGO_HD/image.png",
+  "url": "https://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8"
  },
  {
   "num": 92,
