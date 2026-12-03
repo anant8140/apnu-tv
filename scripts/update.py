@@ -35,7 +35,8 @@ CTX.verify_mode = ssl.CERT_NONE   # some free CDNs have broken certificates; we 
 
 
 def fetch(url, ua=UA, timeout=20, limit=None):
-    req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept-Language': 'en'})
+    # The cookies skip YouTube's consent page, which servers outside India get.
+    req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept-Language': 'en', 'Cookie': 'CONSENT=YES+cb; SOCS=CAI'})
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
         return r.read(limit) if limit else r.read()
 
@@ -95,11 +96,13 @@ def check_stream(ch):
 
 
 def check_youtube(ch):
-    """Return the live video id of a YouTube channel, or None if it is not live."""
+    """Live video id, None if not live, or 'unknown' if YouTube did not show the real page."""
     try:
         t = fetch('https://www.youtube.com/channel/%s/live' % ch['yt']).decode('utf8', 'ignore')
     except Exception:
-        return None
+        return 'unknown'
+    if ch['yt'] not in t:
+        return 'unknown'   # consent / bot page
     m = re.search(r'<link rel="canonical" href="https://www.youtube.com/watch\?v=([\w-]{11})"', t)
     if m and ('"isLiveNow":true' in t or '"isLive":true' in t):
         return m.group(1)
@@ -173,14 +176,16 @@ def main():
     with cf.ThreadPoolExecutor(4) as ex:
         ok = dict(zip([c['num'] for c in streams], ex.map(check_stream, streams)))
         live = dict(zip([c['num'] for c in yts], ex.map(check_youtube, yts)))
+    known = {n: v for n, v in live.items() if v != 'unknown'}
     status = {
         'checked': int(time.time()),
         'ok': {str(n): 1 if v else 0 for n, v in ok.items()},
-        'yt': {str(n): v for n, v in live.items()},
+        'yt': {str(n): v for n, v in known.items()},
     }
-    for n, v in live.items():
+    for n, v in known.items():
         status['ok'][str(n)] = 1 if v else 0
-    print('streams ok: %d/%d, youtube live: %d/%d' % (sum(ok.values()), len(ok), sum(1 for v in live.values() if v), len(live)))
+    print('streams ok: %d/%d, youtube live: %d/%d (unknown %d)' % (sum(ok.values()), len(ok),
+          sum(1 for v in known.values() if v), len(live), len(live) - len(known)))
     DATA.mkdir(exist_ok=True)
     (DATA / 'status.json').write_text(json.dumps(status, separators=(',', ':')))
     if '--no-epg' not in sys.argv:
