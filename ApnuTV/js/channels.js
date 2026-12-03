@@ -1382,6 +1382,16 @@ var CHANNELS = [
   ]
  },
  {
+  "num": 790,
+  "name": "PowerKids TV",
+  "cat": "cartoons",
+  "lang": "hi",
+  "id": "PowerkidsTV.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN2500003JW_20261006T042333SQUARE.png",
+  "url": "https://d1s1t403pzp2rz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-caowluvnwycy4/powerkids.m3u8?ads.ads_cdn=cf&ads.cdn=cf",
+  "refresh": false
+ },
+ {
   "num": 70,
   "name": "Goldmines",
   "cat": "movies",
@@ -1620,6 +1630,26 @@ var CHANNELS = [
   "id": "StarGold.in",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Star_Gold_HD.png",
   "url": "http://maxotts.maxdigitaltv.com/x-media/C103/master.m3u8",
+  "refresh": false
+ },
+ {
+  "num": 791,
+  "name": "Hollywood Desi",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "HollywoodDesi.in",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN3800010SH_20260623T015040SQUARE.png",
+  "url": "https://d21eryt9uyhipq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-1ogxxbupxxrp7/playlist.m3u8?ads.ads_cdn=cf&ads.cdn=cf",
+  "refresh": false
+ },
+ {
+  "num": 792,
+  "name": "Superfine Films Hindi",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "SuperfineFilms.in",
+  "logo": "",
+  "url": "https://supflm.cdn.runn.tv/runntv/stream/p_supjio/playlist.m3u8",
   "refresh": false
  },
  {

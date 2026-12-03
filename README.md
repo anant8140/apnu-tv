@@ -10,7 +10,7 @@ automatically if the main stream fails. International feeds are labeled by regio
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered list of 250 channels, with new built-in numbers starting at 701
+  - `js/channels.js` – numbered list of 253 channels, with new built-in numbers starting at 701
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip

@@ -50,7 +50,7 @@ https://anant8140.github.io/apnu-tv/
 - યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
-## Channel નંબર (કુલ 250)
+## Channel નંબર (કુલ 253)
 | Group | નંબર |
 |---|---|
 | News | 1–45 (1–12 ગુજરાતી, 13–37, 153–155 અને 163–179 (રાજ્યવાર News18 / Zee / NDTV વગેરે) હિન્દી, 38–45 English) |
@@ -64,7 +64,7 @@ https://anant8140.github.io/apnu-tv/
 | Sports | 110 |
 | Others | 111 (DD Kisan) |
 
-નવી Hindi ચેનલોના નંબર 701–789 છે. જૂની ચેનલોના નંબર એ જ છે.
+નવી Hindi ચેનલોના નંબર 701–792 છે. જૂની ચેનલોના નંબર એ જ છે.
 
 Big Magic (54) અને Star Gold HD (789)ની links HTTP પર છે. આ ચેનલો Samsung TV appમાં ખોલો.
 
