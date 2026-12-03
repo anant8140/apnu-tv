@@ -86,7 +86,9 @@
     var listCat = 0;          // index into CATS
     var query = '';
     var backPressedAt = 0;
-    var failed = {};          // channel num -> true (this session)
+    var failed = {};          // channel num -> time it failed (forgotten after 3 min)
+    var autoSkip = true;      // skip a dead channel only while surfing with CH+/CH-
+    function isFailed(ch) { return failed[ch.num] && Date.now() - failed[ch.num] < 180000; }
     var status = 'load';      // load | live | off | stop
     var isFs = false;
     var sleepIdx = 0, sleepEnd = 0, sleepTimer = null, sleeping = false;
@@ -235,7 +237,7 @@
         if (idx !== current && !opts.isSkip) previous = current;
         current = idx;
         listSel = idx;
-        if (!opts.isSkip) skipsInRow = 0;
+        if (!opts.isSkip) { skipsInRow = 0; autoSkip = !!opts.surf; }
         sleeping = false;
         $('msg').classList.add('hidden');
         save(STORE_CH, String(CHANNELS[idx].num));
@@ -250,10 +252,10 @@
         // Wait a moment so fast CH+ presses only load the channel you stop on.
         clearTimeout(playDelay);
         Player.stop();
-        playDelay = setTimeout(function () { start(idx, false); }, opts.now ? 0 : 450);
+        playDelay = setTimeout(function () { start(idx, 0); }, opts.now ? 0 : 450);
     }
 
-    function start(idx, isRetry) {
+    function start(idx, attempt) {
         var ch = CHANNELS[idx];
         var url = ch.url;
         ch.triedUrl = url;
@@ -271,10 +273,20 @@
             onError: function (reason) {
                 if (window.console) console.log('Channel ' + ch.num + ' failed: ' + reason);
                 // A fresher link may have arrived from the playlist refresh: try it once.
-                if (!isRetry && ch.url !== ch.triedUrl) { start(idx, true); return; }
-                failed[ch.num] = true;
+                // Weak internet: try the same channel again (with any fresher link) before giving up.
+                if (attempt < (reason === 'timeout' ? 1 : 2)) {
+                    showBanner(idx, T().retrying, false, true);
+                    playDelay = setTimeout(function () { start(idx, attempt + 1); }, 1500 + attempt * 1500);
+                    return;
+                }
+                failed[ch.num] = Date.now();
                 setStatus('off');
                 renderList();
+                if (!autoSkip) {      // a channel picked on purpose: stay on it
+                    showBanner(idx, T().notPlaying, true, true);
+                    toast(T().notPlaying, 6000);
+                    return;
+                }
                 skipsInRow++;
                 if (skipsInRow >= CHANNELS.length) {
                     showBanner(idx, T().allDead, true, true);
@@ -290,8 +302,8 @@
         });
     }
 
-    function channelUp() { direction = 1; tune(current + 1); }
-    function channelDown() { direction = -1; tune(current - 1); }
+    function channelUp() { direction = 1; tune(current + 1, { surf: true }); }
+    function channelDown() { direction = -1; tune(current - 1, { surf: true }); }
     function lastChannel() { if (previous !== null) { direction = 1; tune(previous, { now: true }); } }
 
     function goToNumber(n) {
@@ -390,12 +402,12 @@
                 lastCat = ch.cat;
             }
             html += '<div class="row' + (showSel && i === listSel ? ' sel' : '') + (playing ? ' playing' : '') +
-                (failed[ch.num] ? ' dead' : '') + '" data-i="' + i + '">' +
+                (isFailed(ch) ? ' dead' : '') + '" data-i="' + i + '">' +
                 '<span class="num">' + ch.num + '</span>' + logoHtml(ch, 'logo') +
                 '<span class="info"><span class="name">' + esc(ch.name) + '</span>' +
                 '<span class="sub">' + t.langs[ch.lang] + ((cat === 'all' && !query) || cat === ch.cat ? '' : ' · ' + t.cats[ch.cat]) + '</span></span>' +
                 (playing && status === 'live' ? '<span class="eq"><i></i><i></i><i></i></span>' : '') +
-                (failed[ch.num] ? '<span class="bad">' + t.offline + '</span>' : '') +
+                (isFailed(ch) ? '<span class="bad">' + t.offline + '</span>' : '') +
                 (isTV ? (fav ? '<span class="star on">' + svg('star') + '</span>' : '')
                       : '<button class="star' + (fav ? ' on' : '') + '" data-fav="' + i + '" title="' + t.btn.fav + '">' + svg('star') + '</button>') +
                 '</div>';
@@ -810,6 +822,13 @@
         else if (!sleeping) tune(current, { now: true, isSkip: true });
     });
 
+    // Internet back after a drop: forget the failures and retry the channel.
+    window.addEventListener('online', function () {
+        failed = {};
+        if (status === 'off' && !sleeping) tune(current, { now: true, isSkip: true });
+        else renderList();
+    });
+
     // Website: #12 in the address opens channel 12 (links can be shared).
     window.addEventListener('hashchange', function () {
         var n = parseInt((location.hash || '').slice(1), 10);
@@ -864,5 +883,5 @@
     applyLang();
     tick();
     refreshLinks();
-    tune(startIdx, { now: true });
+    tune(startIdx, { now: true, surf: true });
 })();

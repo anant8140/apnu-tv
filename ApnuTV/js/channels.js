@@ -99,7 +99,7 @@ var CHANNELS = [
   "lang": "gu",
   "id": "NewsCapitalGujarat.in",
   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/NewsCapital_Gujarat.png",
-  "url": "https://newscapital.com/hls/main4/stream.m3u8"
+  "url": "https://www.newscapital.com/hls/main4/stream.m3u8"
  },
  {
   "num": 12,

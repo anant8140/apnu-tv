@@ -140,10 +140,26 @@ var Player = (function () {
         loadHlsJs(function () {
             if (myToken !== token) return;
             if (!window.Hls || !Hls.isSupported()) { fail('no-hls'); return; }
-            hls = new Hls({ manifestLoadingTimeOut: 10000 });
-            hls.on(Hls.Events.ERROR, function (ev, data) {
-                if (data && data.fatal) fail('hls:' + data.details);
+            // Retry loads a few times so a short internet blip does not stop the channel.
+            hls = new Hls({
+                manifestLoadingTimeOut: 10000, manifestLoadingMaxRetry: 3, manifestLoadingRetryDelay: 1000,
+                levelLoadingMaxRetry: 4, levelLoadingRetryDelay: 1000,
+                fragLoadingMaxRetry: 6, fragLoadingRetryDelay: 1000
             });
+            var started = false, recoveries = 0, myHls = hls;
+            hls.on(Hls.Events.ERROR, function (ev, data) {
+                if (!data || !data.fatal || myToken !== token) return;
+                // Once playing, try to recover instead of giving up.
+                if (started && recoveries < 5) {
+                    recoveries++;
+                    buffering(true);
+                    if (data.type === Hls.ErrorTypes.MEDIA_ERROR) myHls.recoverMediaError();
+                    else setTimeout(function () { if (myToken === token) myHls.startLoad(); }, 1500);
+                    return;
+                }
+                fail('hls:' + data.details);
+            });
+            hls.on(Hls.Events.FRAG_BUFFERED, function () { started = true; recoveries = 0; });
             hls.on(Hls.Events.MANIFEST_PARSED, function () { startVideo(ready, fail); });
             hls.loadSource(url);
             hls.attachMedia(video);
