@@ -177,6 +177,10 @@ def main():
         ok = dict(zip([c['num'] for c in streams], ex.map(check_stream, streams)))
         live = dict(zip([c['num'] for c in yts], ex.map(check_youtube, yts)))
     known = {n: v for n, v in live.items() if v != 'unknown'}
+    if known and not any(known.values()):
+        # Not one 24x7 news channel live means YouTube hid the real page from this
+        # server (it does that for cloud servers): leave the YouTube state unknown.
+        known = {}
     status = {
         'checked': int(time.time()),
         'ok': {str(n): 1 if v else 0 for n, v in ok.items()},
