@@ -9,7 +9,7 @@ channels are included. Links are refreshed from iptv-org at app start.
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered channel list (111 streams + 22 YouTube live channels)
+  - `js/channels.js` – numbered channel list (163 free live streams; numbers never change, new channels get new numbers)
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip
@@ -27,7 +27,6 @@ Force Samsung Certificate). See `INSTALL-gu.md`.
 Live at https://anant8140.github.io/apnu-tv/ (GitHub Pages from `main`).
 - Laptop: player with the channel list beside it. Phone: player stays on top, list below.
 - Search, language filter, groups (the last one is remembered), Favourites, Recently watched.
-- 22 official YouTube live news channels (112–133) in the YouTube player.
 - Green/red dot per channel: daily server check plus a quick check from your device.
 - Now / next programme with a progress bar (guide from epgshare01, about 60 channels).
 - Buttons: previous/next, favourite, sound + volume, sleep timer, fit/fill, quality (auto / saver / best),
