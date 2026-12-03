@@ -56,6 +56,11 @@ def save_channels(head, chs):
     CH_FILE.write_text(head + 'var CHANNELS = ' + json.dumps(chs, ensure_ascii=False, indent=1) + ';\n')
 
 
+def legacy_num(ch):
+    # Installed TV apps still use the original numbers to read shared data.
+    return ch.get('legacyNum', ch['num'])
+
+
 def refresh_links(chs):
     by_id = {}
     for pl in PLAYLISTS:
@@ -133,7 +138,7 @@ def build_epg(chs):
             continue
         for key in {norm(ch['name']), norm(ch.get('id') or '')}:
             if key:
-                wanted.setdefault(key, ch['num'])
+                wanted.setdefault(key, legacy_num(ch))
     now = time.time()
     lo, hi = now - 3 * 3600, now + 30 * 3600
     epg, matched = {}, {}
@@ -178,8 +183,8 @@ def main():
     streams = [c for c in chs if c.get('url')]
     yts = [c for c in chs if c.get('yt')]
     with cf.ThreadPoolExecutor(4) as ex:
-        ok = dict(zip([c['num'] for c in streams], ex.map(check_stream, streams)))
-        live = dict(zip([c['num'] for c in yts], ex.map(check_youtube, yts)))
+        ok = dict(zip([legacy_num(c) for c in streams], ex.map(check_stream, streams)))
+        live = dict(zip([legacy_num(c) for c in yts], ex.map(check_youtube, yts)))
     known = {n: v for n, v in live.items() if v != 'unknown'}
     if known and not any(known.values()):
         # Not one 24x7 news channel live means YouTube hid the real page from this

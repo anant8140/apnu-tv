@@ -47,26 +47,26 @@ https://anant8140.github.io/apnu-tv/
 - દરેક ચેનલ પાસે 🟢 ચાલુ / 🔴 બંધ નું ટપકું. Links રોજ રાતે 12:30 AM એ આપમેળે ચકાસાય છે.
 - Player નીચે **હમણાં અને પછી** કયો કાર્યક્રમ છે એ દેખાય છે (લગભગ 60 ચેનલ માટે).
 - બટન: પાછળ/આગળ, ☆ મનપસંદ, અવાજ અને volume slider, Sleep timer, Fill, **ક્વોલિટી** (Auto / બચત / બેસ્ટ), **મલ્ટી** (એક સાથે 2 કે 4 ચેનલ), Mini player, Wide, Full screen.
-- યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરી શકાય ("મારી ચેનલ", 201 થી).
+- યાદીમાં **+** બટનથી તમારી પોતાની મફત `.m3u8` link કે `.m3u` playlist ઉમેરો. "મારી ચેનલ"ના નંબર મુખ્ય યાદી પછી શરૂ થાય છે.
 - Picture પર swipe થી ચેનલ બદલાય, બે વાર tap થી full screen. ? બટન બધાં keyboard બટન બતાવે.
 
 ## Channel નંબર (કુલ 253)
 | Group | નંબર |
 |---|---|
-| News | 1–45 (1–12 ગુજરાતી, 13–37, 153–155 અને 163–179 (રાજ્યવાર News18 / Zee / NDTV વગેરે) હિન્દી, 38–45 English) |
-| Serials | 46–64, 157 (DD Madhya Pradesh) |
-| Cartoons | 65–68, 139–140 |
-| Movies | 70–80, 134–138, 141–142 |
-| Music | 81–87, 143–147 |
-| Infotainment | 88–91, 148–152 (History TV18, Travelxp, Love Nature, WildEarth, Gyan Darshan: English) |
-| Devotional | 92–102, 158–162, 180–185 |
-| Business | 103–109 |
-| Sports | 110 |
-| Others | 111 (DD Kisan) |
+| Serials | 1–30 |
+| Movies | 31–57 |
+| Music | 58–72 |
+| Cartoons | 73–80 |
+| News | 81–187 |
+| Infotainment | 188–205 |
+| Devotional | 206–244 |
+| Business | 245–251 |
+| Sports | 252 |
+| Others | 253 |
 
-નવી Hindi ચેનલોના નંબર 701–792 છે. જૂની ચેનલોના નંબર એ જ છે.
+નવા નંબરથી સીધી ચેનલ ખોલવા માટે લિંકને અંતે `#ch=12` જેવું લખો. પહેલાં શેર કરેલી લિંક એ જ ચેનલ ખોલે છે.
 
-Big Magic (54) અને Star Gold HD (789)ની links HTTP પર છે. આ ચેનલો Samsung TV appમાં ખોલો.
+Big Magic (14) અને Star Gold HD (57)ની links HTTP પર છે. આ ચેનલો Samsung TV appમાં ખોલો.
 
 ## તકલીફ આવે તો
 - **Install વખતે error:** Force Samsung Certificate અને Partner ચાલુ છે કે નહીં એ તપાસો, અને Host PC IP ફરીથી જોઈ લો.

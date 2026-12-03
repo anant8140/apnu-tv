@@ -83,14 +83,17 @@
 
     var isTV = Player.isTizen;
 
-    // ---------- your own channels (website only), numbered from 201 ----------
+    // The old numbers key saved selections, shared links, and TV guide data.
+    function legacyNumber(ch) { return ch.legacyNum || ch.num; }
+
+    // ---------- your own channels (website only), after the built-in channels ----------
     var custom = [];
     if (!isTV) { try { custom = JSON.parse(load(STORE_CUSTOM, '[]')) || []; } catch (e) {} }
     function pushCustom(c) {
-        var n = 200;
-        CHANNELS.forEach(function (x) { if (x.custom && x.num > n) n = x.num; });
-        while (CHANNELS.some(function (x) { return x.num === n + 1; })) n++;
-        var ch = { num: n + 1, name: c.name, cat: 'custom', lang: '', url: c.url, logo: c.logo || '', custom: true };
+        var n = CHANNELS[CHANNELS.length - 1].num, legacy = 200;
+        CHANNELS.forEach(function (x) { if (x.custom) legacy = Math.max(legacy, legacyNumber(x)); });
+        while (CHANNELS.some(function (x) { return legacyNumber(x) === legacy + 1; })) legacy++;
+        var ch = { num: n + 1, legacyNum: legacy + 1, name: c.name, cat: 'custom', lang: '', url: c.url, logo: c.logo || '', custom: true };
         CHANNELS.push(ch);
         return ch;
     }
@@ -119,17 +122,19 @@
     try { playedAt = JSON.parse(localStorage.getItem('apnutv.played') || '{}') || {}; } catch (e) {}
     var DAY = 86400000;
     function markPlayed(ch, ok) {
-        if (ok) playedAt[ch.num] = Date.now(); else delete playedAt[ch.num];
+        var key = legacyNumber(ch);
+        if (ok) playedAt[key] = Date.now(); else delete playedAt[key];
         try { localStorage.setItem('apnutv.played', JSON.stringify(playedAt)); } catch (e) {}
     }
     var epg = {};             // channel num -> [[start, stop, title], ...]
     function health(ch) {     // ok | bad | unk, shown as a coloured dot
         if (isFailed(ch)) return 'bad';                                   // just failed here
-        if (playedAt[ch.num] && Date.now() - playedAt[ch.num] < DAY) return 'ok';   // played here today
+        var key = legacyNumber(ch);
+        if (playedAt[key] && Date.now() - playedAt[key] < DAY) return 'ok';   // played here today
         if (probeOk[ch.num] !== undefined) return probeOk[ch.num] ? 'ok' : 'bad';  // this device's check
         // The daily check runs on servers outside India, where many Indian
         // streams are blocked: trust its "works", but not its "doesn't work".
-        if (serverOk[ch.num]) return 'ok';
+        if (serverOk[key]) return 'ok';
         return 'unk';
     }
     var quality = load(STORE_QUALITY, 'auto');
@@ -308,9 +313,9 @@
         if (!opts.isSkip) { skipsInRow = 0; autoSkip = !!opts.surf; }
         sleeping = false;
         $('msg').classList.add('hidden');
-        save(STORE_CH, String(CHANNELS[idx].num));
+        save(STORE_CH, String(legacyNumber(CHANNELS[idx])));
         if (!isTV && window.history && history.replaceState) {
-            try { history.replaceState(null, '', '#' + CHANNELS[idx].num); } catch (e) {}
+            try { history.replaceState(null, '', '#ch=' + CHANNELS[idx].num); } catch (e) {}
         }
         status = 'load';
         updateNow();
@@ -933,10 +938,24 @@
         else renderList();
     });
 
-    // Website: #12 in the address opens channel 12 (links can be shared).
+    // New links use #ch=12. Older #12 links still identify the original channel.
+    function linkedChannelIndex() {
+        var match = /^#(ch=)?([1-9]\d*)$/.exec(location.hash);
+        if (!match) return -1;
+        var n = Number(match[2]);
+        for (var i = 0; i < CHANNELS.length; i++) {
+            var ch = CHANNELS[i];
+            if ((match[1] ? ch.num : legacyNumber(ch)) === n) return i;
+        }
+        return -1;
+    }
     window.addEventListener('hashchange', function () {
-        var n = parseInt((location.hash || '').slice(1), 10);
-        if (n && CHANNELS[current].num !== n) goToNumber(n);
+        if (isTV) return;
+        var idx = linkedChannelIndex();
+        if (idx >= 0 && idx !== current) {
+            direction = 1;
+            tune(idx, { now: true });
+        }
     });
 
     // ---------- refresh stream links from iptv-org in the background ----------
@@ -977,7 +996,7 @@
 
     // ---------- programme guide (data/epg.json, built daily) ----------
     function epgFor(ch) {
-        var list = epg[ch.num];
+        var list = epg[legacyNumber(ch)];
         if (!list) return null;
         var now = Date.now() / 1000;
         for (var i = 0; i < list.length; i++) {
@@ -1013,7 +1032,10 @@
         fetch(base + 'data/status.json?h=' + stamp).then(function (r) { return r.json(); }).then(function (d) {
             var k;
             for (k in d.ok || {}) serverOk[k] = !!d.ok[k];
-            CHANNELS.forEach(function (ch) { if (ch.yt && d.yt && d.yt[ch.num]) ch.ytVideo = d.yt[ch.num]; });
+            CHANNELS.forEach(function (ch) {
+                var key = legacyNumber(ch);
+                if (ch.yt && d.yt && d.yt[key]) ch.ytVideo = d.yt[key];
+            });
             renderLater();
         }).catch(noop);
         fetch(base + 'data/epg.json?h=' + stamp).then(function (r) { return r.json(); }).then(function (d) {
@@ -1360,11 +1382,12 @@
     }
 
     // ---------- start ----------
-    var startIdx = 0;
-    var want = parseInt(load(STORE_CH, ''), 10);
-    var fromHash = parseInt((location.hash || '').slice(1), 10);
-    if (!isTV && fromHash) want = fromHash;
-    CHANNELS.forEach(function (c, i) { if (c.num === want) startIdx = i; });
+    var fromHash = isTV ? -1 : linkedChannelIndex();
+    var startIdx = Math.max(0, fromHash);
+    if (fromHash < 0) {
+        var want = parseInt(load(STORE_CH, ''), 10);
+        CHANNELS.forEach(function (c, i) { if (legacyNumber(c) === want) startIdx = i; });
+    }
     current = listSel = startIdx;
     if (isTV) listCat = CATS.indexOf(CHANNELS[startIdx].cat);
     else if (CATS.indexOf(load(STORE_CAT, 'all')) >= 0) listCat = CATS.indexOf(load(STORE_CAT, 'all'));
@@ -1380,8 +1403,7 @@
     tick();
     refreshLinks();
     loadData();
-    var linkedChannel = !isTV && fromHash === CHANNELS[startIdx].num;
-    tune(startIdx, { now: true, surf: !linkedChannel });
+    tune(startIdx, { now: true, surf: fromHash < 0 });
     setTimeout(probeAll, 4000);
     setInterval(probeAll, 15 * 60000);
 })();
