@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="web">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1920, user-scalable=no">
     <script>
-        // On the TV keep the 1920 layout; in a phone/laptop browser use the real screen width.
-        if (!window.tizen) {
-            document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, user-scalable=no');
-        }
+        // TV keeps its 1920x1080 page; phones and laptops use the real screen width.
+        (function () {
+            var tv = !!window.tizen;
+            document.documentElement.className = tv ? 'tv im' : 'web';
+            if (!tv) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+        })();
     </script>
-    <title>Apnu TV</title>
+    <meta name="theme-color" content="#070b16">
+    <meta name="description" content="Live Gujarati, Hindi and English TV channels: news, serials, cartoons, movies, music and more.">
+    <title>Apnu TV – Live Indian TV</title>
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
     <link rel="stylesheet" href="css/style.css">
     <!-- Samsung TV APIs (AVPlay). Ignored outside a Tizen TV. -->
     <script src="$WEBAPIS/webapis/webapis.js"></script>
@@ -17,46 +23,94 @@
 <body>
     <!-- Tizen AVPlay draws video behind the page through this object -->
     <object id="av-player" type="application/avplayer"></object>
-    <!-- Browser fallback player -->
-    <video id="video" playsinline></video>
 
-    <div id="stage">
-        <!-- Tap / swipe area for phones and mouse -->
-        <div id="tap-layer"></div>
-
-        <div id="banner" class="hidden">
-            <div id="banner-num"></div>
-            <img id="banner-logo" alt="">
-
-            <div id="banner-info">
-                <div id="banner-name"></div>
-                <div id="banner-lang"></div>
-                <div id="banner-status"></div>
+    <div id="app">
+        <header id="topbar" class="web-only">
+            <div class="brand"><img src="icon.png" alt=""><span>Apnu <b>TV</b></span><span class="live-tag">LIVE</span></div>
+            <div class="top-right">
+                <span id="clock"></span>
+                <button class="pill-btn" data-act="lang" data-tip="lang"><span class="ic" data-icon="globe"></span><span id="lang-code">EN</span></button>
+                <button class="pill-btn" data-act="help" data-tip="help"><span class="ic" data-icon="help"></span></button>
             </div>
-            <div id="banner-clock"></div>
-        </div>
+        </header>
 
-        <div id="numentry" class="hidden"></div>
+        <main id="main">
+            <section id="player">
+                <video id="video" playsinline webkit-playsinline></video>
+                <div id="tap-layer"></div>
 
-        <div id="spinner" class="hidden"><div class="ring"></div></div>
+                <div id="banner" class="hidden">
+                    <div id="banner-num"></div>
+                    <img id="banner-logo" alt="">
+                    <div id="banner-info">
+                        <div id="banner-name"></div>
+                        <div id="banner-lang"></div>
+                        <div id="banner-status"></div>
+                    </div>
+                    <div id="banner-clock"></div>
+                </div>
 
-        <div id="toast" class="hidden"></div>
+                <div id="numentry" class="hidden"></div>
+                <div id="spinner" class="hidden"><div class="ring"></div></div>
+                <div id="msg" class="hidden"></div>
+                <div id="toast" class="hidden"></div>
 
-        <!-- On-screen buttons (shown on tap) -->
-        <div id="controls" class="hidden">
-            <button data-act="mute" class="small">🔊</button>
-            <button data-act="down">▼ CH</button>
-            <button data-act="list">☰ List</button>
-            <button data-act="up">▲ CH</button>
-            <button data-act="full" class="small">⛶</button>
-        </div>
+                <!-- Buttons over the picture (tap / mouse) -->
+                <div id="controls" class="hidden web-only">
+                    <button class="ctl" data-act="down" data-tip="prev"><span class="ic" data-icon="down"></span>CH</button>
+                    <button class="ctl round im-only" data-act="list" data-tip="list"><span class="ic" data-icon="list"></span></button>
+                    <button class="ctl" data-act="up" data-tip="next">CH<span class="ic" data-icon="up"></span></button>
+                    <button class="ctl round im-only" data-act="mute" data-tip="mute"><span class="ic" data-icon="vol"></span></button>
+                    <button class="ctl round" data-act="full" data-tip="full"><span class="ic" data-icon="full"></span></button>
+                </div>
+            </section>
 
-        <div id="list" class="hidden">
-            <div id="list-head"></div>
-            <div id="list-body"></div>
-            <div id="list-hint"></div>
-        </div>
+            <!-- Now playing (website) -->
+            <section id="now" class="web-only">
+                <div id="now-logo"></div>
+                <div class="now-info">
+                    <div class="now-top"><span id="now-num"></span><span id="now-status" class="badge"></span></div>
+                    <div id="now-name"></div>
+                    <div id="now-meta"></div>
+                </div>
+                <div id="actions">
+                    <button class="act" data-act="down"><span class="ic" data-icon="down"></span><small data-t="prev"></small></button>
+                    <button class="act" data-act="up"><span class="ic" data-icon="up"></span><small data-t="next"></small></button>
+                    <button class="act" data-act="fav"><span class="ic" data-icon="star"></span><small data-t="fav"></small></button>
+                    <button class="act" data-act="mute"><span class="ic" data-icon="vol"></span><small data-t="mute"></small></button>
+                    <button class="act" data-act="sleep"><span class="ic" data-icon="moon"></span><small data-t="sleep"></small></button>
+                    <button class="act" data-act="aspect"><span class="ic" data-icon="fit"></span><small data-t="aspect"></small></button>
+                    <button class="act" data-act="pip"><span class="ic" data-icon="pip"></span><small data-t="pip"></small></button>
+                    <button class="act desk-only" data-act="theater"><span class="ic" data-icon="wide"></span><small data-t="theater"></small></button>
+                    <button class="act" data-act="full"><span class="ic" data-icon="full"></span><small data-t="full"></small></button>
+                </div>
+            </section>
+
+            <!-- Channel list: beside the player (laptop), below it (phone), over it (TV / full screen) -->
+            <aside id="list">
+                <div id="list-head">
+                    <div id="cat-title" class="tv-only"></div>
+                    <div class="web-only">
+                        <div class="search-row">
+                            <label class="search"><span class="ic" data-icon="search"></span><input id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+                            <button class="pill-btn im-only" data-act="close"><span class="ic" data-icon="close"></span></button>
+                        </div>
+                        <div id="lang-filter" class="seg">
+                            <button data-lf="all" data-t="allLangs"></button>
+                            <button data-lf="gu">ગુજરાતી</button>
+                            <button data-lf="hi">हिन्दी</button>
+                            <button data-lf="en">English</button>
+                        </div>
+                        <div id="chips"></div>
+                    </div>
+                </div>
+                <div id="list-body"></div>
+                <div id="list-hint" class="tv-only"></div>
+            </aside>
+        </main>
     </div>
+
+    <div id="help" class="hidden"></div>
 
     <script src="js/i18n.js"></script>
     <script src="js/channels.js"></script>

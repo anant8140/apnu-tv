@@ -2,7 +2,7 @@
 
 A Samsung Tizen TV web app for live Gujarati and Hindi channels, with old-TV style controls:
 CH+/CH- to change channel, number keys to jump, OK for a grouped channel list
-(News, Serials, Cartoons, Movies, Music, Infotainment, Devotional, Business, Sports), Favourites, and an English (default) / Gujarati / Hindi interface. Dead streams are skipped automatically.
+(News, Serials, Cartoons, Movies, Music, Infotainment, Devotional, Business, Sports), Favourites, Recently watched, a sleep timer, picture fit/fill and an English (default) / Gujarati / Hindi interface. Dead streams are skipped automatically.
 
 Streams come from the public [iptv-org](https://github.com/iptv-org/iptv) playlists; only free/official
 channels are included. Links are refreshed from iptv-org at app start.
@@ -25,9 +25,12 @@ Force Samsung Certificate). See `INSTALL-gu.md`.
 
 ## Website
 Live at https://anant8140.github.io/apnu-tv/ (GitHub Pages from `main`).
-In a browser the channel list (with logos) opens on start. Phone: tap a channel, swipe up/down
-to change channel, tap the picture for ▼ CH / ☰ / ▲ CH buttons. Laptop: click, or arrow keys / numbers.
-Five `http://` streams are skipped on the https site; they play in the TV app.
+- Laptop: player with the channel list beside it. Phone: player stays on top, list below.
+- Search, language filter (ગુજરાતી / हिन्दी / English), groups, Favourites, Recently watched.
+- Buttons: previous/next, favourite, sound, sleep timer, fill/fit picture, mini player (PiP), wide mode, full screen.
+- Swipe the picture to change channel, double-tap for full screen. `?` shows all keyboard keys.
+- `#12` at the end of the link opens channel 12.
+- Five `http://` streams are skipped on the https site; they play in the TV app.
 
 ## Test in a browser
 ```bash

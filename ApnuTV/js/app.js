@@ -1,54 +1,101 @@
 /*
- * Apnu TV: old-TV style live channels.
- *  CH+/CH- (or Up/Down)  next / previous channel
- *  0-9                   type a channel number
- *  OK                    open the channel list (◀ ▶ switches group)
- *  PRE-CH                previous channel watched
- *  INFO                  show the channel banner
- *  YELLOW (or F)         add / remove favourite
- *  RED (or L)            change language: English / ગુજરાતી / हिन्दी
- *  BACK                  close list / press twice to exit
- * Phone: swipe up/down, tap for buttons. Laptop: click, mouse shows buttons.
+ * Apnu TV: live Indian channels with old-TV style controls.
+ *
+ * TV remote: CH▲▼ change channel · 0-9 channel number · OK channel list (◀ ▶ group)
+ *   PRE-CH last channel · INFO banner · YELLOW favourite · GREEN sleep timer
+ *   BLUE picture fit/fill · RED language · BACK close list / press twice to exit
+ *
+ * Website: the list sits beside the player (laptop) or below it (phone), with search,
+ *   a language filter, groups, favourites and recently watched. Buttons for sound,
+ *   sleep timer, fit/fill, mini player (PiP), wide mode and full screen.
+ *   Keys: ↑↓ channel, 0-9, Enter full screen, / search, F favourite, M sound,
+ *   P last channel, S sleep, A fit/fill, T wide, L language, ? help.
+ *
  * A channel that does not play is skipped automatically.
  */
 (function () {
     var KEY = {
-        UP: 38, DOWN: 40, LEFT: 37, RIGHT: 39, ENTER: 13,
+        UP: 38, DOWN: 40, LEFT: 37, RIGHT: 39, ENTER: 13, SPACE: 32,
         PAGE_UP: 33, PAGE_DOWN: 34, ESC: 27, BACKSPACE: 8,
         CH_UP: 427, CH_DOWN: 428, BACK: 10009, INFO: 457,
-        CH_LIST: 10073, PRE_CH: 10190, RED: 403, YELLOW: 405,
-        KEY_F: 70, KEY_L: 76
+        CH_LIST: 10073, PRE_CH: 10190, RED: 403, GREEN: 404, YELLOW: 405, BLUE: 406
     };
     var STORE_CH = 'apnutv.lastChannel';
     var STORE_LANG = 'apnutv.uiLang';
     var STORE_FAV = 'apnutv.favs';
+    var STORE_RECENT = 'apnutv.recent';
+    var STORE_ASPECT = 'apnutv.aspect';
+    var STORE_LF = 'apnutv.langFilter';
     var PLAYLISTS = [
         'https://iptv-org.github.io/iptv/languages/guj.m3u',
         'https://iptv-org.github.io/iptv/languages/hin.m3u',
         'https://iptv-org.github.io/iptv/countries/in.m3u'
     ];
+    var SLEEP_STEPS = [0, 15, 30, 60, 90];   // minutes
+    var MAX_RECENT = 12;
+
+    var ICON = {
+        up: '<path d="M6 15l6-6 6 6"/>',
+        down: '<path d="M6 9l6 6 6-6"/>',
+        star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+        vol: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>',
+        mute: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+        moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+        fit: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9.5V8.5h2M16 9.5V8.5h-2M8 14.5v1h2M16 14.5v1h-2"/>',
+        pip: '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="6.5" height="5.5" rx="1"/>',
+        wide: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 12h12"/>',
+        full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+        exitfull: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+        list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+        help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"/>',
+        close: '<path d="M6 6l12 12M18 6L6 18"/>'
+    };
+    function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[name] || '') + '</svg>'; }
 
     var $ = function (id) { return document.getElementById(id); };
-    var stage = $('stage');
+    var root = document.documentElement;
+    var video = Player.video;
 
     function load(key, fallback) {
         try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
     }
     function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+    function closest(el, sel) {
+        while (el && el.nodeType === 1) { if (el.matches && el.matches(sel)) return el; el = el.parentNode; }
+        return null;
+    }
+    function noop() {}
+
+    var isTV = Player.isTizen;
+    var isTouch = !isTV && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    root.className = isTV ? 'tv im' : 'web' + (isTouch ? ' touch' : '');
 
     var current = 0;          // index into CHANNELS
     var previous = null;      // for PRE-CH
     var direction = 1;        // which way to skip a dead channel
     var skipsInRow = 0;
-    var playDelay = null;
-    var bannerTimer = null;
-    var toastTimer = null;
-    var numBuffer = '';
-    var numTimer = null;
-    var listOpen = false;
+    var playDelay = null, bannerTimer = null, toastTimer = null, controlsTimer = null;
+    var numBuffer = '', numTimer = null;
+    var listOpen = false;     // list over the picture (TV / full screen)
     var listSel = 0;
+    var listCat = 0;          // index into CATS
+    var query = '';
     var backPressedAt = 0;
     var failed = {};          // channel num -> true (this session)
+    var status = 'load';      // load | live | off | stop
+    var isFs = false;
+    var sleepIdx = 0, sleepEnd = 0, sleepTimer = null, sleeping = false;
+    var aspect = load(STORE_ASPECT, 'fit') === 'fill' ? 'fill' : 'fit';
+    var langFilter = load(STORE_LF, 'all');
+    if (['all', 'gu', 'hi', 'en'].indexOf(langFilter) < 0) langFilter = 'all';
+    var pipOk = !isTV && !!document.pictureInPictureEnabled && !!video.requestPictureInPicture;
+
+    function immersive() { return isTV || isFs; }
 
     // ---------- language ----------
     var uiLang = load(STORE_LANG, 'en');
@@ -56,38 +103,33 @@
     function T() { return I18N[uiLang]; }
     function fmt(s, n) { return s.replace('{n}', n); }
 
-    // ---------- favourites (stored by channel name so renumbering keeps them) ----------
+    // ---------- favourites and recently watched (stored by name so renumbering keeps them) ----------
     var favs = {};
     try { JSON.parse(load(STORE_FAV, '[]')).forEach(function (n) { favs[n] = true; }); } catch (e) {}
+    var recent = [];
+    try { recent = JSON.parse(load(STORE_RECENT, '[]')) || []; } catch (e) {}
     function isFav(ch) { return !!favs[ch.name]; }
     function toggleFav(idx) {
         var ch = CHANNELS[idx];
         if (favs[ch.name]) { delete favs[ch.name]; toast(T().favRemoved); }
         else { favs[ch.name] = true; toast(T().favAdded); }
         save(STORE_FAV, JSON.stringify(Object.keys(favs)));
-        if (listOpen) renderList();
+        renderList();
+        updateNow();
+        if (isTV && !listOpen) showBanner(current, '', false, false);
     }
-
-    var isTouch = !Player.isTizen && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    if (!Player.isTizen) document.body.className = 'browser' + (isTouch ? ' touch' : '');
-
-    // ---------- layout: scale the stage to the screen ----------
-    // TV / laptop: a 1920x1080 stage. Phones: a ~900px wide stage so text stays readable.
-    function fit() {
-        var w = window.innerWidth, h = window.innerHeight;
-        var s = Math.min(w / 1920, h / 1080);
-        if (w < 1000) s = w / 900;
-        else if (s < 0.5) s = 0.5;
-        stage.style.width = (w / s) + 'px';
-        stage.style.height = (h / s) + 'px';
-        stage.style.transform = 'scale(' + s + ')';
+    function addRecent(ch) {
+        var i = recent.indexOf(ch.name);
+        if (i >= 0) recent.splice(i, 1);
+        recent.unshift(ch.name);
+        if (recent.length > MAX_RECENT) recent.length = MAX_RECENT;
+        save(STORE_RECENT, JSON.stringify(recent));
     }
-    window.addEventListener('resize', fit);
-    fit();
 
     // ---------- remote keys on the TV ----------
-    if (Player.isTizen && window.tizen && tizen.tvinputdevice) {
-        ['ChannelUp', 'ChannelDown', 'Info', 'ChannelList', 'PreviousChannel', 'ColorF0Red', 'ColorF2Yellow',
+    if (isTV && window.tizen && tizen.tvinputdevice) {
+        ['ChannelUp', 'ChannelDown', 'Info', 'ChannelList', 'PreviousChannel',
+         'ColorF0Red', 'ColorF1Green', 'ColorF2Yellow', 'ColorF3Blue',
          '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (k) {
             try { tizen.tvinputdevice.registerKey(k); } catch (e) {}
         });
@@ -101,10 +143,41 @@
         h = h % 12 || 12;
         return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
     }
+    function tick() {
+        $('clock').textContent = clock();
+        $('banner-clock').textContent = clock();
+        updateSleepLabel();
+    }
+    setInterval(tick, 15000);
 
-    // ---------- banner / toast / spinner ----------
+    // ---------- icons ----------
+    function drawIcons(scope) {
+        var els = (scope || document).querySelectorAll('[data-icon]');
+        for (var i = 0; i < els.length; i++) els[i].innerHTML = svg(els[i].getAttribute('data-icon'));
+    }
+    // Set icon and "on" state of every button with this data-act.
+    function setAct(act, icon, on) {
+        var els = document.querySelectorAll('[data-act="' + act + '"]');
+        for (var i = 0; i < els.length; i++) {
+            var ic = els[i].querySelector('.ic');
+            if (icon && ic && ic.getAttribute('data-icon') !== icon) {
+                ic.setAttribute('data-icon', icon);
+                ic.innerHTML = svg(icon);
+            }
+            els[i].classList.toggle('on', !!on);
+        }
+    }
+    function logoHtml(ch, cls) {
+        var ini = ch.name.replace(/[^A-Za-z0-9 ]/g, ' ').split(' ').filter(Boolean)
+            .slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase() || 'TV';
+        return '<span class="' + cls + '"><span class="ph">' + ini + '</span>' +
+            (ch.logo ? '<img src="' + esc(ch.logo) + '" alt="" loading="lazy" onerror="this.parentNode.removeChild(this)">' : '') +
+            '</span>';
+    }
+
+    // ---------- banner / toast / spinner / message ----------
     var bannerIdx = 0;
-    function showBanner(idx, status, isError, sticky) {
+    function showBanner(idx, statusText, isError, sticky) {
         var ch = CHANNELS[idx];
         bannerIdx = idx;
         $('banner-num').textContent = ch.num;
@@ -118,22 +191,42 @@
         }
         $('banner-name').textContent = (isFav(ch) ? '★ ' : '') + ch.name;
         $('banner-lang').textContent = T().cats[ch.cat] + '  ·  ' + T().langs[ch.lang];
-        $('banner-status').textContent = status || '';
+        $('banner-status').textContent = statusText || '';
         $('banner-status').className = isError ? 'error' : '';
         $('banner-clock').textContent = clock();
         $('banner').classList.remove('hidden');
         clearTimeout(bannerTimer);
         if (!sticky) bannerTimer = setTimeout(function () { $('banner').classList.add('hidden'); }, 4000);
     }
-
     function toast(msg, ms) {
         $('toast').textContent = msg;
         $('toast').classList.remove('hidden');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { $('toast').classList.add('hidden'); }, ms || 2500);
     }
-
     function spinner(on) { $('spinner').classList.toggle('hidden', !on); }
+
+    // ---------- now playing card (website) ----------
+    var nowLogoFor = null;
+    function updateNow() {
+        if (isTV) return;
+        var ch = CHANNELS[current], t = T();
+        if (nowLogoFor !== ch) { $('now-logo').innerHTML = logoHtml(ch, 'logo-box'); nowLogoFor = ch; }
+        $('now-num').textContent = 'CH ' + ch.num;
+        $('now-status').className = 'badge ' + status;
+        $('now-status').textContent = t.status[status];
+        $('now-name').textContent = ch.name;
+        $('now-meta').textContent = t.cats[ch.cat] + ' · ' + t.langs[ch.lang];
+        setAct('fav', 'star', isFav(ch));
+        setAct('mute', Player.isMuted() ? 'mute' : 'vol', Player.isMuted());
+        setAct('aspect', 'fit', aspect === 'fill');
+        setAct('pip', 'pip', !!document.pictureInPictureElement);
+        setAct('theater', 'wide', root.classList.contains('theater'));
+        setAct('full', isFs ? 'exitfull' : 'full', false);
+        updateSleepLabel();
+        document.title = ch.num + ' · ' + ch.name + ' – Apnu TV';
+    }
+    function setStatus(s) { status = s; updateNow(); }
 
     // ---------- playback ----------
     function tune(idx, opts) {
@@ -141,11 +234,18 @@
         idx = (idx + CHANNELS.length) % CHANNELS.length;
         if (idx !== current && !opts.isSkip) previous = current;
         current = idx;
+        listSel = idx;
         if (!opts.isSkip) skipsInRow = 0;
+        sleeping = false;
+        $('msg').classList.add('hidden');
         save(STORE_CH, String(CHANNELS[idx].num));
-
+        if (!isTV && window.history && history.replaceState) {
+            try { history.replaceState(null, '', '#' + CHANNELS[idx].num); } catch (e) {}
+        }
+        status = 'load';
+        updateNow();
         showBanner(idx, T().loading, false, true);
-        if (listOpen) renderList();
+        renderList(true);
 
         // Wait a moment so fast CH+ presses only load the channel you stop on.
         clearTimeout(playDelay);
@@ -162,9 +262,10 @@
             onReady: function () {
                 skipsInRow = 0;
                 delete failed[ch.num];
+                addRecent(ch);
+                setStatus('live');
                 showBanner(idx, '', false, false);
-                if (listOpen) renderList();
-                updateMuteButton();
+                renderList();
                 if (Player.needsUnmute) toast(T().tapSound, 4000);
             },
             onError: function (reason) {
@@ -172,13 +273,16 @@
                 // A fresher link may have arrived from the playlist refresh: try it once.
                 if (!isRetry && ch.url !== ch.triedUrl) { start(idx, true); return; }
                 failed[ch.num] = true;
-                if (listOpen) renderList();
+                setStatus('off');
+                renderList();
                 skipsInRow++;
                 if (skipsInRow >= CHANNELS.length) {
                     showBanner(idx, T().allDead, true, true);
+                    toast(T().allDead, 6000);
                     return;
                 }
                 showBanner(idx, T().skip, true, true);
+                if (!immersive()) toast(T().skip);
                 playDelay = setTimeout(function () {
                     tune(current + direction, { isSkip: true, now: true });
                 }, 1500);
@@ -188,6 +292,7 @@
 
     function channelUp() { direction = 1; tune(current + 1); }
     function channelDown() { direction = -1; tune(current - 1); }
+    function lastChannel() { if (previous !== null) { direction = 1; tune(previous, { now: true }); } }
 
     function goToNumber(n) {
         for (var i = 0; i < CHANNELS.length; i++) {
@@ -213,77 +318,123 @@
         else numTimer = setTimeout(commit, 1500);
     }
 
-    // ---------- channel list with group filter ----------
-    var CATS = ['all', 'fav'];
+    // ---------- channel list: groups, language filter, search ----------
+    var CATS = ['all', 'fav', 'recent'];
     CHANNELS.forEach(function (c) { if (CATS.indexOf(c.cat) < 0) CATS.push(c.cat); });
-    var listCat = 0;          // index into CATS
 
+    function langOk(c) { return langFilter === 'all' || c.lang === langFilter; }
+    function inCat(c, cat) {
+        if (cat === 'all') return true;
+        if (cat === 'fav') return isFav(c);
+        if (cat === 'recent') return recent.indexOf(c.name) >= 0;
+        return c.cat === cat;
+    }
     function visible() {      // CHANNELS indexes shown under the current filter
-        var out = [], cat = CATS[listCat];
+        var out = [], cat = CATS[listCat], q = query.toLowerCase();
+        if (cat === 'recent' && !q) {
+            recent.forEach(function (name) {
+                for (var i = 0; i < CHANNELS.length; i++) {
+                    if (CHANNELS[i].name === name && langOk(CHANNELS[i])) { out.push(i); break; }
+                }
+            });
+            return out;
+        }
         for (var i = 0; i < CHANNELS.length; i++) {
             var c = CHANNELS[i];
-            if (cat === 'all' || (cat === 'fav' ? isFav(c) : c.cat === cat)) out.push(i);
+            if (!langOk(c)) continue;
+            if (q) { if (c.name.toLowerCase().indexOf(q) >= 0 || String(c.num) === q) out.push(i); }
+            else if (inCat(c, cat)) out.push(i);
         }
         return out;
     }
+    function countIn(cat) {
+        var n = 0;
+        for (var i = 0; i < CHANNELS.length; i++) if (langOk(CHANNELS[i]) && inCat(CHANNELS[i], cat)) n++;
+        return n;
+    }
 
-    var ROW_H = 76, GROUP_H = 62;
-    // follow: scroll so the selected row is in view (keyboard moves, opening, group change)
+    function renderHead(count) {
+        var t = T(), cat = CATS[listCat];
+        if (isTV) {
+            $('cat-title').innerHTML = '<span class="arrow">◀</span>' + t.cats[cat] +
+                '<span class="count">(' + count + ')</span><span class="arrow">▶</span>' +
+                '<span class="lang-tag">' + t.short[uiLang] + '</span>';
+            return;
+        }
+        var chips = $('chips'), keep = chips.scrollLeft, html = '';
+        for (var k = 0; k < CATS.length; k++) {
+            var c = CATS[k], n = countIn(c);
+            if (!n && c !== 'fav' && c !== 'recent' && k !== listCat) continue;
+            html += '<button class="chip' + (k === listCat && !query ? ' on' : '') + '" data-cat="' + k + '">' +
+                t.cats[c] + '<span class="n">' + n + '</span></button>';
+        }
+        chips.innerHTML = html;
+        chips.scrollLeft = keep;
+        var segs = document.querySelectorAll('#lang-filter [data-lf]');
+        for (var s = 0; s < segs.length; s++) segs[s].classList.toggle('on', segs[s].getAttribute('data-lf') === langFilter);
+    }
+
+    // follow: bring the selected / playing row into view
     function renderList(follow) {
-        var body = $('list-body');
-        var keepScroll = body.scrollTop;
-        var idx = visible();
-        var cat = CATS[listCat];
-        $('list-head').innerHTML = '<span class="arrow" data-act="prev">◀</span> ' + T().cats[cat] +
-            ' <span class="count">(' + idx.length + ')</span> <span class="arrow" data-act="next">▶</span>' +
-            (!Player.isTizen ? '<span class="close" data-act="close">✕</span>' : '') +
-            '<span class="lang-btn" data-act="lang">' + T().short[uiLang] + '</span>';
-        var html = '';
-        var lastCat = null;
-        var selTop = 0, y = 0;
-        if (!idx.length) html = '<div class="empty">' + T().favEmpty + '</div>';
+        var body = $('list-body'), t = T(), idx = visible(), cat = CATS[listCat];
+        var showSel = immersive() && listOpen;
+        renderHead(idx.length);
+        var html = '', lastCat = null;
+        if (!idx.length) {
+            html = '<div class="empty">' + (query ? t.noResults : cat === 'fav' ? t.favEmpty : cat === 'recent' ? t.recentEmpty : t.noResults) + '</div>';
+        }
         for (var n = 0; n < idx.length; n++) {
-            var i = idx[n], ch = CHANNELS[i];
-            if (cat === 'all' && ch.cat !== lastCat) {
-                html += '<div class="group-title">' + T().cats[ch.cat] + '</div>';
-                lastCat = ch.cat; y += GROUP_H;
+            var i = idx[n], ch = CHANNELS[i], fav = isFav(ch), playing = i === current;
+            if (cat === 'all' && !query && ch.cat !== lastCat) {
+                html += '<div class="group-title">' + t.cats[ch.cat] + '</div>';
+                lastCat = ch.cat;
             }
-            if (i === listSel) selTop = y;
-            var cls = 'row' + (i === listSel ? ' sel' : '') + (i === current ? ' playing' : '');
-            var fav = isFav(ch);
-            html += '<div class="' + cls + '" data-i="' + i + '">' +
-                '<span class="num">' + ch.num + '</span>' +
-                (ch.logo ? '<img class="logo" src="' + ch.logo + '" onerror="this.style.visibility=\'hidden\'">' : '<span class="logo"></span>') +
-                '<span class="name">' + ch.name + '</span>' +
-                '<span class="lang">' + T().short[ch.lang] + '</span>' +
-                (failed[ch.num] ? '<span class="bad">✕</span>' : '') +
-                (Player.isTizen ? (fav ? '<span class="star on">★</span>' : '')
-                                : '<span class="star' + (fav ? ' on' : '') + '" data-fav="' + i + '">' + (fav ? '★' : '☆') + '</span>') +
+            html += '<div class="row' + (showSel && i === listSel ? ' sel' : '') + (playing ? ' playing' : '') +
+                (failed[ch.num] ? ' dead' : '') + '" data-i="' + i + '">' +
+                '<span class="num">' + ch.num + '</span>' + logoHtml(ch, 'logo') +
+                '<span class="info"><span class="name">' + esc(ch.name) + '</span>' +
+                '<span class="sub">' + t.langs[ch.lang] + ((cat === 'all' && !query) || cat === ch.cat ? '' : ' · ' + t.cats[ch.cat]) + '</span></span>' +
+                (playing && status === 'live' ? '<span class="eq"><i></i><i></i><i></i></span>' : '') +
+                (failed[ch.num] ? '<span class="bad">' + t.offline + '</span>' : '') +
+                (isTV ? (fav ? '<span class="star on">' + svg('star') + '</span>' : '')
+                      : '<button class="star' + (fav ? ' on' : '') + '" data-fav="' + i + '" title="' + t.btn.fav + '">' + svg('star') + '</button>') +
                 '</div>';
-            y += ROW_H;
         }
-        body.innerHTML = '<div id="list-inner">' + html + '</div>';
+        var keep = body.scrollTop;
+        body.innerHTML = html;
+        body.scrollTop = keep;
         if (follow) {
-            // keep the selected row in the middle of the panel
-            var viewH = body.clientHeight || 800;
-            body.scrollTop = Math.max(0, Math.min(selTop - viewH / 2 + ROW_H / 2, y - viewH));
-        } else {
-            body.scrollTop = keepScroll;
+            var row = body.querySelector(showSel ? '.row.sel' : '.row.playing');
+            if (row) ensureVisible(body, row, isTV);
         }
-        $('list-hint').textContent = Player.isTizen ? T().hintTv : (isTouch ? T().hintTap : T().hintClick);
+        $('list-hint').textContent = t.hintTv;
+    }
+    function ensureVisible(box, el, center) {
+        var top = el.offsetTop, h = el.offsetHeight, view = box.clientHeight;
+        if (!view || box.scrollHeight <= view) return;
+        if (center || top < box.scrollTop + 48 || top + h > box.scrollTop + view) {
+            box.scrollTop = Math.max(0, top - view / 2 + h / 2);
+        }
     }
 
     function openList() {
+        if (!immersive()) {   // docked list is always shown: just bring the playing channel into view
+            var r = $('list-body').querySelector('.row.playing');
+            if (r) ensureVisible($('list-body'), r, true);
+            return;
+        }
         listOpen = true;
         listSel = current;
+        if (query) { query = ''; $('search').value = ''; }
         listCat = CATS.indexOf(CHANNELS[current].cat);   // open on the playing channel's group
-        $('list').classList.remove('hidden');
+        root.classList.add('list-open');
         hideControls();
         renderList(true);
     }
     function closeList() {
         listOpen = false;
-        $('list').classList.add('hidden');
+        root.classList.remove('list-open');
+        if (document.activeElement === $('search')) $('search').blur();
     }
     function moveSel(delta) {
         var idx = visible();
@@ -295,21 +446,47 @@
         listSel = idx[pos];
         renderList(true);
     }
-    function switchCat(dir) {
-        listCat = (listCat + dir + CATS.length) % CATS.length;
+    function setCat(k) {
+        listCat = (k + CATS.length) % CATS.length;
+        if (query) { query = ''; $('search').value = ''; }
         var idx = visible();
-        if (idx.length && idx.indexOf(listSel) < 0) {
-            listSel = idx.indexOf(current) >= 0 ? current : idx[0];
+        if (idx.length && idx.indexOf(listSel) < 0) listSel = idx.indexOf(current) >= 0 ? current : idx[0];
+        $('list-body').scrollTop = 0;
+        renderList(true);
+        var on = document.querySelector('#chips .chip.on');
+        if (on) {
+            var chips = $('chips');
+            if (on.offsetLeft < chips.scrollLeft || on.offsetLeft + on.offsetWidth > chips.scrollLeft + chips.clientWidth) {
+                chips.scrollLeft = on.offsetLeft - 16;
+            }
         }
+    }
+    function switchCat(dir) { setCat(listCat + dir); }
+    function setLangFilter(lf) {
+        langFilter = lf;
+        save(STORE_LF, lf);
+        $('list-body').scrollTop = 0;
         renderList(true);
     }
 
-    // ---------- language switch ----------
+    // ---------- language ----------
     function applyLang() {
-        document.documentElement.lang = uiLang;
-        var b = document.querySelector('#controls [data-act=list]');
-        if (b) b.textContent = T().list;
-        if (listOpen) renderList();
+        var t = T();
+        root.lang = uiLang;
+        var els = document.querySelectorAll('[data-t]');
+        for (var i = 0; i < els.length; i++) els[i].textContent = t.btn[els[i].getAttribute('data-t')] || '';
+        els = document.querySelectorAll('[data-tip]');
+        for (i = 0; i < els.length; i++) els[i].title = t.btn[els[i].getAttribute('data-tip')] || '';
+        els = document.querySelectorAll('.act[data-act]');
+        for (i = 0; i < els.length; i++) {
+            var s = els[i].querySelector('small');
+            if (s) els[i].title = s.textContent;
+        }
+        $('lang-code').textContent = t.short[uiLang];
+        $('search').placeholder = t.search;
+        renderHelp();
+        renderList();
+        updateNow();
         if (!$('banner').classList.contains('hidden')) showBanner(bannerIdx, $('banner-status').textContent, false, false);
     }
     function nextLang() {
@@ -319,109 +496,233 @@
         toast(T().langSet);
     }
 
-    // ---------- touch / mouse: on-screen buttons, swipe, tappable list ----------
-    var controlsTimer = null;
+    // ---------- help ----------
+    function renderHelp() {
+        var t = T();
+        var h = '<div class="help-card"><div class="help-head"><b>' + t.helpTitle + '</b>' +
+            '<button class="pill-btn" data-act="help"><span class="ic">' + svg('close') + '</span></button></div><table>';
+        t.help.forEach(function (r) { h += '<tr><td><kbd>' + r[0] + '</kbd></td><td>' + r[1] + '</td></tr>'; });
+        $('help').innerHTML = h + '</table></div>';
+    }
+    function helpOpen() { return !$('help').classList.contains('hidden'); }
+    function toggleHelp(show) {
+        if (show === undefined) show = !helpOpen();
+        $('help').classList.toggle('hidden', !show);
+    }
+
+    // ---------- sleep timer ----------
+    function cycleSleep() {
+        sleepIdx = (sleepIdx + 1) % SLEEP_STEPS.length;
+        clearTimeout(sleepTimer);
+        var m = SLEEP_STEPS[sleepIdx];
+        var text;
+        if (m) {
+            sleepEnd = Date.now() + m * 60000;
+            sleepTimer = setTimeout(sleepNow, m * 60000);
+            text = fmt(T().sleepOn, m);
+        } else {
+            sleepEnd = 0;
+            text = T().sleepOff;
+        }
+        toast(text);
+        if (isTV) showBanner(current, text, false, false);
+        updateNow();
+    }
+    function sleepNow() {
+        sleepIdx = 0; sleepEnd = 0; sleeping = true;
+        clearTimeout(playDelay);
+        Player.stop();
+        spinner(false);
+        closeList();
+        if (document.pictureInPictureElement) document.exitPictureInPicture().catch(noop);
+        $('msg').textContent = T().sleeping;
+        $('msg').classList.remove('hidden');
+        setStatus('stop');
+    }
+    function wake() {
+        if (!sleeping) return false;
+        tune(current, { now: true, isSkip: true });
+        return true;
+    }
+    function updateSleepLabel() {
+        var txt = T().btn.sleep;
+        if (sleepEnd) txt = Math.max(1, Math.ceil((sleepEnd - Date.now()) / 60000)) + ' min';
+        var els = document.querySelectorAll('[data-act="sleep"] small');
+        for (var i = 0; i < els.length; i++) els[i].textContent = txt;
+        setAct('sleep', null, !!sleepEnd);
+    }
+
+    // ---------- picture, mini player, wide mode, full screen ----------
+    function toggleAspect() {
+        aspect = aspect === 'fit' ? 'fill' : 'fit';
+        save(STORE_ASPECT, aspect);
+        Player.setAspect(aspect);
+        toast(aspect === 'fit' ? T().aspectFit : T().aspectFill);
+        if (isTV) showBanner(current, aspect === 'fit' ? T().aspectFit : T().aspectFill, false, false);
+        updateNow();
+    }
+    function togglePip() {
+        if (!pipOk) { toast(T().pipFail); return; }
+        if (document.pictureInPictureElement) document.exitPictureInPicture().catch(noop);
+        else video.requestPictureInPicture().catch(function () { toast(T().pipFail); });
+    }
+    video.addEventListener('enterpictureinpicture', updateNow);
+    video.addEventListener('leavepictureinpicture', updateNow);
+
+    function toggleTheater() {
+        if (isTV || window.innerWidth < 900) return;
+        root.classList.toggle('theater');
+        updateNow();
+    }
+    function toggleFullscreen() {
+        if (isTV) return;
+        var d = document, el = root;
+        if (d.fullscreenElement || d.webkitFullscreenElement) {
+            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        } else if (el.requestFullscreen) {
+            var p = el.requestFullscreen();
+            if (p && p.catch) p.catch(noop);
+        } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+        } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();   // iPhone: only the video itself can go full screen
+        }
+    }
+    function onFullscreenChange() {
+        isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        root.classList.toggle('im', isFs);
+        if (!isFs) closeList();
+        if (isFs && screen.orientation && screen.orientation.lock) {
+            try { screen.orientation.lock('landscape').catch(noop); } catch (e) {}
+        }
+        hideControls();
+        renderList(true);
+        updateNow();
+        if (isFs) showBanner(current, '', false, false);
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+    // ---------- buttons over the picture ----------
     function showControls() {
+        if (isTV || listOpen) return;
         $('controls').classList.remove('hidden');
         clearTimeout(controlsTimer);
-        controlsTimer = setTimeout(hideControls, 5000);
+        controlsTimer = setTimeout(hideControls, 4000);
     }
     function hideControls() {
         clearTimeout(controlsTimer);
         $('controls').classList.add('hidden');
     }
-    function updateMuteButton() {
-        var b = document.querySelector('#controls [data-act=mute]');
-        if (b) b.textContent = Player.isMuted() ? '🔇' : '🔊';
-    }
-    function toggleFullscreen() {
-        var d = document, el = d.documentElement;
-        if (d.fullscreenElement || d.webkitFullscreenElement) {
-            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-        } else if (el.requestFullscreen || el.webkitRequestFullscreen) {
-            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-        } else {
-            var v = $('video');   // iPhone: only the video itself can go full screen
-            if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+
+    function doAct(act) {
+        switch (act) {
+            case 'up': channelUp(); showControls(); break;
+            case 'down': channelDown(); showControls(); break;
+            case 'list': if (listOpen) closeList(); else openList(); break;
+            case 'close': closeList(); break;
+            case 'fav': toggleFav(current); break;
+            case 'mute': Player.toggleMute(); updateNow(); showControls(); break;
+            case 'sleep': cycleSleep(); break;
+            case 'aspect': toggleAspect(); break;
+            case 'pip': togglePip(); break;
+            case 'theater': toggleTheater(); break;
+            case 'full': toggleFullscreen(); break;
+            case 'lang': nextLang(); break;
+            case 'help': toggleHelp(); break;
         }
     }
-    if (Player.isTizen) {
-        // The TV has its own volume and is always full screen.
-        ['mute', 'full'].forEach(function (a) {
-            var b = document.querySelector('#controls [data-act=' + a + ']');
-            if (b) b.parentNode.removeChild(b);
-        });
-    }
 
-    $('controls').addEventListener('click', function (e) {
-        var act = e.target.getAttribute('data-act');
-        if (act !== 'mute') Player.unmute();
-        if (act === 'up') { channelUp(); showControls(); }
-        else if (act === 'down') { channelDown(); showControls(); }
-        else if (act === 'list') openList();
-        else if (act === 'mute') { Player.toggleMute(); updateMuteButton(); showControls(); }
-        else if (act === 'full') { toggleFullscreen(); showControls(); }
-    });
-
-    $('list-head').addEventListener('click', function (e) {
-        var act = e.target.getAttribute('data-act');
-        if (act === 'prev') switchCat(-1);
-        else if (act === 'next') switchCat(1);
-        else if (act === 'close') closeList();
-        else if (act === 'lang') nextLang();
-    });
-
-    $('list-body').addEventListener('click', function (e) {
-        var favIdx = e.target.getAttribute('data-fav');
-        if (favIdx !== null) { toggleFav(parseInt(favIdx, 10)); return; }
-        var row = e.target.closest ? e.target.closest('.row') : null;
-        if (!row) return;
-        var i = parseInt(row.getAttribute('data-i'), 10);
+    // One click handler for every button, row, chip and star.
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t === $('help')) { toggleHelp(false); return; }
+        if (sleeping) { wake(); return; }
         Player.unmute();
-        closeList();
-        direction = 1;
-        tune(i, { now: true });
+        var el;
+        if ((el = closest(t, '[data-fav]'))) { toggleFav(parseInt(el.getAttribute('data-fav'), 10)); return; }
+        if ((el = closest(t, '[data-cat]'))) { setCat(parseInt(el.getAttribute('data-cat'), 10)); return; }
+        if ((el = closest(t, '[data-lf]'))) { setLangFilter(el.getAttribute('data-lf')); return; }
+        if ((el = closest(t, '.row'))) {
+            if (immersive()) closeList();
+            direction = 1;
+            tune(parseInt(el.getAttribute('data-i'), 10), { now: true });
+            return;
+        }
+        if ((el = closest(t, '[data-act]'))) { doAct(el.getAttribute('data-act')); return; }
+        updateNow();
     });
 
-    // Tap the picture: show channel info and buttons. Swipe up/down: change channel.
+    // Picture: tap shows the buttons, double-tap is full screen, swipe changes channel.
     var tap = $('tap-layer');
-    var touchY = null, touchX = null;
+    var touchX = null, touchY = null, swiped = false, lastTap = 0, tapTimer = null;
     tap.addEventListener('touchstart', function (e) {
-        Player.unmute();
-        updateMuteButton();
-        touchY = e.touches[0].clientY; touchX = e.touches[0].clientX;
+        touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; swiped = false;
     }, { passive: true });
     tap.addEventListener('touchend', function (e) {
-        if (touchY === null) return;
-        var t = e.changedTouches[0];
-        var dy = t.clientY - touchY, dx = t.clientX - touchX;
-        touchY = null;
-        if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
+        if (touchX === null || sleeping) return;
+        var p = e.changedTouches[0], dx = p.clientX - touchX, dy = p.clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) {
+            swiped = true;
+            if (dx < 0) channelUp(); else channelDown();
+        } else if (immersive() && Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
+            swiped = true;
             if (dy < 0) channelUp(); else channelDown();
-            e.preventDefault();   // no click after a swipe
         }
+        if (swiped) e.preventDefault();   // no click after a swipe
     });
-    // Mouse (Chrome on a laptop): moving the mouse shows the buttons.
-    if (!Player.isTizen && !isTouch) {
-        document.addEventListener('mousemove', function () {
-            if (!listOpen) showControls();
-        });
-    }
     tap.addEventListener('click', function () {
-        Player.unmute();
-        updateMuteButton();
-        if (listOpen) { closeList(); return; }
-        if ($('controls').classList.contains('hidden')) {
-            showBanner(current, '', false, false);
-            showControls();
-        } else {
-            hideControls();
+        if (sleeping) return;
+        if (swiped) { swiped = false; return; }
+        var now = Date.now();
+        if (now - lastTap < 320) {
+            clearTimeout(tapTimer);
+            lastTap = 0;
+            toggleFullscreen();
+            return;
         }
+        lastTap = now;
+        tapTimer = setTimeout(function () {
+            if (listOpen) { closeList(); return; }
+            if ($('controls').classList.contains('hidden')) {
+                if (immersive()) showBanner(current, '', false, false);
+                showControls();
+            } else {
+                hideControls();
+            }
+        }, 260);
+    });
+    if (!isTV) {
+        $('player').addEventListener('mousemove', function () { if (!isTouch) showControls(); });
+    }
+
+    // ---------- search box ----------
+    var search = $('search');
+    search.addEventListener('input', function () {
+        query = search.value.trim();
+        $('list-body').scrollTop = 0;
+        renderList();
+    });
+    search.addEventListener('keydown', function (e) {
+        if (e.keyCode === KEY.ENTER) {
+            var v = visible();
+            if (v.length) { direction = 1; tune(v[0], { now: true }); if (immersive()) closeList(); }
+            search.blur();
+            e.preventDefault();
+        } else if (e.keyCode === KEY.ESC) {
+            search.value = ''; query = '';
+            renderList(true);
+            search.blur();
+            e.preventDefault();
+        }
+        e.stopPropagation();
     });
 
     // ---------- back / exit ----------
     function back() {
         if (listOpen) { closeList(); return; }
+        if (!isTV) return;
         var now = Date.now();
         if (now - backPressedAt < 2000) {
             Player.stop();
@@ -432,23 +733,38 @@
         toast(T().exitAgain);
     }
 
-    // ---------- key handling ----------
+    // ---------- keys ----------
     document.addEventListener('keydown', function (e) {
         var k = e.keyCode;
+        var tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (tag === 'BUTTON' && (k === KEY.ENTER || k === KEY.SPACE)) return;   // let the button click
+        if (sleeping) { wake(); e.preventDefault(); return; }
         Player.unmute();
 
+        if (helpOpen()) {
+            if (k === KEY.ESC || k === KEY.BACK || k === KEY.BACKSPACE || e.key === '?') { toggleHelp(false); e.preventDefault(); }
+            return;
+        }
+
         var digit = -1;
-        if (k >= 48 && k <= 57) digit = k - 48;
+        if (k >= 48 && k <= 57 && !e.shiftKey) digit = k - 48;
         else if (k >= 96 && k <= 105) digit = k - 96;
         if (digit >= 0) { typeDigit(String(digit)); e.preventDefault(); return; }
 
-        if (k === KEY.RED || k === KEY.KEY_L) { nextLang(); e.preventDefault(); return; }
-        if (k === KEY.YELLOW || k === KEY.KEY_F) {
-            toggleFav(listOpen ? listSel : current);
-            if (!listOpen) showBanner(current, '', false, false);
-            e.preventDefault();
-            return;
-        }
+        var ch = isTV ? '' : (e.key || '').toLowerCase();
+        var handled = true;
+        if (ch === '?') toggleHelp(true);
+        else if (ch === '/') { if (immersive() && !listOpen) openList(); search.focus(); }
+        else if (k === KEY.RED || ch === 'l') nextLang();
+        else if (k === KEY.YELLOW || ch === 'f') toggleFav(listOpen ? listSel : current);
+        else if (k === KEY.GREEN || ch === 's') cycleSleep();
+        else if (k === KEY.BLUE || ch === 'a') toggleAspect();
+        else if (ch === 'm') { Player.toggleMute(); updateNow(); }
+        else if (ch === 't') toggleTheater();
+        else if (ch === 'p') lastChannel();
+        else handled = false;
+        if (handled) { e.preventDefault(); return; }
 
         if (listOpen) {
             switch (k) {
@@ -471,21 +787,33 @@
         switch (k) {
             case KEY.CH_UP: case KEY.UP: case KEY.PAGE_UP: channelUp(); break;
             case KEY.CH_DOWN: case KEY.DOWN: case KEY.PAGE_DOWN: channelDown(); break;
-            case KEY.ENTER: case KEY.CH_LIST: openList(); break;
-            case KEY.INFO: case KEY.RIGHT: case KEY.LEFT: showBanner(current, '', false, false); break;
-            case KEY.PRE_CH:
-                if (previous !== null) tune(previous, { now: true });
+            case KEY.ENTER: case KEY.CH_LIST:
+                if (immersive()) openList(); else toggleFullscreen();
                 break;
+            case KEY.LEFT: case KEY.RIGHT:
+                if (immersive()) showBanner(current, '', false, false);
+                else switchCat(k === KEY.LEFT ? -1 : 1);
+                break;
+            case KEY.INFO: showBanner(current, '', false, false); break;
+            case KEY.PRE_CH: lastChannel(); break;
             case KEY.BACK: case KEY.ESC: case KEY.BACKSPACE: back(); break;
             default: return;
         }
         e.preventDefault();
     });
 
-    // Pause when the app goes to the background, resume when it comes back.
+    // TV: stop when the app goes to the background, resume when it comes back.
+    // (On the website it keeps playing, so sound continues in another tab or the mini player.)
     document.addEventListener('visibilitychange', function () {
+        if (!isTV) return;
         if (document.hidden) { clearTimeout(playDelay); Player.stop(); }
-        else tune(current, { now: true, isSkip: true });
+        else if (!sleeping) tune(current, { now: true, isSkip: true });
+    });
+
+    // Website: #12 in the address opens channel 12 (links can be shared).
+    window.addEventListener('hashchange', function () {
+        var n = parseInt((location.hash || '').slice(1), 10);
+        if (n && CHANNELS[current].num !== n) goToNumber(n);
     });
 
     // ---------- refresh stream links from iptv-org in the background ----------
@@ -515,18 +843,26 @@
                     // never switch a channel to some other source.
                     if (f && f.url !== ch.url && host(f.url) === host(ch.url)) { ch.url = f.url; if (f.ua) ch.ua = f.ua; }
                 });
-            }).catch(function () {});
+            }).catch(noop);
         });
     }
 
     // ---------- start ----------
     var startIdx = 0;
-    var saved = parseInt(load(STORE_CH, ''), 10);
-    CHANNELS.forEach(function (c, i) { if (c.num === saved) startIdx = i; });
+    var want = parseInt(load(STORE_CH, ''), 10);
+    var fromHash = parseInt((location.hash || '').slice(1), 10);
+    if (!isTV && fromHash) want = fromHash;
+    CHANNELS.forEach(function (c, i) { if (c.num === want) startIdx = i; });
+    current = listSel = startIdx;
+    if (isTV) listCat = CATS.indexOf(CHANNELS[startIdx].cat);
+    if (!pipOk) {
+        var pipBtns = document.querySelectorAll('[data-act="pip"]');
+        for (var pb = 0; pb < pipBtns.length; pb++) pipBtns[pb].parentNode.removeChild(pipBtns[pb]);
+    }
+    drawIcons();
+    Player.setAspect(aspect);
     applyLang();
+    tick();
     refreshLinks();
-    current = startIdx;
     tune(startIdx, { now: true });
-    // In a browser (Chrome / phone) start with the channel list open, with logos.
-    if (!Player.isTizen) openList();
 })();

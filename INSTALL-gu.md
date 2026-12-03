@@ -28,9 +28,11 @@ File: `ApnuTV.wgt`
 | CH ▲ / CH ▼ (અથવા ▲ ▼) | આગળની / પાછળની channel |
 | 0–9 | channel નંબર સીધો ખોલો (દા.ત. `2` → Sandesh News) |
 | OK | channel યાદી ખોલો |
-| યાદીમાં ◀ ▶ | group બદલો: All / Favourites / News / Serials / Cartoons / Movies / Music / Infotainment / Devotional / Business / Sports / Others |
+| યાદીમાં ◀ ▶ | group બદલો: All / Favourites / Recently watched / News / Serials / Cartoons / Movies / Music / Infotainment / Devotional / Business / Sports / Others |
 | યાદીમાં ▲ ▼, OK | channel પસંદ કરો અને જુઓ |
 | પીળું (YELLOW) બટન | channel ને Favourites ★ માં ઉમેરો કે કાઢો |
+| લીલું (GREEN) બટન | Sleep timer: 15 → 30 → 60 → 90 મિનિટ → બંધ |
+| વાદળી (BLUE) બટન | ચિત્ર: આખું દેખાય / આખી screen ભરાય |
 | લાલ (RED) બટન | app ની ભાષા બદલો: English (default) → ગુજરાતી → हिन्दी |
 | PRE-CH | છેલ્લે જોયેલી channel |
 | INFO | channel નું નામ અને સમય બતાવો |
@@ -40,10 +42,12 @@ App ખોલતાં જ છેલ્લે જોયેલી channel ચા�
 
 ## Website (phone / laptop)
 https://anant8140.github.io/apnu-tv/
-- યાદી logo સાથે ખુલે છે. Channel પર tap કે click કરો.
-- ☆ પર tap કરો તો Favourites માં ઉમેરાય. ઉપર `EN` બટનથી ભાષા બદલાય.
-- Phone: ઉપર કે નીચે swipe કરવાથી channel બદલાય. Screen પર tap કરો તો 🔊 · ▼ CH · ☰ · ▲ CH · ⛶ (full screen) બટન આવે.
-- Laptop: mouse હલાવો તો બટન આવે. Keyboard પર `F` = favourite, `L` = ભાષા.
+- Laptop પર player ની બાજુમાં યાદી, phone પર player ઉપર અને યાદી નીચે.
+- ઉપર search, ભાષા પ્રમાણે filter (ગુજરાતી / हिन्दी / English) અને groups.
+- Player નીચેનાં બટન: પાછળ/આગળ, ☆ મનપસંદ, અવાજ, Sleep timer, Fill, Mini player, Wide, Full screen.
+- Picture પર ડાબે-જમણે swipe કરવાથી channel બદલાય, બે વાર tap કરવાથી full screen.
+- ઉપરનું 🌐 બટન ભાષા બદલે, ? બટન બધાં keyboard બટન બતાવે.
+- Link ના છેડે `#12` લખો તો સીધી channel 12 ખુલે.
 
 ## Channel નંબર (કુલ 111)
 | Group | નંબર |

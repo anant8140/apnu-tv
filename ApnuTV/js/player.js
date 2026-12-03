@@ -15,6 +15,7 @@ var Player = (function () {
     var hls = null;
     var video = document.getElementById('video');
     var START_TIMEOUT_MS = 15000;
+    var aspect = 'fit';   // 'fit' = whole picture, 'fill' = fill the screen
 
     function clearTimer() {
         if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
@@ -69,7 +70,7 @@ var Player = (function () {
                 try { webapis.avplay.setStreamingProperty('USER_AGENT', ch.ua); } catch (e) {}
             }
             webapis.avplay.setDisplayRect(0, 0, 1920, 1080);
-            try { webapis.avplay.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) {}
+            applyTizenAspect();
             webapis.avplay.setListener({
                 onbufferingstart: function () { buffering(true); },
                 onbufferingcomplete: function () { buffering(false); },
@@ -149,6 +150,17 @@ var Player = (function () {
         });
     }
 
+    function applyTizenAspect() {
+        try {
+            webapis.avplay.setDisplayMethod(aspect === 'fill' ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX');
+        } catch (e) {}
+    }
+    function setAspect(a) {
+        aspect = a === 'fill' ? 'fill' : 'fit';
+        if (isTizen) applyTizenAspect();
+        else video.classList.toggle('fill', aspect === 'fill');
+    }
+
     function unmute() {
         if (Player.needsUnmute) { video.muted = false; Player.needsUnmute = false; }
     }
@@ -159,5 +171,5 @@ var Player = (function () {
         video.muted = !video.muted;
     }
 
-    return { isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute, needsUnmute: false };
+    return { isTizen: isTizen, play: play, stop: stop, unmute: unmute, isMuted: isMuted, toggleMute: toggleMute, setAspect: setAspect, video: video, needsUnmute: false };
 })();
