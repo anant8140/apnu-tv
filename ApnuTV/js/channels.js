@@ -337,6 +337,33 @@ var CHANNELS = [
   "url": "https://stream.ottlive.co.in/vandebharatnews/index.m3u8"
  },
  {
+  "num": 153,
+  "name": "APN News",
+  "cat": "news",
+  "lang": "hi",
+  "id": "APN.in",
+  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/APN.png",
+  "url": "https://d1msejlow1t3l4.cloudfront.net/fta/apnnews/playlist.m3u8"
+ },
+ {
+  "num": 154,
+  "name": "Jantantra TV",
+  "cat": "news",
+  "lang": "hi",
+  "id": "JantantraTV.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Jantantra.png",
+  "url": "https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8"
+ },
+ {
+  "num": 155,
+  "name": "Sansad TV 2 HD",
+  "cat": "news",
+  "lang": "hi",
+  "id": "SansadTV2.in",
+  "logo": "https://dtil.tmsimg.com/assets/s143761_ld_h15_aa.png?lock=720x540",
+  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8"
+ },
+ {
   "num": 38,
   "name": "India Today",
   "cat": "news",
@@ -581,6 +608,24 @@ var CHANNELS = [
   "id": "EpicTV.in",
   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_EPIC/images/LOGO_HD/image.png",
   "url": "https://d1fodel5fjpe8b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-68r9vf9490xt2/master.m3u8?ads.ads_cdn=cf&ads.cdn=cf"
+ },
+ {
+  "num": 156,
+  "name": "DD National HD",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "DDNationalHD.in",
+  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png",
+  "url": "https://fta.ektv.in/live/15/master.m3u8"
+ },
+ {
+  "num": 157,
+  "name": "DD Madhya Pradesh",
+  "cat": "serials",
+  "lang": "hi",
+  "id": "DDMadhyaPradesh.in",
+  "logo": "https://dtil.tmsimg.com/assets/s142790_ld_h15_aa.png?lock=720x540",
+  "url": "https://mumbai-edge.smartplaytv.in/ddmadhyapradesh/index.m3u8"
  },
  {
   "num": 65,
@@ -1096,6 +1141,51 @@ var CHANNELS = [
   "id": "HareKrsnaTV.in",
   "logo": "https://dtil.tmsimg.com/assets/s143102_ld_h15_aa.png?lock=720x540",
   "url": "https://de3osy3rc63bo.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hktv/HKTV/HKWebApp/playlist.m3u8"
+ },
+ {
+  "num": 158,
+  "name": "Dharm Sandesh",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "DharmSandesh.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Arihant_TV.png",
+  "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/aed713462c734923aac946a547265288/index.m3u8"
+ },
+ {
+  "num": 159,
+  "name": "Total Bhakti",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "TotalBhakti.in",
+  "logo": "https://i.imgur.com/LPwRdmF.png",
+  "url": "https://d34z4embz0hjf6.cloudfront.net/out/v1/d55b3323a9f142638f897378f0b526fe/index.m3u8"
+ },
+ {
+  "num": 160,
+  "name": "Ishwar Bhakti TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "IshwarBhaktiTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ISHWAR_TV/images/LOGO_HD/image.png",
+  "url": "https://mumt05.tangotv.in/87NeALx2ISHWARBHAKTI/index.m3u8"
+ },
+ {
+  "num": 161,
+  "name": "Bhakti Sagar",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "BhaktiSagar.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bhaktisagar.png",
+  "url": "https://mumt05.tangotv.in/87NeALx2BHAKTISAGAR/index.m3u8"
+ },
+ {
+  "num": 162,
+  "name": "Shubh TV",
+  "cat": "devotional",
+  "lang": "hi",
+  "id": "ShubhTV.in",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHUBH_TV/images/LOGO_HD/image.png",
+  "url": "https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/index.m3u8"
  },
  {
   "num": 103,
