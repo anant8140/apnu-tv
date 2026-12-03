@@ -10,7 +10,7 @@ automatically if the main stream fails. International feeds are labeled by regio
 
 ## Layout
 - `ApnuTV/` – app source (`config.xml`, `index.html`, `css/`, `js/`, `icon.png`)
-  - `js/channels.js` – numbered list of 249 channels, with new built-in numbers starting at 701
+  - `js/channels.js` – numbered list of 250 channels, with new built-in numbers starting at 701
   - `js/i18n.js` – UI text in English, Gujarati, Hindi
   - `js/player.js` – Samsung AVPlay on TV, hls.js in a normal browser
   - `js/app.js` – remote keys, banner, channel list, auto-skip
@@ -34,7 +34,7 @@ Live at https://anant8140.github.io/apnu-tv/ (GitHub Pages from `main`).
   multi-view (2 or 4 channels), mini player, wide mode, full screen.
 - Add your own free `.m3u8` link or `.m3u` playlist (saved on that device, numbered from 201).
 - Installs as an app (PWA) on phones and Chrome. `?` shows all keyboard keys. `#12` opens channel 12.
-- Five `http://` streams are skipped on the https site; they play in the TV app.
+- HTTP-only streams, including Big Magic (#54) and Star Gold HD (#789), are available to the Samsung TV app. The website requires HTTPS streams.
 
 ## Daily job
 `.github/workflows/update.yml` runs `scripts/update.py` every night (12:30 AM India time) and can be run by hand

@@ -355,8 +355,10 @@
                 setStatus('off');
                 renderList();
                 if (!autoSkip) {      // a channel picked on purpose: stay on it
-                    showBanner(idx, T().notPlaying, true, true);
-                    toast(T().notPlaying, 6000);
+                    var message = reason === 'no-compatible-source' && /^http:/i.test(ch.url || '') ?
+                        T().tvOnlyStream : T().notPlaying;
+                    showBanner(idx, message, true, true);
+                    toast(message, 6000);
                     return;
                 }
                 skipsInRow++;

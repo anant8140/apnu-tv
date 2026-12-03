@@ -1613,6 +1613,16 @@ var CHANNELS = [
   "refresh": false
  },
  {
+  "num": 789,
+  "name": "Star Gold HD",
+  "cat": "movies",
+  "lang": "hi",
+  "id": "StarGold.in",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Star_Gold_HD.png",
+  "url": "http://maxotts.maxdigitaltv.com/x-media/C103/master.m3u8",
+  "refresh": false
+ },
+ {
   "num": 81,
   "name": "9XM",
   "cat": "music",
