@@ -93,6 +93,7 @@ var Player = (function () {
             });
             var fail = guard(my, function (reason) {
                 if (!started || recoverable) trySource(index + 1, reason || 'error');
+                else { h.onBuffering(false); h.onError(reason || 'error'); }   // a playing stream died: let the app retry
             });
             var buffering = guard(my, h.onBuffering);
 
@@ -191,10 +192,19 @@ var Player = (function () {
             startVideo(ready, fail);
             return;
         }
-        var myToken = token;
-        loadHls(function () {
+        var myToken = token, hlsTries = 0;
+        // Native <video> playback needs no CORS header, so it can still play a stream
+        // that hls.js may not read (e.g. a server that sends "*, *" or no header at all).
+        var canNative = !!video.canPlayType('application/vnd.apple.mpegurl');
+        function playNative() {
+            nativeHls = true;
+            video.src = url;
+            startVideo(ready, fail);
+        }
+        loadHls(function gotHls() {
             if (myToken !== token) return;
-            if (!window.Hls || !Hls.isSupported()) { fail('no-hls'); return; }
+            if (!window.Hls && ++hlsTries < 2) { loadHls(gotHls); return; }   // the script failed to load: try once more
+            if (!window.Hls || !Hls.isSupported()) { if (canNative) playNative(); else fail('no-hls'); return; }
             hls = new Hls(HLS_CONFIG);
             var started = false, recoveries = 0, myHls = hls;
             hls.on(Hls.Events.ERROR, function (ev, data) {
@@ -205,6 +215,11 @@ var Player = (function () {
                     buffering(true);
                     if (data.type === Hls.ErrorTypes.MEDIA_ERROR) myHls.recoverMediaError();
                     else setTimeout(function () { if (myToken === token) myHls.startLoad(); }, 1500);
+                    return;
+                }
+                if (!started && canNative && data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                    myHls.destroy(); if (hls === myHls) hls = null;
+                    playNative();
                     return;
                 }
                 fail('hls:' + data.details);

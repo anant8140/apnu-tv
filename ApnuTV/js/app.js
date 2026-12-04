@@ -17,7 +17,7 @@
     var KEY = {
         UP: 38, DOWN: 40, LEFT: 37, RIGHT: 39, ENTER: 13, SPACE: 32,
         PAGE_UP: 33, PAGE_DOWN: 34, ESC: 27, BACKSPACE: 8,
-        CH_UP: 427, CH_DOWN: 428, BACK: 10009, INFO: 457,
+        CH_UP: 427, CH_DOWN: 428, BACK: 10009, INFO: 457, LG_BACK: 461, ANDROID_BACK: 4,
         CH_LIST: 10073, PRE_CH: 10190, RED: 403, GREEN: 404, YELLOW: 405, BLUE: 406
     };
     var STORE_CH = 'apnutv.lastChannel';
@@ -81,7 +81,7 @@
     }
     function noop() {}
 
-    var isTV = Player.isTizen;
+    var isTV = Player.isTizen || !!window.APNU_TV;   // TV layout and remote keys (Samsung app, or a TV's browser)
 
     // The old numbers key saved selections, shared links, and TV guide data.
     function legacyNumber(ch) { return ch.legacyNum || ch.num; }
@@ -89,6 +89,7 @@
     // ---------- your own channels (website only), after the built-in channels ----------
     var custom = [];
     if (!isTV) { try { custom = JSON.parse(load(STORE_CUSTOM, '[]')) || []; } catch (e) {} }
+    if (!Array.isArray(custom)) custom = [];
     function pushCustom(c) {
         var n = CHANNELS[CHANNELS.length - 1].num, legacy = 200;
         CHANNELS.forEach(function (x) { if (x.custom) legacy = Math.max(legacy, legacyNumber(x)); });
@@ -99,7 +100,7 @@
     }
     custom.forEach(pushCustom);
     var isTouch = !isTV && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    root.className = isTV ? 'tv im' : 'web' + (isTouch ? ' touch' : '');
+    root.className = isTV ? 'tv im' + (Player.isTizen ? '' : ' tvweb') : 'web' + (isTouch ? ' touch' : '');
 
     var current = 0;          // index into CHANNELS
     var previous = null;      // for PRE-CH
@@ -120,6 +121,7 @@
     // Channels that played on this device, with the time (kept for a day).
     var playedAt = {};
     try { playedAt = JSON.parse(localStorage.getItem('apnutv.played') || '{}') || {}; } catch (e) {}
+    if (typeof playedAt !== 'object' || Array.isArray(playedAt)) playedAt = {};
     var DAY = 86400000;
     function markPlayed(ch, ok) {
         var key = legacyNumber(ch);
@@ -167,6 +169,7 @@
     try { JSON.parse(load(STORE_FAV, '[]')).forEach(function (n) { favs[n] = true; }); } catch (e) {}
     var recent = [];
     try { recent = JSON.parse(load(STORE_RECENT, '[]')) || []; } catch (e) {}
+    if (!Array.isArray(recent)) recent = [];
     function isFav(ch) { return !!favs[ch.name]; }
     function toggleFav(idx) {
         var ch = CHANNELS[idx];
@@ -290,9 +293,6 @@
         setAct('theater', 'wide', root.classList.contains('theater'));
         setAct('full', isFs ? 'exitfull' : 'full', false);
         updateSleepLabel();
-        var pill = $('unmute-pill');
-        pill.classList.toggle('hidden', !Player.needsUnmute);
-        pill.lastChild.textContent = t.tapSound.replace(/^🔇\s*/, '');
         document.title = ch.num + ' · ' + ch.name + ' – Apnu TV';
     }
     function setStatus(s) { status = s; updateNow(); }
@@ -688,7 +688,7 @@
     }
     function onFullscreenChange() {
         isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        root.classList.toggle('im', isFs);
+        root.classList.toggle('im', isFs || isTV);
         if (!isFs) closeList();
         if (isFs && screen.orientation && screen.orientation.lock) {
             try { screen.orientation.lock('landscape').catch(noop); } catch (e) {}
@@ -754,7 +754,15 @@
             e.stopPropagation(); e.preventDefault();
         }
     }
-    if (!isTV) {
+    // TV browser: a remote key also hides the browser's own bars (full screen) when they show.
+    if (window.APNU_TV) {
+        window.addEventListener('keydown', function () {
+            if (document.fullscreenElement || document.webkitFullscreenElement) return;
+            var el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (f) try { var p = f.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+        }, true);
+    }
+    if (!Player.isTizen) {
         window.addEventListener('touchend', unlockSound, true);
         window.addEventListener('click', unlockSound, true);
         window.addEventListener('keydown', unlockSound, true);
@@ -839,8 +847,16 @@
         if (!isTV) return;
         var now = Date.now();
         if (now - backPressedAt < 2000) {
-            Player.stop();
-            try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
+            if (Player.isTizen) {
+                Player.stop();
+                try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
+                return;
+            }
+            // A TV's browser or the LG app: leave the way its own Back key would.
+            // Keep playing if the page cannot be left (window.close is often ignored).
+            try { if (window.webOS && webOS.platformBack) { webOS.platformBack(); return; } } catch (e) {}
+            if (history.length > 1) { history.back(); return; }
+            try { window.close(); } catch (e) {}
             return;
         }
         backPressedAt = now;
@@ -850,6 +866,7 @@
     // ---------- keys ----------
     document.addEventListener('keydown', function (e) {
         var k = e.keyCode;
+        if (k === KEY.LG_BACK || k === KEY.ANDROID_BACK) k = KEY.BACK;   // LG and Android TV remotes
         var tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
         if (multi.open) { if (k === KEY.ESC || k === KEY.BACK) { closeMulti(); e.preventDefault(); } return; }
@@ -1058,7 +1075,7 @@
         if (!window.fetch) return;
         var stamp = Math.floor(Date.now() / 3600000);   // refresh at most once an hour
         // The TV app reads the daily files from the website so they stay fresh.
-        var base = /^https?:/.test(location.protocol) && !isTV ? '' : 'https://anant8140.github.io/apnu-tv/ApnuTV/';
+        var base = /^https?:/.test(location.protocol) && !Player.isTizen ? '' : 'https://anant8140.github.io/apnu-tv/ApnuTV/';
         fetch(base + 'data/status.json?h=' + stamp).then(function (r) { return r.json(); }).then(function (d) {
             var k;
             for (k in d.ok || {}) serverOk[k] = !!d.ok[k];
@@ -1076,16 +1093,18 @@
     }
     function probe(ch, done, retry) {
         var finish = function (ok) { probeOk[ch.num] = ok; renderLater(); done(); };
-        var sources = Player.streamSources(ch), requiresTV = false;
+        var sources = Player.streamSources(ch), requiresTV = false, reachable = false;
         function check(index) {
             var source = sources[index];
             if (!source) {
-                if (requiresTV) done();   // Only AVPlay can check a source that needs its own user agent.
+                // Only AVPlay can check a source that needs its own user agent; and a server that
+                // answers but does not let the page read the list may still play in the <video>.
+                if (requiresTV || reachable) done();
                 else if (sources.length && !retry) setTimeout(function () { probe(ch, done, true); }, 4000);
                 else finish(false);
                 return;
             }
-            if (source.ua && isTV) { requiresTV = true; check(index + 1); return; }
+            if (source.ua && Player.isTizen) { requiresTV = true; check(index + 1); return; }
             var ctl = window.AbortController ? new AbortController() : null;
             var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
             fetch(source.url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
@@ -1094,12 +1113,21 @@
                     clearTimeout(timer);
                     if (text.indexOf('#EXTM3U') >= 0) finish(true);
                     else check(index + 1);
-                }, function () { clearTimeout(timer); check(index + 1); });
+                }, function (err) {
+                    clearTimeout(timer);
+                    if (err && err.name === 'AbortError') { check(index + 1); return; }   // no answer in 12 s
+                    // Blocked by CORS or down? An opaque request still tells whether the server answers.
+                    fetch(source.url, { mode: 'no-cors', cache: 'no-store' })
+                        .then(function () { reachable = true; }, function () {})
+                        .then(function () { check(index + 1); });
+                });
         }
         check(0);
     }
+    var probing = false;
     function probeAll() {
-        if (!window.fetch) return;
+        if (!window.fetch || probing) return;
+        probing = true;
         var queue = CHANNELS.filter(function (c) { return c.url && !c.yt; });
         var running = 0;
         var next = function () {
@@ -1107,6 +1135,7 @@
                 running++;
                 probe(queue.shift(), function () { running--; next(); });
             }
+            if (!running && !queue.length) probing = false;
         };
         next();
     }
@@ -1334,6 +1363,8 @@
         if (langFilter !== 'all' && shownLangs.indexOf(langFilter) < 0) setLangFilter('all');
         renderSettings();
         renderList();
+        // The channel on screen is in a language just hidden: move to the next shown one.
+        if (!langShown(CHANNELS[current])) channelUp();
     }
 
     function openAdd() {

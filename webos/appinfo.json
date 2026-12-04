@@ -1,0 +1,14 @@
+{
+    "id": "com.apnutv.app",
+    "version": "1.0.0",
+    "vendor": "Apnu TV",
+    "type": "web",
+    "main": "index.html",
+    "title": "Apnu TV",
+    "icon": "icon80.png",
+    "largeIcon": "icon130.png",
+    "bgColor": "#070b16",
+    "iconColor": "#070b16",
+    "resolution": "1920x1080",
+    "disableBackHistoryAPI": true
+}
