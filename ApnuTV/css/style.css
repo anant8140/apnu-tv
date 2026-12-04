@@ -424,15 +424,16 @@ html.multi-on, html.multi-on body { overflow: hidden; }
 
 /* "Tap for sound" button while the browser keeps the stream muted */
 #unmute-pill {
-    position: absolute; top: .9rem; right: .9rem; z-index: 3;
-    display: inline-flex; align-items: center; gap: .45rem;
-    height: 2.6rem; padding: 0 1rem; border-radius: 999px;
-    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: .9rem;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+    position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%);
+    display: inline-flex; flex-direction: column; align-items: center; gap: .5rem;
+    padding: 1.1rem 1.6rem; border-radius: 1.2rem; max-width: 80%;
+    background: rgba(7, 11, 22, .78); color: #fff; font-weight: 800; font-size: 1.05rem; text-align: center;
+    border: 2px solid var(--accent); box-shadow: 0 10px 34px rgba(0, 0, 0, .55);
     animation: pulse 1.8s ease-in-out infinite;
 }
-@keyframes pulse { 50% { transform: scale(1.05); } }
-html.im #unmute-pill { top: auto; bottom: 2rem; right: 2rem; }
+#unmute-pill .ic { width: 3rem; height: 3rem; color: var(--accent); }
+#unmute-pill .ic svg { width: 100%; height: 100%; }
+@keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.06); } }
 
 /* Phone turned sideways (landscape): the picture fills the screen under the
    top bar; scroll down for the buttons and the channel list. */
