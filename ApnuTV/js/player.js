@@ -64,7 +64,8 @@ var Player = (function () {
     function streamSources(ch) {
         var sources = [];
         [ch].concat(ch.fallbacks || []).forEach(function (source) {
-            if (!source.url || (!isTizen && location.protocol === 'https:' && /^http:/i.test(source.url))) return;
+            // A https page cannot load http:// streams, except in the TV apps (Samsung, Android).
+            if (!source.url || (!isTizen && !window.ApnuAndroid && location.protocol === 'https:' && /^http:/i.test(source.url))) return;
             if (!sources.some(function (s) { return s.url === source.url; })) sources.push(source);
         });
         return sources;

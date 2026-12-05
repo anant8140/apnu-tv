@@ -15,7 +15,9 @@
                 force = localStorage.getItem('apnutv.tv');
             } catch (e) {}
             var tvUA = /Web0S|webOS|NetCast|SMART-TV|SmartTV|HbbTV|VIDAA|BRAVIA|AFT[A-Z]|GoogleTV|Google TV|Android ?TV|CrKey|Opera TV|OMI\/|Viera|MiTV|MIBOX|Aquos|Roku|DTV|Tizen/i.test(ua) && !/Mobile|iPhone|iPad/i.test(ua);
-            var tvWeb = !tizen && (force === '1' || (force !== '0' && tvUA));
+            // The Android TV app (window.ApnuAndroid) always uses TV mode, unless it runs on a touch phone.
+            var androidTV = !!window.ApnuAndroid && !(navigator.maxTouchPoints > 0);
+            var tvWeb = !tizen && (force === '1' || (force !== '0' && (tvUA || androidTV)));
             window.APNU_TV = tvWeb;
             document.documentElement.className = tizen ? 'tv im' : tvWeb ? 'tv im tvweb' : 'web';
             if (!tizen && !tvWeb) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');

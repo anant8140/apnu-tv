@@ -755,7 +755,7 @@
         }
     }
     // TV browser: a remote key also hides the browser's own bars (full screen) when they show.
-    if (window.APNU_TV) {
+    if (window.APNU_TV && !window.ApnuAndroid) {   // the Android app is already full screen
         window.addEventListener('keydown', function () {
             if (document.fullscreenElement || document.webkitFullscreenElement) return;
             var el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
@@ -852,6 +852,7 @@
                 try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
                 return;
             }
+            if (window.ApnuAndroid) { Player.stop(); try { ApnuAndroid.exit(); } catch (e) {} return; }   // Android TV app
             // A TV's browser or the LG app: leave the way its own Back key would.
             // Keep playing if the page cannot be left (window.close is often ignored).
             try { if (window.webOS && webOS.platformBack) { webOS.platformBack(); return; } } catch (e) {}

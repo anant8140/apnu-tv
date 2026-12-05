@@ -40,6 +40,17 @@ Install on your own LG TV in Developer Mode (no LG store):
 The LG app uses the TV layout and remote keys (Back 461, CH+/CH− as Page Up/Down, colour keys).
 HTTP streams work in the app. When hls.js cannot read a stream (CORS), it falls back to the TV's own HLS player.
 
+### Android TV app
+```bash
+JAVA_HOME=<JDK 17-21> ./build-android.sh
+```
+`android/` is a small WebView app (`com.apnutv.tv`) for Android TV, Google TV and Fire TV. It opens the website in
+TV mode, so channel changes reach it without an app update. Sound starts without a tap, `http://` streams play,
+and remote keys the page cannot see (Back, CH+/CH−, Info, Guide, colour keys) are passed to it. Back twice closes the app.
+Install `ApnuTV-androidtv.apk` yourself: allow "unknown sources" on the TV, then copy it with a USB stick,
+the "Send Files to TV" app, or `adb install ApnuTV-androidtv.apk`. Test a local copy with
+`adb shell am start -n com.apnutv.tv/.MainActivity -e url http://10.0.2.2:8765/`.
+
 ### TV mode in any TV's browser
 LG, Android TV / Google TV, Fire TV, Mi TV, Sony, Hisense and the Samsung browser open the website in TV mode
 (big screen, remote keys, Back key). `?tv=1` turns it on for a TV that is not detected, `?tv=0` turns it off.
